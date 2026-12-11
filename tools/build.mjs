@@ -203,7 +203,8 @@ function extraSchema(up, info, existing = '') {
       ],
     });
   }
-  if (cfg.services[up] && !info.noindex) {
+  // só cria o Service se a página ainda não tiver um próprio (evita duplicar)
+  if (cfg.services[up] && !info.noindex && !/"@type"\s*:\s*"Service"/.test(existing)) {
     blocks.push({
       '@context': 'https://schema.org',
       '@type': 'Service',
