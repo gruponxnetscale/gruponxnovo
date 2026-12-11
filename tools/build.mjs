@@ -13,6 +13,7 @@
 //     runtime do Claude Design montar a página normalmente (nada muda no visual).
 //  5. Carrega React do próprio site (/vendor) com defer, em vez do unpkg.
 //  6. Converte imagens pesadas para WebP no tamanho em que aparecem.
+//  6b. Reserva o espaço de cada imagem (aspect-ratio) para a página não "pular".
 //  7. Serve a fonte Inter do próprio site (pré-carregada, sem "pulo" de layout).
 //  8. Aplica noindex/títulos do tools/seo.config.json, injeta Schema.org
 //     (tools/schema.json + Service + BreadcrumbList), gera sitemap.xml e llms-full.txt.
@@ -286,6 +287,7 @@ function transformDc(src, rel, up, r) {
   const prefix = '/';
   const bootHead = [
     '<style>x-dc{display:none!important}</style>',
+    '<noscript><style>#dc-prerender{visibility:visible!important}</style></noscript>',
     r.hero ? `<link rel="preload" as="image" href="${r.hero}" fetchpriority="high">` : '',
     `<script defer src="${prefix}vendor/react.production.min.js"></script>`,
     `<script defer src="${prefix}vendor/react-dom.production.min.js"></script>`,
@@ -307,7 +309,11 @@ function transformDc(src, rel, up, r) {
     helmet.trim() + '\n' +
     extraSchema(up, info, helmet) + '\n' +
     between +
-    `<div id="dc-prerender">${snap}</div>\n` +
+    // invisível enquanto o HTML ainda está chegando: no celular a ordem visual difere da
+    // ordem do código e a página "pulava" durante o carregamento (CLS). Fica visível assim
+    // que o pré-render termina de chegar (script logo abaixo); sem JS, o <noscript> do head mostra.
+    `<div id="dc-prerender" style="visibility:hidden">${snap}</div>\n` +
+    `<script>document.getElementById('dc-prerender').style.visibility='';</script>\n` +
     `<script type="text/x-dc-template" id="dc-tpl">${open[0]}${tpl}</x-dc></script>\n` +
     BOOT_INLINE +
     after;
@@ -324,6 +330,42 @@ function transformPlain(src, up) {
   const info = headInfo(h);
   if (!/application\/ld\+json/.test(h)) h = h.replace('</head>', extraSchema(up, info, h) + '\n</head>');
   return { html: selfHostFont(h), info };
+}
+
+// ---------- espaço reservado para as imagens ----------
+// Sem largura/altura, a imagem ocupa 0px até carregar e empurra o resto da página
+// (no celular, a foto do topo da home empurrava o texto: CLS 0,395 no PageSpeed).
+// Aqui cada <img> local ganha aspect-ratio com a proporção real do arquivo, então o
+// navegador já reserva o espaço certo. Não muda o visual depois que a imagem carrega.
+const dimCache = new Map();
+async function imgDims(abs) {
+  if (!dimCache.has(abs)) {
+    let d = null;
+    try { const m = await sharp(abs).metadata(); if (m.width && m.height) d = [m.width, m.height]; } catch {}
+    dimCache.set(abs, d);
+  }
+  return dimCache.get(abs);
+}
+async function reserveImgBox(html, rel) {
+  const dir = path.dirname(path.join(OUT, rel));
+  const tags = [...new Set(html.match(/<img\b[^>]*>/gi) || [])];
+  const repl = new Map();
+  for (const tag of tags) {
+    if (/aspect-ratio/i.test(tag) || /\{\{/.test(tag)) continue;
+    const src = (tag.match(/\ssrc=["']([^"']+)["']/i) || [])[1];
+    if (!src || /^(https?:|data:|\/\/)/i.test(src)) continue;
+    const abs = src.startsWith('/') ? path.join(OUT, src.split(/[?#]/)[0]) : path.resolve(dir, src.split(/[?#]/)[0]);
+    if (!abs.startsWith(OUT) || !fs.existsSync(abs) || /\.svg$/i.test(abs)) continue;
+    const d = await imgDims(abs);
+    if (!d) continue;
+    const ar = `aspect-ratio:${d[0]}/${d[1]}`;
+    let out;
+    if (/\sstyle="/i.test(tag)) out = tag.replace(/\sstyle="([^"]*)"/i, (m, st) => ` style="${st.replace(/;?\s*$/, '')};${ar}"`);
+    else out = tag.replace(/^<img\b/i, `<img style="${ar}"`);
+    repl.set(tag, out);
+  }
+  for (const [a, b] of repl) html = html.split(a).join(b);
+  return html;
 }
 
 // ---------- imagens ----------
@@ -437,6 +479,7 @@ async function main() {
   srv.close();
 
   await optimizeImages(pages, sizeMap);
+  for (const p of pages) p.html = await reserveImgBox(p.html, p.rel);
   for (const p of pages) fs.writeFileSync(path.join(OUT, p.rel), p.html);
 
   // ---------- sitemap.xml ----------
