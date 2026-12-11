@@ -2,11 +2,21 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["Organization", "ProfessionalService"],
+      "@type": [
+        "Organization",
+        "ProfessionalService"
+      ],
       "@id": "https://gruponxdigital.com/#empresa",
       "name": "NX Digital",
       "legalName": "GRUPO NX NETSCALE LTDA",
-      "alternateName": ["Grupo NX Digital", "NX Systems", "NXSystems", "NX Netscale", "nxsystems.com.br", "nxdigital.com.br"],
+      "alternateName": [
+        "Grupo NX Digital",
+        "NX Systems",
+        "NXSystems",
+        "NX Netscale",
+        "nxsystems.com.br",
+        "nxdigital.com.br"
+      ],
       "url": "https://gruponxdigital.com/",
       "logo": {
         "@type": "ImageObject",
@@ -41,14 +51,38 @@
         "longitude": -49.0071024
       },
       "hasMap": "https://maps.google.com/?cid=10611580480867278131",
-      "areaServed": {
-        "@type": "Country",
-        "name": "Brasil"
-      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Tubarão",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Santa Catarina"
+          }
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Sul de Santa Catarina (Tubarão, Capivari de Baixo, Laguna, Gravatal, Braço do Norte, Jaguaruna, Imbituba e Criciúma)"
+        },
+        {
+          "@type": "State",
+          "name": "Santa Catarina"
+        },
+        {
+          "@type": "Country",
+          "name": "Brasil"
+        }
+      ],
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
           "opens": "09:00",
           "closes": "18:00"
         }
@@ -60,7 +94,9 @@
           "email": "atendimento@nxsystems.com.br",
           "contactType": "sales",
           "areaServed": "BR",
-          "availableLanguage": ["Portuguese"]
+          "availableLanguage": [
+            "Portuguese"
+          ]
         },
         {
           "@type": "ContactPoint",
@@ -68,7 +104,9 @@
           "email": "atendimento@nxsystems.com.br",
           "contactType": "customer support",
           "areaServed": "BR",
-          "availableLanguage": ["Portuguese"]
+          "availableLanguage": [
+            "Portuguese"
+          ]
         }
       ],
       "knowsAbout": [
@@ -92,16 +130,107 @@
         "https://www.linkedin.com/company/gruponxdigital",
         "https://maps.google.com/?cid=10611580480867278131",
         "https://www.reclameaqui.com.br/empresa/nx-netscale-ltda/"
-      ]
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Soluções da NX Digital",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Multiatendimento no WhatsApp (API oficial da Meta)",
+              "url": "https://gruponxdigital.com/integracao-whatsapp"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Agente de IA para WhatsApp",
+              "url": "https://gruponxdigital.com/agente-de-ia"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Chatbot para WhatsApp",
+              "url": "https://gruponxdigital.com/chatbot"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Copiloto de IA para atendimento",
+              "url": "https://gruponxdigital.com/copiloto-de-ia"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "CRM e funil de vendas para WhatsApp",
+              "url": "https://gruponxdigital.com/crm-inteligente"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Disparo em massa no WhatsApp",
+              "url": "https://gruponxdigital.com/disparo-em-massa"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Integração com Instagram e Messenger",
+              "url": "https://gruponxdigital.com/integracao-instagram"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Integrações personalizadas",
+              "url": "https://gruponxdigital.com/integracoes-personalizadas"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Criação de sites e landing pages",
+              "url": "https://gruponxdigital.com/criacao-de-site"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Tráfego pago (Meta Ads e Google Ads)",
+              "url": "https://gruponxdigital.com/trafego-pago"
+            }
+          }
+        ]
+      }
     },
     {
       "@type": "WebSite",
       "@id": "https://gruponxdigital.com/#site",
       "name": "NX Digital",
-      "alternateName": ["Grupo NX Digital", "NX Systems"],
+      "alternateName": [
+        "Grupo NX Digital",
+        "NX Systems"
+      ],
       "url": "https://gruponxdigital.com/",
       "inLanguage": "pt-BR",
-      "publisher": { "@id": "https://gruponxdigital.com/#empresa" }
+      "publisher": {
+        "@id": "https://gruponxdigital.com/#empresa"
+      }
     },
     {
       "@type": "SoftwareApplication",
@@ -134,10 +263,16 @@
         "description": "A partir de R$ 349/mês para até 5 usuários. O valor final varia conforme o plano.",
         "url": "https://gruponxdigital.com/fale-com-o-especialista",
         "availability": "https://schema.org/InStock",
-        "seller": { "@id": "https://gruponxdigital.com/#empresa" }
+        "seller": {
+          "@id": "https://gruponxdigital.com/#empresa"
+        }
       },
-      "provider": { "@id": "https://gruponxdigital.com/#empresa" },
-      "publisher": { "@id": "https://gruponxdigital.com/#empresa" }
+      "provider": {
+        "@id": "https://gruponxdigital.com/#empresa"
+      },
+      "publisher": {
+        "@id": "https://gruponxdigital.com/#empresa"
+      }
     }
   ]
 }

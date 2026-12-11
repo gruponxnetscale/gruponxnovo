@@ -7,6 +7,7 @@
     "build": "node tools/build.mjs"
   },
   "devDependencies": {
+    "@fontsource-variable/inter": "5.3.1",
     "playwright": "1.49.1",
     "sharp": "0.33.5"
   }
