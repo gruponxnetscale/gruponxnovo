@@ -1,0 +1,60 @@
+# Publica o gruponxdigital.com no GitHub Pages passando pelo build de SEO (tools/build.mjs).
+# Os arquivos do repositório continuam sendo a fonte (exportados do Claude Design);
+# o que vai ao ar é a versão gerada em _site. Detalhes em SEO.md.
+name: Deploy do site (SEO)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # datas reais de cada página no sitemap (git log)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/build.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  # Avisa Bing (e por tabela ChatGPT/Copilot), Yandex, Seznam e Naver que o site mudou.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    env:
+      KEY: f05e9a791925c4914ffdc7d21521ee38
+    steps:
+      - name: Enviar URLs para o IndexNow
+        run: |
+          sleep 45
+          URLS=$(curl -fsSL https://gruponxdigital.com/sitemap-urls.txt | jq -R . | jq -cs 'map(select(length>0))')
+          BODY=$(jq -cn --arg key "$KEY" --argjson urls "$URLS" '{host:"gruponxdigital.com",key:$key,keyLocation:("https://gruponxdigital.com/"+$key+".txt"),urlList:$urls}')
+          curl -sS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$BODY" -w '\nIndexNow HTTP %{http_code}\n'
