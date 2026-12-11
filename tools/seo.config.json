@@ -1,0 +1,33 @@
+{
+  "site": "https://gruponxdigital.com",
+  "brand": "NX Digital",
+  "noindex": {
+    "/planos": "noindex, nofollow",
+    "/planos-suporte": "noindex, nofollow",
+    "/obrigado": "noindex, nofollow",
+    "/mapa-do-site": "noindex, follow",
+    "/kanban": "noindex, follow"
+  },
+  "overrides": {},
+  "sitemapExtra": [
+    "/tour",
+    "/demo-intuitiva"
+  ],
+  "services": {
+    "/chatbot": "Chatbot para WhatsApp",
+    "/agente-de-ia": "Agente de IA para WhatsApp",
+    "/copiloto-de-ia": "Copiloto de IA para atendimento",
+    "/crm-inteligente": "CRM e funil de vendas para WhatsApp",
+    "/disparo-em-massa": "Disparo em massa no WhatsApp",
+    "/relatorios": "Relatórios de atendimento",
+    "/integracoes-personalizadas": "Integrações personalizadas",
+    "/integracao-whatsapp": "Multiatendimento no WhatsApp (API oficial da Meta)",
+    "/integracao-instagram": "Integração com Instagram",
+    "/criacao-de-site": "Criação de sites e landing pages",
+    "/automacao-personalizada": "Automação personalizada",
+    "/trafego-pago": "Tráfego pago (Meta Ads e Google Ads)",
+    "/suporte": "Suporte humanizado"
+  },
+  "unknownImageMaxWidth": 1200,
+  "imageMinBytes": 30000
+}
