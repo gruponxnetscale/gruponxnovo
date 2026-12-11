@@ -582,7 +582,7 @@ window.nxValidate=function(f){
             </div>
             <div>
               <label style="display:block;font-size:13px;font-weight:600;color:#334155;margin-bottom:6px">Quantidade de usuários</label>
-              <select name="usuarios" required style="width:100%;font-family:inherit;font-size:15px;padding:13px 14px;border:1.5px solid #e2e8f0;border-radius:12px;outline:none;background:#fafbff;color:#334155;cursor:pointer;appearance:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22none%22 stroke=%22%2364748b%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22m6 9 6 6 6-6%22/></svg>');background-repeat:no-repeat;background-position:right 14px center" style-focus="border-color:#0756FF;box-shadow:0 0 0 3px rgba(7,86,255,.12);background-color:#fff">
+              <select name="usuarios" aria-label="Quantidade de usuários" required style="width:100%;font-family:inherit;font-size:15px;padding:13px 14px;border:1.5px solid #e2e8f0;border-radius:12px;outline:none;background:#fafbff;color:#334155;cursor:pointer;appearance:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22none%22 stroke=%22%2364748b%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22m6 9 6 6 6-6%22/></svg>');background-repeat:no-repeat;background-position:right 14px center" style-focus="border-color:#0756FF;box-shadow:0 0 0 3px rgba(7,86,255,.12);background-color:#fff">
                 <option value="" disabled selected>Selecione o tamanho da equipe</option>
                 <option value="1-5">1 a 5 usuários</option>
                 <option value="6-15">6 a 15 usuários</option>
@@ -593,7 +593,7 @@ window.nxValidate=function(f){
             </div>
             <label style="display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:#64748b;line-height:1.5;cursor:pointer;margin-top:2px">
               <input type="checkbox" name="consent" required style="margin-top:2px;width:16px;height:16px;accent-color:#0756FF;flex-shrink:0" />
-              <span>Ao enviar, você concorda com nossa <a href="https://ajuda.zdg.com.br/diretrizes-e-politicas/aviso-de-privacidade" target="_blank" rel="noopener">Política de Privacidade</a> e com o tratamento dos seus dados conforme a LGPD.</span>
+              <span>Ao enviar, você concorda com nossa <a href="https://ajuda.zdg.com.br/diretrizes-e-politicas/aviso-de-privacidade" target="_blank" rel="noopener" style="text-decoration:underline">Política de Privacidade</a> e com o tratamento dos seus dados conforme a LGPD.</span>
             </label>
             <button type="submit" style="margin-top:6px;width:100%;background:#0756FF;color:#fff;font-family:inherit;font-weight:700;font-size:16px;padding:16px;border:none;border-radius:14px;cursor:pointer;transition:background .15s;box-shadow:0 14px 26px -12px rgba(7,86,255,.7)" style-hover="background:#0445CC">Enviar e receber mensagem</button>
             <button type="button" onClick="{{ handleWhats }}" style="width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#fff;font-family:inherit;font-weight:700;font-size:16px;padding:15px;border:none;border-radius:14px;cursor:pointer;transition:filter .15s" style-hover="filter:brightness(.95)">
@@ -638,6 +638,7 @@ window.nxValidate=function(f){
           <h4 style="font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8fb4ff;margin:0 0 18px">Quem somos</h4>
           <div style="display:flex;flex-direction:column;gap:11px">
             <a href="/nossa-historia" style="font-size:14.5px;color:#dce8ff;transition:color .15s" style-hover="color:#fff">Nossa História</a>
+            <a href="/tubarao-sc" style="font-size:14.5px;color:#dce8ff;transition:color .15s" style-hover="color:#fff">NX Digital em Tubarão/SC</a>
             <a href="/protecao-de-dados" style="font-size:14.5px;color:#dce8ff;transition:color .15s" style-hover="color:#fff">Proteção de Dados</a>
             <a href="/politica-de-privacidade" style="font-size:14.5px;color:#dce8ff;transition:color .15s" style-hover="color:#fff">Política de Privacidade</a>
             <a href="/termos-de-uso" style="font-size:14.5px;color:#dce8ff;transition:color .15s" style-hover="color:#fff">Termos de Uso</a>

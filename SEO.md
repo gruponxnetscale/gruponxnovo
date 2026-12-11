@@ -30,6 +30,9 @@ pelo build; a versão publicada é gerada em `_site/`.
 7. **Arquivos gerados** — `sitemap.xml` (com a data real de cada página), `sitemap-urls.txt` e
    `llms-full.txt` (texto de todas as páginas públicas, para IAs).
 8. **IndexNow** — depois do deploy, avisa Bing/Copilot/ChatGPT (via Bing), Yandex, Seznam e Naver.
+9. **Fonte Inter no próprio site** — troca o Google Fonts por `/fonts/inter-*.woff2` (pacote
+   `@fontsource-variable/inter`), com preload e uma fonte de reserva com as mesmas medidas. Isso acabou
+   com o "pulo" do texto quando a fonte carregava (CLS do PageSpeed no celular: 0,465).
 
 ## Arquivos que ficam no repositório (não apagar ao reexportar)
 
@@ -43,6 +46,12 @@ pelo build; a versão publicada é gerada em `_site/`.
 | `f05e9a791925c4914ffdc7d21521ee38.txt` | chave do IndexNow |
 | `googlea99af147e00e01c9.html`, `BingSiteAuth.xml` | verificações do Google e do Bing |
 | `404.html` | página de erro própria |
+| `tubarao-sc.html` | página local "NX Digital em Tubarão/SC" (busca local + região sul de SC) |
+
+**Ao reexportar o layout novo, manter também no rodapé:** o link do endereço para o Google Maps,
+"Avalie a NX no Google" e "NX Digital em Tubarão/SC" (`/tubarao-sc`). E, nos formulários, o
+`aria-label` do campo "Quantidade de usuários" e o sublinhado do link da Política de Privacidade
+(acessibilidade do PageSpeed).
 
 ## Quando mudar algo
 
