@@ -13,7 +13,8 @@
 //     runtime do Claude Design montar a página normalmente (nada muda no visual).
 //  5. Carrega React do próprio site (/vendor) com defer, em vez do unpkg.
 //  6. Converte imagens pesadas para WebP no tamanho em que aparecem.
-//  7. Aplica noindex/títulos do tools/seo.config.json, injeta Schema.org
+//  7. Serve a fonte Inter do próprio site (pré-carregada, sem "pulo" de layout).
+//  8. Aplica noindex/títulos do tools/seo.config.json, injeta Schema.org
 //     (tools/schema.json + Service + BreadcrumbList), gera sitemap.xml e llms-full.txt.
 
 import fs from 'node:fs';
@@ -188,10 +189,11 @@ function headInfo(html) {
   return { canon, robots, noindex: /noindex/i.test(robots), title, desc };
 }
 
-function extraSchema(up, info) {
+function extraSchema(up, info, existing = '') {
   const blocks = [schemaOrg];
   const clean = (info.title || '').replace(/\s*[|–-]\s*NX Digital\s*$/i, '').trim();
-  if (up !== '/' && !info.noindex) {
+  // a página já traz BreadcrumbList própria (ex.: Nossa história)? não duplica
+  if (up !== '/' && !info.noindex && !/"BreadcrumbList"/.test(existing)) {
     blocks.push({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -229,6 +231,38 @@ function lazyImgs(html, hero) {
     if (!/\sdecoding=/i.test(a)) a += ' decoding="async"';
     return `<img${a}${slash}>`;
   });
+}
+
+// ---------- fonte Inter servida pelo próprio site ----------
+// Antes a Inter vinha do Google Fonts: o texto aparecia com a fonte do sistema e
+// "pulava" quando a Inter chegava (CLS alto no PageSpeed). Agora o arquivo fica no
+// próprio domínio, é pré-carregado e há uma fonte de reserva com as medidas da Inter.
+// Arquivos: pacote @fontsource-variable/inter (npm), copiados para /fonts no build.
+const FONT_SRC = path.join(ROOT, 'node_modules/@fontsource-variable/inter/files');
+const FONT_FILES = ['inter-latin-wght-normal.woff2', 'inter-latin-ext-wght-normal.woff2'];
+const FONT_HEAD = [
+  '<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>',
+  '<style>',
+  "@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(/fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}",
+  "@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(/fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}",
+  // medidas calculadas com @capsizecss/metrics (Inter x Arial)
+  "@font-face{font-family:'Inter Fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans');ascent-override:90.44%;descent-override:22.52%;line-gap-override:0%;size-adjust:107.12%}",
+  '</style>',
+].join('\n');
+
+function selfHostFont(html) {
+  let found = false;
+  html = html.replace(/<link\s+rel=["']preconnect["']\s+href=["']https:\/\/fonts\.(?:googleapis|gstatic)\.com["'][^>]*>\s*/gi, '');
+  html = html.replace(/<link\b[^>]*fonts\.googleapis\.com\/css2\?family=Inter(?::[^"'&]*)?&(?:amp;)?display=swap["'][^>]*>/gi, () => {
+    if (found) return '';
+    found = true;
+    return FONT_HEAD;
+  });
+  if (!found) return html;
+  // "Inter, ..." -> "Inter, Inter Fallback, ..." em CSS e estilos inline.
+  // Sem aspas de propósito: o nome também aparece dentro de strings de JavaScript
+  // (ex.: o PDF da proposta em /planos) e aspas ali quebrariam o código.
+  return html.replace(/(font-family:\s*)((?:&quot;|['"])?Inter(?:&quot;|['"])?)\s*,/gi, '$1$2,Inter Fallback,');
 }
 
 const BOOT_INLINE = `<script>(function(){var t=document.getElementById('dc-tpl');if(!t)return;var d=document.createElement('div');d.innerHTML=t.textContent;var e=d.firstElementChild;t.parentNode.insertBefore(e,t);t.parentNode.removeChild(t);})();</script>`;
@@ -270,13 +304,13 @@ function transformDc(src, rel, up, r) {
     head +
     '\n<!-- SEO: conteúdo do <helmet> movido para o head pelo tools/build.mjs -->\n' +
     helmet.trim() + '\n' +
-    extraSchema(up, info) + '\n' +
+    extraSchema(up, info, helmet) + '\n' +
     between +
     `<div id="dc-prerender">${snap}</div>\n` +
     `<script type="text/x-dc-template" id="dc-tpl">${open[0]}${tpl}</x-dc></script>\n` +
     BOOT_INLINE +
     after;
-  return { html: out, info };
+  return { html: selfHostFont(out), info };
 }
 
 function transformPlain(src, up) {
@@ -287,8 +321,8 @@ function transformPlain(src, up) {
   const robots = cfg.noindex[up];
   if (robots && !/<meta\s+name=["']robots["']/i.test(h)) h = h.replace(/<\/title>/i, `</title>\n<meta name="robots" content="${robots}">`);
   const info = headInfo(h);
-  if (!/application\/ld\+json/.test(h)) h = h.replace('</head>', extraSchema(up, info) + '\n</head>');
-  return { html: h, info };
+  if (!/application\/ld\+json/.test(h)) h = h.replace('</head>', extraSchema(up, info, h) + '\n</head>');
+  return { html: selfHostFont(h), info };
 }
 
 // ---------- imagens ----------
@@ -336,6 +370,8 @@ async function optimizeImages(pages, sizeMap) {
 async function main() {
   rmrf(OUT);
   copyTree(ROOT, OUT);
+  fs.mkdirSync(path.join(OUT, 'fonts'), { recursive: true });
+  for (const f of FONT_FILES) fs.copyFileSync(path.join(FONT_SRC, f), path.join(OUT, 'fonts', f));
   const all = walkHtml(ROOT).filter((f) => !/^google[0-9a-f]+\.html$/.test(f) && f !== '404.html');
   // Pasta duplicada (x/index.html quando x.html existe): /x/ vira redirecionamento para /x.
   // Assim só a versão principal precisa ser mantida e o Google não vê conteúdo duplicado.
