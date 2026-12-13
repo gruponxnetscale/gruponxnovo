@@ -166,10 +166,14 @@ function cleanHelmet(h, up, rel) {
     if (/<title>[\s\S]*?<\/title>/i.test(h)) h = h.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(o.title)}</title>`);
     else h = `<title>${esc(o.title)}</title>\n` + h;
     h = h.replace(/(<meta\s+property=["']og:title["']\s+content=")[^"]*/i, `$1${esc(o.title)}`);
+    h = h.replace(/(<meta\s+name=["']twitter:title["']\s+content=")[^"]*/i, `$1${esc(o.title)}`);
   }
   if (o.description) {
     if (/<meta\s+name=["']description["'][^>]*>/i.test(h)) h = h.replace(/(<meta\s+name=["']description["']\s+content=")[^"]*/i, `$1${esc(o.description)}`);
     else h = `<meta name="description" content="${esc(o.description)}">\n` + h;
+    // a mesma descrição vale para quando o link é compartilhado (WhatsApp, LinkedIn, Facebook…)
+    h = h.replace(/(<meta\s+property=["']og:description["']\s+content=")[^"]*/i, `$1${esc(o.description)}`);
+    h = h.replace(/(<meta\s+name=["']twitter:description["']\s+content=")[^"]*/i, `$1${esc(o.description)}`);
   }
   if (o.canonical && !/rel=["']canonical["']/i.test(h)) h = `<link rel="canonical" href="${SITE}${o.canonical}">\n` + h;
   const robots = cfg.noindex[up];
@@ -206,16 +210,25 @@ function extraSchema(up, info, existing = '') {
   }
   // só cria o Service se a página ainda não tiver um próprio (evita duplicar)
   if (cfg.services[up] && !info.noindex && !/"@type"\s*:\s*"Service"/.test(existing)) {
+    // no seo.config: "nome" (Brasil todo) ou { name, local: true } (Tubarão e região + Brasil)
+    const sv = typeof cfg.services[up] === 'string' ? { name: cfg.services[up] } : cfg.services[up];
+    const area = sv.local
+      ? [
+          { '@type': 'City', name: 'Tubarão', containedInPlace: { '@type': 'State', name: 'Santa Catarina' } },
+          ...['Capivari de Baixo', 'Laguna', 'Gravatal', 'Braço do Norte', 'Jaguaruna', 'Imbituba', 'Criciúma'].map((n) => ({ '@type': 'City', name: n })),
+          { '@type': 'Country', name: 'Brasil' },
+        ]
+      : { '@type': 'Country', name: 'Brasil' };
     blocks.push({
       '@context': 'https://schema.org',
       '@type': 'Service',
       '@id': SITE + up + '#servico',
-      name: cfg.services[up],
-      serviceType: cfg.services[up],
+      name: sv.name,
+      serviceType: sv.name,
       description: info.desc || undefined,
       url: SITE + up,
       provider: { '@id': SITE + '/#empresa' },
-      areaServed: { '@type': 'Country', name: 'Brasil' },
+      areaServed: area,
       availableChannel: { '@type': 'ServiceChannel', serviceUrl: SITE + '/fale-com-o-especialista' },
     });
   }
