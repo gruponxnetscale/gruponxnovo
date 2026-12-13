@@ -47,6 +47,7 @@ pelo build; a versão publicada é gerada em `_site/`.
 | `googlea99af147e00e01c9.html`, `BingSiteAuth.xml` | verificações do Google e do Bing |
 | `404.html` | página de erro própria |
 | `tubarao-sc.html` | página local "NX Digital em Tubarão/SC" (busca local + região sul de SC) |
+| `chatbot-whatsapp-tubarao-sc.html`, `api-oficial-whatsapp-tubarao-sc.html`, `agente-de-ia-tubarao-sc.html` | páginas locais por solução, ligadas a partir de `/tubarao-sc` |
 
 **Ao reexportar o layout novo, manter também no rodapé:** o link do endereço para o Google Maps,
 "Avalie a NX no Google" e "NX Digital em Tubarão/SC" (`/tubarao-sc`). E, nos formulários, o
@@ -62,3 +63,10 @@ pelo build; a versão publicada é gerada em `_site/`.
 - **Página que não deve aparecer no Google**: adicionar em `noindex` no `tools/seo.config.json`.
 - **Rodar o build localmente**: `npm ci && npx playwright install chromium && npm run build`
   (resultado em `_site/`).
+
+## Títulos e descrições que sobrevivem a uma reexportação
+
+As descrições das páginas (o texto que aparece no Google e quando o link é compartilhado) ficam em
+`tools/seo.config.json`, em `overrides`. O build aplica esses textos por cima do que vier do layout,
+então eles continuam valendo mesmo se o site for reexportado do Claude Design. Para mudar uma
+descrição, edite ali (ideal: 140 a 160 caracteres).

@@ -8,7 +8,71 @@
     "/mapa-do-site": "noindex, follow",
     "/kanban": "noindex, follow"
   },
-  "overrides": {},
+  "overrides": {
+    "/relatorios": {
+      "description": "Relatórios de atendimento em tempo real na NX: conversas, tempo de resposta, vendas e desempenho por canal, equipe e atendente no WhatsApp e no Instagram."
+    },
+    "/suporte": {
+      "description": "Suporte humanizado da NX Digital, feito por gente de verdade: atendimento por e-mail, grupo exclusivo no WhatsApp e número oficial de suporte para a sua equipe."
+    },
+    "/integracoes-personalizadas": {
+      "description": "Integrações personalizadas entre a NX e os sistemas da sua empresa, como ERP, CRM, e-commerce e plataformas de pedidos, para atender e vender pelo WhatsApp."
+    },
+    "/copiloto-de-ia": {
+      "description": "Copiloto de IA para atendentes: sugere respostas com base no contexto da conversa e analisa o sentimento do cliente no WhatsApp para a equipe responder melhor."
+    },
+    "/integracao-instagram": {
+      "description": "Integração do Instagram com a NX: Direct e comentários no mesmo painel do WhatsApp, com vários atendentes, distribuição automática de conversas e automações."
+    },
+    "/integracao-whatsapp": {
+      "description": "Vários atendentes no mesmo número de WhatsApp, com chatbot, agente de IA, setores e transferência de conversas. Pela API oficial da Meta ou pela API comum."
+    },
+    "/crm-inteligente": {
+      "description": "CRM inteligente e funil de vendas integrado ao WhatsApp: Kanban de negociações, calendário de follow-up e dashboard em tempo real para a sua equipe vender mais."
+    },
+    "/criacao-de-site": {
+      "description": "Criação de sites e landing pages profissionais, feitos sob medida pela NX Digital e integrados ao WhatsApp e ao Instagram para transformar visitas em clientes."
+    },
+    "/seja-um-parceiro": {
+      "description": "Programa Indique e Ganhe da NX Digital: indique empresas para a plataforma de atendimento no WhatsApp e ganhe desconto na mensalidade ou comissão por venda."
+    },
+    "/chatbot": {
+      "description": "Chatbot para WhatsApp com menu de opções que direciona cada cliente ao setor certo, 24h por dia, reduzindo filas e tarefas repetitivas. Configurado pela NX."
+    },
+    "/fale-com-o-especialista": {
+      "description": "Fale com um especialista da NX Digital e veja como organizar o atendimento da empresa no WhatsApp, Instagram e Messenger, com vários atendentes, chatbot e IA."
+    },
+    "/nossa-historia": {
+      "description": "A história da NX Digital: desde 2024 em Tubarão (SC), parceira oficial da Meta, com mais de 700 empresas e 3.500 pessoas atendendo clientes pela plataforma."
+    },
+    "/agente-de-ia": {
+      "description": "Agente de IA para WhatsApp que atende 24h, entende áudio e imagem e responde em áudio, vendendo mesmo fora do horário. Implementado e treinado pela NX Digital."
+    },
+    "/disparo-em-massa": {
+      "description": "Disparo em massa no WhatsApp com agendamento, intervalo entre envios, mídia e variações de texto. Pela API oficial da Meta, com modelos aprovados, ou API comum."
+    },
+    "/automacao-personalizada": {
+      "description": "Automação personalizada para o seu negócio: a NX Digital avalia a viabilidade e automatiza processos de atendimento, vendas e operação com WhatsApp e IA."
+    },
+    "/demo-intuitiva": {
+      "description": "Tour interativo da NX Digital: navegue pela plataforma por dentro, com atendimento no WhatsApp, agentes de IA, chatbot, CRM, kanban e campanhas. Sem cadastro."
+    },
+    "/demo-intuitiva-chatbot": {
+      "description": "Tour interativo do chatbot da NX Digital: veja por dentro como o menu de opções no WhatsApp leva cada cliente ao setor certo, 24h por dia. Sem cadastro."
+    },
+    "/demo-intuitiva-atendimento": {
+      "description": "Tour interativo do atendimento da NX Digital: veja por dentro vários atendentes no mesmo WhatsApp, com filas, setores e transferência de conversas."
+    },
+    "/demo-intuitiva-ia": {
+      "description": "Tour interativo do agente de IA da NX Digital: veja como a IA atende no WhatsApp 24h, entende o cliente e passa a conversa para a equipe. Sem cadastro."
+    },
+    "/demo-intuitiva-disparo": {
+      "description": "Tour interativo do disparo em massa da NX Digital: veja por dentro como criar, agendar e acompanhar campanhas de mensagens no WhatsApp. Sem cadastro."
+    },
+    "/demo-intuitiva-crm": {
+      "description": "Tour interativo do CRM da NX Digital: veja por dentro o funil de vendas em Kanban, as negociações e o follow-up integrados ao WhatsApp. Sem cadastro."
+    }
+  },
   "sitemapExtra": [
     "/tour",
     "/demo-intuitiva"
@@ -26,7 +90,23 @@
     "/criacao-de-site": "Criação de sites e landing pages",
     "/automacao-personalizada": "Automação personalizada",
     "/trafego-pago": "Tráfego pago (Meta Ads e Google Ads)",
-    "/suporte": "Suporte humanizado"
+    "/suporte": "Suporte humanizado",
+    "/tubarao-sc": {
+      "name": "Atendimento no WhatsApp com IA em Tubarão/SC",
+      "local": true
+    },
+    "/chatbot-whatsapp-tubarao-sc": {
+      "name": "Chatbot para WhatsApp em Tubarão/SC",
+      "local": true
+    },
+    "/api-oficial-whatsapp-tubarao-sc": {
+      "name": "API oficial do WhatsApp em Tubarão/SC",
+      "local": true
+    },
+    "/agente-de-ia-tubarao-sc": {
+      "name": "Agente de IA para WhatsApp em Tubarão/SC",
+      "local": true
+    }
   },
   "unknownImageMaxWidth": 1200,
   "imageMinBytes": 30000
