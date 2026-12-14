@@ -5,7 +5,7 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var r=document.documentElement;var b=t.closest(".hdr-burger");if(b){var o=r.classList.toggle("nx-menu");b.setAttribute("aria-expanded",o?"true":"false");b.setAttribute("aria-label",o?"Fechar menu":"Abrir menu");return}var nb=t.closest("header .head-nav > div > button");if(nb&&window.matchMedia("(max-width:920px)").matches){var d=nb.parentElement,was=d.classList.contains("nx-open");document.querySelectorAll("header .head-nav > div.nx-open").forEach(function(x){x.classList.remove("nx-open")});if(!was)d.classList.add("nx-open");return}if(t.closest("header a")){r.classList.remove("nx-menu")}});</script>
-<script>(function(){var f=function(){document.documentElement.classList.toggle("nx-sc",window.scrollY>12)};window.addEventListener("scroll",f,{passive:true});f();})();</script>
+<script>(function(){var f=function(){var b=document.body;document.documentElement.classList.toggle("nx-sc",Math.max(window.scrollY||0,document.documentElement.scrollTop||0,b?b.scrollTop:0)>12)};window.addEventListener("scroll",f,{passive:true});document.addEventListener("scroll",f,{passive:true,capture:true});f();})();</script>
 <script src="./support.js"></script>
 </head>
 <body>
