@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var r=document.documentElement;var b=t.closest(".hdr-burger");if(b){var o=r.classList.toggle("nx-menu");b.setAttribute("aria-expanded",o?"true":"false");b.setAttribute("aria-label",o?"Fechar menu":"Abrir menu");return}var nb=t.closest("header .head-nav > div > button");if(nb&&window.matchMedia("(max-width:920px)").matches){var d=nb.parentElement,was=d.classList.contains("nx-open");document.querySelectorAll("header .head-nav > div.nx-open").forEach(function(x){x.classList.remove("nx-open")});if(!was)d.classList.add("nx-open");return}if(t.closest("header a")){r.classList.remove("nx-menu")}});</script>
 <script src="./support.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18554704161"></script>
 <script>
@@ -36,9 +37,10 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
 <meta name="twitter:image" content="https://gruponxdigital.com/assets/og-nx.png">
 <meta name="keywords" content="NX Digital, Grupo NX Digital, NX Systems, nxsystems, nxdigital, plataforma de atendimento WhatsApp, multiatendimento, chatbot, agente de IA, API oficial do WhatsApp">
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="icon" type="image/png" href="assets/nx-logo.png" />
-<link rel="apple-touch-icon" href="assets/nx-logo.png" />
-<link rel="shortcut icon" type="image/png" href="assets/nx-logo.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-nx-48.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-nx-192.png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon-nx.png" />
+<link rel="shortcut icon" type="image/png" href="assets/favicon-nx-48.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -270,6 +272,156 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
   form.nx-checked input:invalid,form.nx-checked select:invalid,form.nx-checked textarea:invalid{border-color:#ef4444!important;background:#fff5f5!important;box-shadow:0 0 0 3px rgba(239,68,68,.12)!important}
   form.nx-checked input[type=checkbox]:invalid{outline:2px solid #ef4444;outline-offset:2px}
   form.nx-checked label:has(input[type=checkbox]:invalid){color:#ef4444!important}
+
+  /* ===== HERO: fundo e notebook no padrão do nxcobranca.com.br ===== */
+  .hero-nx{position:relative;z-index:0}
+  .hero-bg{position:absolute;left:0;right:0;top:-200px;bottom:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(70% 60% at 85% -5%,rgba(79,172,255,.75),transparent 60%),radial-gradient(50% 50% at 0% 100%,rgba(11,123,255,.35),transparent 70%),linear-gradient(165deg,#0c6bf0 0%,#0a4fd6 46%,#0a2fa8 100%)}
+  .hero-bg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px);background-size:34px 34px;-webkit-mask-image:radial-gradient(80% 70% at 70% 30%,#000,transparent 75%);mask-image:radial-gradient(80% 70% at 70% 30%,#000,transparent 75%);opacity:.7;animation:heroDots 30s linear infinite}
+  .hero-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.2) 30%,rgba(255,255,255,.6) 60%,rgba(255,255,255,.9) 84%,#fff 100%)}
+  .hero-orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+  .ho1{width:520px;height:520px;background:#3b9bff;right:-120px;top:-120px;animation:heroOrb 14s ease-in-out infinite}
+  .ho2{width:380px;height:380px;background:#0a2fa8;left:-100px;bottom:60px;animation:heroOrb 18s ease-in-out infinite reverse}
+  @keyframes heroDots{to{background-position:340px 340px}}
+  @keyframes heroOrb{50%{transform:translate(40px,30px) scale(1.12)}}
+  .hero-lap{position:relative;padding:70px 0 84px;perspective:1600px}
+  .lap-tilt{transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
+  .lap{position:relative;z-index:1;width:100%;margin:0 auto;filter:drop-shadow(0 50px 60px rgba(2,10,70,.55));animation:lapIn 1.3s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes lapIn{from{transform:translateY(46px) rotateX(12deg) scale(.94)}to{transform:none}}
+  .lap-top{position:relative;background:#0b1220;border:1px solid #2a3550;border-radius:18px 18px 8px 8px;padding:2.3% 2.3% 2.9%}
+  .lap-top::before{content:"";position:absolute;top:.9%;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#2b3650}
+  .lap-scr{position:relative;aspect-ratio:1104/690;border-radius:4px;overflow:hidden;background:#fafafa}
+  .lap-scr img{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .lap-base{position:relative;height:16px;margin:0 -7%;background:linear-gradient(180deg,#e9edf5 0%,#c6cddc 55%,#8f99ae 100%);border-radius:2px 2px 16px 16px}
+  .lap-base::before{content:"";position:absolute;top:0;left:50%;width:16%;height:6px;margin-left:-8%;background:#aab3c6;border-radius:0 0 8px 8px}
+  .hfloat{position:absolute;z-index:3;display:grid;grid-template-columns:32px 1fr auto;gap:11px;align-items:center;min-width:218px;padding:11px 14px 11px 13px;border-radius:12px;background:#fff;color:#0B1220;white-space:nowrap;box-shadow:0 1px 2px rgba(3,14,80,.14),0 18px 36px -12px rgba(3,14,80,.5);animation:hfl 8s ease-in-out infinite,hslide .8s cubic-bezier(.2,.8,.2,1) both}
+  .hfloat::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:0 3px 3px 0;background:var(--acc,#0756FF)}
+  .hfloat .hic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
+  .hfloat b{display:block;font-size:12.5px;font-weight:700;line-height:1.25;color:#0B1220}
+  .hfloat small{display:block;font-size:11.5px;line-height:1.3;color:#64739a;margin-top:1px}
+  .hfloat time{align-self:start;font-size:11px;color:#94a3b8;margin-left:6px}
+  .hf2{right:-1%;top:4px;--acc:#0756FF;animation-delay:-2.3s,1.1s}
+  .hf1{left:-3%;bottom:18px;--acc:#16a34a;animation-delay:0s,1.3s}
+  .hf3{right:3%;bottom:-8px;--acc:#6366f1;animation-delay:-4.6s,1.5s}
+  @keyframes hfl{50%{transform:translateY(-4px)}}
+  @keyframes hslide{0%{opacity:0;translate:0 14px}100%{opacity:1;translate:0}}
+  @media(min-width:921px){
+    .hero-nx{display:flex;align-items:center;min-height:calc(100vh - 99px)}
+    .hero-nx > .hero-pad{width:100%;max-width:1280px!important;padding:100px 32px 122px!important}
+    .hero-grid.has-lap{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;align-items:center!important;gap:64px!important}
+  }
+  @media(max-width:920px){
+    .hero-bg::after{height:80px}
+    .hero-nx > .hero-pad.hero-pad{padding-bottom:96px!important}
+    .hero-grid > div.hero-lap.hero-lap{order:-1!important;margin:0!important;line-height:normal!important;display:block!important;padding:30px 10px 34px!important}
+    .hero-grid > div.hero-lap .lap-scr img{width:100%!important;max-width:none!important;margin:0!important;height:100%!important}
+    .hero-grid.has-lap > div:first-child > div:first-child{margin:0 0 22px!important}
+    .lap{max-width:560px}
+  }
+  @media(min-width:921px) and (max-height:860px){
+    .hero-nx .h1-xl{font-size:48px!important;letter-spacing:-1.8px!important}
+    .hero-nx > .hero-pad{padding:92px 32px 104px!important}
+    .hero-lap{padding:62px 0 76px}
+    .hero-grid.has-lap{grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr)!important}
+  }
+  @media(min-width:921px) and (max-height:800px){
+    .hero-nx .h1-xl{font-size:42px!important;letter-spacing:-1.5px!important}
+    .hero-nx p{margin-bottom:22px!important}
+    .hero-nx > .hero-pad{padding:84px 32px 96px!important}
+    .hero-lap{padding:56px 0 72px}
+  }
+  @media(max-width:760px){.hfloat{display:none}}
+  @media(max-width:920px){.hero-grid > div.hero-lap.hero-lap{padding-top:20px!important}}
+  @media(prefers-reduced-motion:reduce){.hero-bg::before,.hero-orb,.lap,.hfloat{animation:none!important}.lap-tilt{transition:none}}
+
+  /* ===== CABEÇALHO no padrão do nxcobranca.com.br: transparente no topo, branco ao rolar ===== */
+  .hdr-logo .logo-w{display:none!important}
+  @media(min-width:921px){
+    header.hdr-home{position:fixed!important;left:0;right:0;top:0;background:transparent!important;transition:background .25s ease,box-shadow .25s ease}
+    header.hdr-home .hdr-in{max-width:1280px!important;padding:0 8px!important}
+    header.hdr-home .hdr-pill{background:transparent!important;border-radius:0!important;box-shadow:none!important}
+    header.hdr-home .hdr-pill > .wrap-pad{max-width:none!important;padding:18px 24px!important;transition:padding .25s ease}
+    header.hdr-home .hdr-logo .logo-w{display:block!important}
+    header.hdr-home .hdr-logo .logo-b{display:none!important}
+    header.hdr-home .head-nav > div > button{color:#fff!important}
+    header.hdr-home .head-nav > div > button:hover{color:#bcd2ff!important}
+    header.hdr-home a.hdr-cta{background:#fff!important;color:#0756FF!important;box-shadow:0 10px 24px -12px rgba(0,0,0,.35)!important}
+    html.nx-sc header.hdr-home{background:rgba(255,255,255,.9)!important;-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);box-shadow:0 1px 0 rgba(15,23,42,.07),0 12px 30px -20px rgba(15,23,42,.3)}
+    html.nx-sc header.hdr-home .hdr-pill > .wrap-pad{padding:12px 24px!important}
+    html.nx-sc header.hdr-home .hdr-logo .logo-w{display:none!important}
+    html.nx-sc header.hdr-home .hdr-logo .logo-b{display:block!important}
+    html.nx-sc header.hdr-home .head-nav > div > button{color:#334155!important}
+    html.nx-sc header.hdr-home .head-nav > div > button:hover{color:#0756FF!important}
+    html.nx-sc header.hdr-home a.hdr-cta{background:#0756FF!important;color:#fff!important;box-shadow:0 8px 20px -8px rgba(7,86,255,.6)!important}
+  }
+  @media(max-width:920px){
+    header.hdr-home{background:#fff!important;box-shadow:0 2px 10px -4px rgba(15,23,42,.25)}
+    header.hdr-home .hdr-in{padding:0!important;max-width:none!important}
+    header.hdr-home .hdr-pill{border-radius:0!important;box-shadow:none!important}
+    header.hdr-home .hdr-logo img{height:26px!important}
+  }
+
+  /* ===== PLATAFORMA: telas do NX Systems em abas ===== */
+  .plat-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#bcd2ff}
+  .plat-eyebrow::before{content:"";width:28px;height:1.5px;background:#bcd2ff}
+  .plat-grid{display:grid;grid-template-columns:236px minmax(0,1fr);gap:28px;align-items:start}
+  .plat-tabs{display:flex;flex-direction:column;gap:6px}
+  .plat-tab{position:relative;display:flex;align-items:center;gap:13px;width:100%;padding:14px 18px;border-radius:14px;border:1px solid transparent;background:transparent;color:#dbe6ff;font:600 16px 'Inter',sans-serif;text-align:left;cursor:pointer;overflow:hidden;transition:background .15s,border-color .15s,color .15s}
+  .plat-tab:hover{background:rgba(255,255,255,.08);color:#fff}
+  .plat-tab.on{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:#fff;box-shadow:0 10px 24px -14px rgba(0,0,0,.45)}
+  .plat-tab:focus-visible{outline:3px solid #bcd2ff;outline-offset:2px}
+  .plat-tab svg{flex-shrink:0}
+  .plat-prog{position:absolute;left:18px;right:18px;bottom:0;height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+  .plat-prog::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:platProg 6s linear both}
+  @keyframes platProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .plat-win{background:#fff;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.55);box-shadow:0 40px 80px -30px rgba(2,10,70,.65)}
+  .plat-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#f3f5fa;border-bottom:1px solid #e3e8f2}
+  .plat-bar i{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+  .plat-url{margin-left:12px;flex:1;min-width:0;max-width:380px;display:flex;align-items:center;gap:7px;font-size:13px;color:#64748b;background:#fff;border:1px solid #e3e8f2;border-radius:8px;padding:5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .plat-url svg{flex-shrink:0}
+  .plat-scr{position:relative;aspect-ratio:1380/863;background:#fafafa}
+  .plat-scr img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .45s ease}
+  .plat-scr img.on{opacity:1}
+  .plat-cap-t{font-size:22px;font-weight:800;line-height:1.25;color:#fff;margin:26px 0 6px;letter-spacing:-.4px}
+  .plat-cap-d{font-size:17px;line-height:1.55;color:#d3e0ff;max-width:640px}
+  .plat-note{font-size:13px;color:#a9c4ff;margin-top:18px}
+  @media(max-width:920px){
+    .plat-sec{padding:64px 0!important}
+    .plat-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+    .plat-tabs{flex-direction:row;overflow-x:auto;gap:8px;padding:2px 2px 8px;scrollbar-width:none}
+    .plat-tabs::-webkit-scrollbar{display:none}
+    .plat-tab{width:auto;flex:none;padding:11px 16px;font-size:14.5px;white-space:nowrap}
+    .plat-prog{left:14px;right:14px}
+    .plat-cap-t{font-size:19px;margin-top:20px}
+    .plat-cap-d{font-size:15.5px}
+  }
+  @media(prefers-reduced-motion:reduce){.plat-prog{display:none}.plat-scr img{transition:none}}
+
+  /* ===== CELULAR: cabeçalho compacto com botão de menu ===== */
+  .hdr-burger{display:none}
+  @media(max-width:920px){
+    header .wrap-pad{padding:10px 14px!important}
+    header .hdr-logo img{height:28px!important}
+    header .wrap-pad > div:last-child > div:first-child{top:4px!important;right:12px!important;align-items:center!important}
+    header .wrap-pad > div:first-child{padding-right:150px!important}
+    header .wrap-pad > div:last-child > div:first-child button.hdr-burger{width:40px!important;height:40px!important;border-radius:10px!important;overflow:visible!important}
+    header .hdr-burger{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:40px;height:40px;margin-left:8px;padding:0 10px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    header .hdr-burger span{display:block;height:2px;border-radius:2px;background:#0B1220;transition:transform .2s ease,opacity .2s ease}
+    html.nx-menu header .hdr-burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+    html.nx-menu header .hdr-burger span:nth-child(2){opacity:0}
+    html.nx-menu header .hdr-burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+    html:not(.nx-menu) header .head-nav{display:none!important}
+    html:not(.nx-menu) header .wrap-pad > div:last-child > a{display:none!important}
+    html.nx-menu header .wrap-pad > div:last-child{padding-top:10px!important}
+    html.nx-menu header .head-nav{display:flex!important;flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;gap:0!important;padding:6px 0 4px!important;max-height:calc(100vh - 150px);overflow-y:auto!important;overflow-x:hidden!important}
+    html.nx-menu header .head-nav > div{position:relative!important;width:100%}
+    html.nx-menu header .head-nav > div > button{width:100%;justify-content:space-between!important;padding:13px 4px!important;font-size:15.5px!important;border-bottom:1px solid #eef2f8!important}
+    header .head-nav > div > div{display:none!important}
+    header .head-nav > div.nx-open > div{display:block!important;position:static!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;padding:6px 0 10px!important;width:auto!important}
+    header .head-nav > div.nx-open > div > div{box-shadow:none!important;border:0!important;padding:4px!important;min-width:0!important;width:100%!important;max-height:none!important;background:#f5f8fe!important;border-radius:12px!important}
+    header .head-nav > div.nx-open > div a{font-size:14.5px!important;padding:11px 12px!important;white-space:normal!important}
+    header .head-nav > div.nx-open > button svg{transform:rotate(180deg)!important}
+    .hfloat{display:none!important}
+  }
 </style>
 <script type="application/ld+json" id="ld-org">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://gruponxdigital.com/#empresa","name":"NX Digital","legalName":"GRUPO NX NETSCALE LTDA","alternateName":["NX Digital","Grupo NX Digital","NX Systems","NXSystems","nxsystems.com.br","nxdigital.com.br"],"url":"https://gruponxdigital.com/","logo":"https://gruponxdigital.com/assets/nx-logo.png","image":"https://gruponxdigital.com/assets/og-nx.png","description":"Atendimento no WhatsApp com IA e API oficial da Meta: vários atendentes, chatbot e CRM. Empresa de Tubarão/SC que implanta e treina seu time em todo o Brasil.","telephone":"+55 48 93618-1649","email":"atendimento@nxsystems.com.br","taxID":"59.935.008/0001-92","address":{"@type":"PostalAddress","streetAddress":"Av. Expedicionário José Pedro Coelho, 1237 – Centro","addressLocality":"Tubarão","addressRegion":"SC","postalCode":"88701-005","addressCountry":"BR"},"areaServed":{"@type":"Country","name":"Brasil"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"}],"contactPoint":{"@type":"ContactPoint","telephone":"+55 48 93618-1649","email":"atendimento@nxsystems.com.br","contactType":"customer service","areaServed":"BR","availableLanguage":"Portuguese"},"sameAs":["https://www.linkedin.com/company/gruponxdigital","https://www.instagram.com/gruponxdigital","https://share.google/fTS3kfCBKzPtnI7oy"]}</script>
 <script type="application/ld+json" id="ld-site">{"@context":"https://schema.org","@type":"WebSite","name":"NX Digital","alternateName":["Grupo NX Digital","NX Systems","NXSystems","nxsystems.com.br","nxdigital.com.br"],"url":"https://gruponxdigital.com/","inLanguage":"pt-BR","publisher":{"@id":"https://gruponxdigital.com/#empresa"}}</script>
@@ -304,16 +456,19 @@ window.nxValidate=function(f){
 </script>
 </helmet>
 
-<div style="width:100%;overflow-x:hidden;background:#fff">
+<div style="width:100%;overflow-x:hidden;overflow-x:clip;background:#fff">
 
   <!-- ===================== HEADER ===================== -->
-  <header style="position:sticky;top:0;z-index:50;padding:0;background:#0547d2">
+  <header class="hdr-home" style="position:sticky;top:0;z-index:50;padding:0;background:transparent">
     
-    <div style="max-width:1240px;margin:0 auto;padding:12px 24px 0">
-    <div style="background:#fff;border-radius:22px;box-shadow:0 14px 40px -16px rgba(7,86,255,.35)">
+    <div class="hdr-in" style="max-width:1240px;margin:0 auto;padding:12px 24px 0">
+    <div class="hdr-pill" style="background:#fff;border-radius:22px;box-shadow:0 14px 40px -16px rgba(7,86,255,.35)">
     <div class="wrap-pad" style="max-width:1200px;margin:0 auto;padding:8px 28px;display:flex;align-items:center;justify-content:space-between">
       <div style="display:flex;align-items:center;gap:8px">
-        <img src="assets/nx-logo.png" alt="NX Digital" style="height:40px;object-fit:contain;display:block" />
+        <a href="/" class="hdr-logo" aria-label="NX Digital, página inicial" style="display:flex;align-items:center">
+          <img class="logo-w" src="assets/nx-logo-branco.png" alt="NX Digital" width="295" height="116" style="height:30px;width:auto;display:block" />
+          <img class="logo-b" src="assets/nx-logo-azul.png" alt="NX Digital" width="295" height="116" style="height:30px;width:auto;display:block" />
+        </a>
       </div>
       <nav class="head-nav" style="display:flex;align-items:center;gap:32px">
         <div style="position:relative" onMouseEnter="{{ openSol }}" onMouseLeave="{{ closeSol }}">
@@ -339,6 +494,7 @@ window.nxValidate=function(f){
           <button onClick="{{ toggleQuem }}" style="display:inline-flex;align-items:center;gap:6px;background:none;border:none;padding:0;cursor:pointer;color:#334155;font-weight:600;font-size:15px;font-family:inherit;transition:color .15s" style-hover="color:#0756FF">Quem somos<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="{{ quemChevronStyle }}"><path d="m6 9 6 6 6-6"></path></svg></button>
           <div style="{{ quemMenuStyle }}">
             <div style="background:#fff;border:1px solid #eef2f8;border-radius:16px;box-shadow:0 24px 60px -18px rgba(15,23,42,.3);padding:10px;min-width:290px;display:flex;flex-direction:column">
+              <a href="/nossa-historia" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Nossa História</a>
               <a href="/protecao-de-dados" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Proteção de Dados e Segurança</a>
               <a href="/politica-de-chatbot-e-ia" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Política de Chatbot e Inteligência Artificial</a>
               <a href="/politica-de-privacidade" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Política de Privacidade</a>
@@ -347,7 +503,6 @@ window.nxValidate=function(f){
               <a href="/codigo-de-etica" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Código de Ética</a>
               <a href="/politica-anticorrupcao" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Política Anticorrupção</a>
               <a href="/politicas-da-meta" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Políticas da Meta</a>
-              <a href="/nossa-historia" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Nossa História</a>
             </div>
           </div>
         </div>
@@ -374,8 +529,9 @@ window.nxValidate=function(f){
           <button onClick="{{ setLangEn }}" aria-label="English (US)" title="English" style="width:26px;height:19px;border-radius:4px;border:none;padding:0;overflow:hidden;cursor:pointer;background:none;display:flex;transition:transform .15s" style-hover="transform:scale(1.14)">
             <svg width="26" height="19" viewBox="0 0 26 19"><rect width="26" height="19" fill="#fff"/><g fill="#b22234"><rect width="26" height="1.46"/><rect y="2.92" width="26" height="1.46"/><rect y="5.85" width="26" height="1.46"/><rect y="8.77" width="26" height="1.46"/><rect y="11.69" width="26" height="1.46"/><rect y="14.62" width="26" height="1.46"/><rect y="17.54" width="26" height="1.46"/></g><rect width="11.5" height="8.77" fill="#3c3b6e"/></svg>
           </button>
+          <button type="button" class="hdr-burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
         </div>
-        <a href="#form" style="display:inline-flex;align-items:center;gap:8px;background:#0756FF;color:#fff;font-weight:700;font-size:14.5px;padding:12px 24px;border-radius:100px;transition:background .15s;box-shadow:0 8px 20px -8px rgba(7,86,255,.6)" style-hover="background:#0445CC">Fale com o especialista</a>
+        <a href="#form" class="hdr-cta" style="display:inline-flex;align-items:center;gap:8px;background:#0756FF;color:#fff;font-weight:700;font-size:14.5px;padding:12px 24px;border-radius:100px;transition:background .15s;box-shadow:0 8px 20px -8px rgba(7,86,255,.6)" style-hover="background:#0445CC">Fale com o especialista</a>
         <a href="#planos" style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;font-weight:700;font-size:14.5px;padding:12px 24px;border-radius:100px;transition:filter .15s;box-shadow:0 8px 20px -8px rgba(37,211,102,.6)" style-hover="filter:brightness(.95)">Preços e Planos</a>
       </div>
     </div>
@@ -384,11 +540,10 @@ window.nxValidate=function(f){
   </header>
 
   <!-- ===================== HERO (centralizado) ===================== -->
-  <section style="position:relative;background:#0547d2;overflow:hidden">
-    
-      
+  <section class="hero-nx" style="position:relative;z-index:0">
+    <div class="hero-bg" aria-hidden="true"><span class="hero-orb ho1"></span><span class="hero-orb ho2"></span></div>
     <div class="wrap-pad hero-pad" style="max-width:1200px;margin:0 auto;padding:20px 32px 0;position:relative;z-index:2">
-      <div class="hero-grid" style="display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:start">
+      <div class="hero-grid has-lap" style="display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:start">
         <div>
           <div style="display:inline-flex;align-items:center;gap:16px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 20px;margin-bottom:22px;">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2Zm5.6 14.1c-.2.6-1.4 1.2-1.9 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.5-1.2-2.9s.7-2 .9-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.7.5l.8 2c.1.2.1.4 0 .5l-.4.5-.3.3c-.1.1-.3.3-.1.5.1.3.6 1.1 1.4 1.7 1 .8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>
@@ -409,9 +564,32 @@ window.nxValidate=function(f){
             <div style="display:flex;align-items:center;gap:8px;color:#d3e0ff;font-size:14px;font-weight:500"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#bcd2ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Suporte humanizado</div>
           </div>
         </div>
-        <div style="position:relative;display:flex;align-items:flex-end;justify-content:center;margin-bottom:-6px">
-          <div style="position:absolute;bottom:4%;left:50%;transform:translateX(-46%);width:82%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,#2f6bff 0%,#1a4fe0 46%,rgba(26,79,224,0) 72%);z-index:0;pointer-events:none"></div>
-          <img src="assets/moca7-hq.png" alt="Especialista NX sorrindo segurando o celular, com selo Meta Business Partner e +700 empresas" style="position:relative;z-index:1;width:118%;max-width:none;height:auto;display:block;margin-left:-9%" />
+        <div class="hero-lap">
+          <div class="lap-tilt">
+          <div class="lap">
+            <div class="lap-top">
+              <div class="lap-scr">
+                <img src="assets/telas/hero-dashboard.webp" alt="Dashboard do NX Systems com atendimentos, tempos de resposta e gráficos por canal" width="1104" height="690" />
+              </div>
+            </div>
+            <div class="lap-base"></div>
+          </div>
+          </div>
+          <div class="hfloat hf1" aria-hidden="true">
+            <span class="hic" style="background:#dcfce7;color:#15803d"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+            <span><b>Venda fechada</b><small>Funil · etapa Vendido</small></span>
+            <time>agora</time>
+          </div>
+          <div class="hfloat hf2" aria-hidden="true">
+            <span class="hic" style="background:#dbeafe;color:#1d4ed8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
+            <span><b>Nova mensagem</b><small>WhatsApp · fila Comercial</small></span>
+            <time>agora</time>
+          </div>
+          <div class="hfloat hf3" aria-hidden="true">
+            <span class="hic" style="background:#e0e7ff;color:#4338ca"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"></path><path d="M4 8h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"></path><path d="M9 13v2"></path><path d="M15 13v2"></path></svg></span>
+            <span><b>Agente de IA</b><small>Atendeu e transferiu ao setor certo</small></span>
+            <time>agora</time>
+          </div>
         </div>
       </div>
     </div>
@@ -532,6 +710,33 @@ window.nxValidate=function(f){
               <div style="display:flex;flex-direction:column;gap:9px"><div style="width:58%;height:12px;border-radius:6px;background:#b6bcc7"></div><div style="width:86%;height:12px;border-radius:6px;background:#d9dde4"></div></div>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PLATAFORMA (telas do NX Systems) ===================== -->
+  <section id="plataforma" class="plat-sec" style="background:#0547d2;padding:96px 0;scroll-margin-top:80px;overflow:hidden">
+    <div class="wrap-pad" style="max-width:1200px;margin:0 auto;padding:0 32px">
+      <div data-reveal style="text-align:center;max-width:780px;margin:0 auto 48px">
+        <span class="plat-eyebrow">A plataforma</span>
+        <h2 class="sec-title" style="font-size:40px;line-height:1.08;font-weight:900;letter-spacing:-1.4px;color:#fff;margin:14px 0 14px;text-wrap:balance">Conheça a NX <span style="color:#bcd2ff">por dentro</span></h2>
+        <p style="font-size:18px;line-height:1.55;color:#d3e0ff;text-wrap:pretty">Atendimento, chat interno, contatos, funil de vendas, campanhas e agentes de IA em uma plataforma só.</p>
+      </div>
+      <div class="plat-grid">
+        <div class="plat-tabs" role="tablist" aria-label="Telas da plataforma">
+          {{ platTabs }}
+        </div>
+        <div>
+          <div class="plat-win">
+            <div class="plat-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="plat-url"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5z"></path><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>{{ platUrl }}</span></div>
+            <div class="plat-scr">
+              {{ platShots }}
+            </div>
+          </div>
+          <h3 class="plat-cap-t">{{ platTitle }}</h3>
+          <p class="plat-cap-d">{{ platDesc }}</p>
+          <p class="plat-note">Telas ilustrativas, com dados fictícios para demonstração.</p>
         </div>
       </div>
     </div>
@@ -711,7 +916,7 @@ window.nxValidate=function(f){
     <div style="max-width:1180px;margin:0 auto;position:relative;z-index:2">
       <div class="foot-grid" style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:44px;padding-bottom:44px">
         <div>
-          <div style="display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:12px 16px;border-radius:14px;margin-bottom:20px;box-shadow:0 10px 24px -12px rgba(0,0,0,.4)"><img src="assets/nx-logo.png" alt="NX Digital" style="height:40px;object-fit:contain;display:block" /></div>
+          <div style="display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:12px 16px;border-radius:14px;margin-bottom:20px;box-shadow:0 10px 24px -12px rgba(0,0,0,.4)"><img src="assets/nx-logo-azul.png" alt="NX Digital" width="295" height="116" style="height:28px;width:auto;object-fit:contain;display:block" /></div>
           <p style="font-size:14.5px;line-height:1.6;color:#cdddff;max-width:320px;margin:0 0 22px">Plataforma de atendimento multicanal com API oficial da Meta. A gente implementa, configura e treina o seu time.</p>
           <div style="display:flex;gap:10px">
             <a href="https://instagram.com/gruponxdigital" target="_blank" rel="noopener" aria-label="Instagram @gruponxdigital" style="width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;transition:background .15s" style-hover="background:rgba(255,255,255,.24)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.2" fill="#fff" stroke="none"></circle></svg></a>
@@ -774,6 +979,9 @@ window.nxValidate=function(f){
 <script type="text/x-dc" data-dc-script>
 const I18N = {
   es: {
+    "A plataforma":"La plataforma","Conheça a NX":"Conoce NX","por dentro":"por dentro","Atendimento, chat interno, contatos, funil de vendas, campanhas e agentes de IA em uma plataforma só.":"Atención, chat interno, contactos, embudo de ventas, campañas y agentes de IA en una sola plataforma.","Telas ilustrativas, com dados fictícios para demonstração.":"Pantallas ilustrativas, con datos ficticios para demostración.",
+    "Dashboard":"Dashboard","Atendimento":"Atención","Chat privado":"Chat privado","Contatos":"Contactos","Funil de vendas":"Embudo de ventas","Campanhas":"Campañas","Agentes de IA":"Agentes de IA","Painel ao vivo":"Panel en vivo",
+    "Venda fechada":"Venta cerrada","Funil · etapa Vendido":"Embudo · etapa Vendido","Nova mensagem":"Nuevo mensaje","WhatsApp · fila Comercial":"WhatsApp · cola Comercial","Agente de IA":"Agente de IA","Atendeu e transferiu ao setor certo":"Atendió y transfirió al sector correcto","agora":"ahora",
     "Soluções":"Soluciones","Canais":"Canales","Quem somos":"Quiénes somos","Contato":"Contacto",
     "Fale com o especialista":"Habla con el especialista","Teste grátis":"Prueba gratis","Preços e Planos":"Precios y Planes",
     "Parceiro oficial Meta":"Socio oficial de Meta","Parceiro Oficial Meta":"Socio Oficial de Meta",
@@ -862,6 +1070,9 @@ const I18N = {
     "Seu nome":"Tu nombre","Ex: clínica, loja, imobiliária…":"Ej: clínica, tienda, inmobiliaria…"
   },
   en: {
+    "A plataforma":"The platform","Conheça a NX":"See NX","por dentro":"from the inside","Atendimento, chat interno, contatos, funil de vendas, campanhas e agentes de IA em uma plataforma só.":"Support, internal chat, contacts, sales pipeline, campaigns and AI agents in a single platform.","Telas ilustrativas, com dados fictícios para demonstração.":"Illustrative screens with fictitious demo data.",
+    "Dashboard":"Dashboard","Atendimento":"Inbox","Chat privado":"Private chat","Contatos":"Contacts","Funil de vendas":"Sales pipeline","Campanhas":"Campaigns","Agentes de IA":"AI agents","Painel ao vivo":"Live panel",
+    "Venda fechada":"Deal won","Funil · etapa Vendido":"Pipeline · Won stage","Nova mensagem":"New message","WhatsApp · fila Comercial":"WhatsApp · Sales queue","Agente de IA":"AI agent","Atendeu e transferiu ao setor certo":"Answered and routed to the right team","agora":"now",
     "Soluções":"Solutions","Canais":"Channels","Quem somos":"About us","Contato":"Contact",
     "Fale com o especialista":"Talk to a consultant","Teste grátis":"Free trial","Preços e Planos":"Pricing & Plans",
     "Parceiro oficial Meta":"Official Meta Partner","Parceiro Oficial Meta":"Official Meta Partner",
@@ -951,8 +1162,36 @@ const I18N = {
   }
 };
 class Component extends DCLogic {
-  state = { solOpen: false, quemOpen: false, contOpen: false, botTab: 'chatbot', seg: 0, segMode: 'bot' };
+  state = { solOpen: false, quemOpen: false, contOpen: false, botTab: 'chatbot', seg: 0, segMode: 'bot', platTab: 0, platRun: 0 };
   componentDidMount() {
+    // Telas do NX Systems: as abas avançam sozinhas enquanto a seção está na tela
+    try { this._reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { this._reduce = false; }
+    setTimeout(() => {
+      const sec = document.getElementById('plataforma');
+      if (!sec || !('IntersectionObserver' in window)) return;
+      this._platObs = new IntersectionObserver((ents) => {
+        ents.forEach((e) => {
+          if (e.isIntersecting) { if (!this._platTimer) { this.setState((st) => ({ platRun: st.platRun + 1 })); this.startPlat(); } }
+          else this.stopPlat();
+        });
+      }, { threshold: 0.35 });
+      this._platObs.observe(sec);
+    }, 200);
+    // Cabeçalho: transparente no topo, branco ao rolar
+    const nxSc = () => document.documentElement.classList.toggle('nx-sc', window.scrollY > 12);
+    nxSc(); window.addEventListener('scroll', nxSc, { passive: true });
+    // Notebook do topo inclina de leve acompanhando o mouse (só no computador)
+    setTimeout(() => {
+      const hero = document.querySelector('.hero-nx'), tilt = document.querySelector('.lap-tilt');
+      let fine = false; try { fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) {}
+      if (!hero || !tilt || this._reduce || !fine) return;
+      hero.addEventListener('mousemove', (e) => {
+        const r = hero.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        tilt.style.transform = 'rotateY(' + (x * 7).toFixed(2) + 'deg) rotateX(' + (-y * 5).toFixed(2) + 'deg)';
+      });
+      hero.addEventListener('mouseleave', () => { tilt.style.transform = ''; });
+    }, 250);
     if (window.location.hash === '#planos') {
       let tries = 0;
       const jump = () => {
@@ -981,6 +1220,25 @@ class Component extends DCLogic {
       const saved = (() => { try { return localStorage.getItem('nx-lang'); } catch (e) { return null; } })();
       if (saved && saved !== 'pt') this.applyLang(saved);
     }, 120);
+  }
+  startPlat() {
+    this.stopPlat();
+    if (this._reduce) return;
+    this._platTimer = setInterval(() => {
+      this.setState((st) => ({ platTab: (st.platTab + 1) % 8 }), () => this.syncPlatTabs());
+    }, 6000);
+  }
+  stopPlat() { if (this._platTimer) { clearInterval(this._platTimer); this._platTimer = null; } }
+  pickPlat(i) {
+    this.setState((st) => ({ platTab: i, platRun: st.platRun + 1 }), () => this.syncPlatTabs());
+    if (this._platTimer) this.startPlat();
+  }
+  syncPlatTabs() {
+    const c = document.querySelector('.plat-tabs');
+    const b = c && c.querySelector('.plat-tab.on');
+    if (!c || !b || c.scrollWidth <= c.clientWidth) return;
+    const cr = c.getBoundingClientRect(), br = b.getBoundingClientRect();
+    if (br.left < cr.left || br.right > cr.right) c.scrollTo({ left: c.scrollLeft + (br.left - cr.left) - 16, behavior: 'smooth' });
   }
   applyLang(lang) {
     const dict = I18N[lang] || null;
@@ -1271,6 +1529,28 @@ class Component extends DCLogic {
     for(let r=0;r<8;r++) bfItens.forEach((t,j)=>{const i=r*3+j; bfSeq.push(bfPill(t,i)); bfSeq.push(bfBolt('b'+i));});
     const bfTicker=React.createElement('div',{className:'bf-trk',style:{display:'flex',alignItems:'center',gap:16,width:'max-content',padding:'8px 0',animation:'bfTick 26s linear infinite'}},bfSeq);
     const goForm=(e)=>{const el=document.getElementById('form'); if(!el) return; e.preventDefault(); const h=document.querySelector('header'); const off=(h?h.offsetHeight:0)+12; window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-off,behavior:'smooth'}); const f=el.querySelector('input'); if(f) setTimeout(()=>f.focus({preventScroll:true}),600);};
+    // ===== Telas do NX Systems (seção #plataforma) =====
+    const PLAT = [
+      { id: 'dashboard', t: 'Dashboard', url: 'dashboard', h: 'Tudo o que acontece, numa tela', d: 'Visão geral do atendimento em tempo real: volume de conversas, tempo de espera e de resposta, gráficos por fila e canal, e um resumo feito pela IA.', ic: ['M3 3h7v9H3z', 'M14 3h7v5h-7z', 'M14 12h7v9h-7z', 'M3 16h7v5H3z'] },
+      { id: 'atendimento', t: 'Atendimento', url: 'atendimento', h: 'Vários atendentes, um só número', d: 'As conversas do WhatsApp, Instagram e Facebook numa caixa de entrada, com filas, etiquetas, transferência entre atendentes e notas internas.', ic: ['M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'] },
+      { id: 'chat-privado', t: 'Chat privado', url: 'chat-privado', h: 'A equipe conversa sem sair do painel', d: 'Chat interno entre os atendentes para combinar transferências e tirar dúvidas, sem misturar com a conversa do cliente.', ic: ['M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z', 'M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1'] },
+      { id: 'contatos', t: 'Contatos', url: 'contatos', h: 'Sua base de clientes organizada', d: 'Contatos com etiquetas, carteiras e filas, importação por planilha e o histórico de cada cliente.', ic: ['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M22 21v-2a4 4 0 0 0-3-3.87', 'M16 3.13a4 4 0 0 1 0 7.75'] },
+      { id: 'funil', t: 'Funil de vendas', url: 'funil/kanban', h: 'Cada oportunidade no seu lugar', d: 'Kanban por etapa com valor, contato, prazo de fechamento e alertas dos negócios parados.', ic: ['M6 5v11', 'M12 5v6', 'M18 5v14'] },
+      { id: 'campanhas', t: 'Campanhas', url: 'campanhas', h: 'Disparos com acompanhamento em tempo real', d: 'Envie campanhas para suas listas e acompanhe o progresso e o status de cada envio.', ic: ['m3 11 18-5v12L3 14v-3z', 'M11.6 16.8a3 3 0 1 1-5.8-1.6'] },
+      { id: 'agentes-ia', t: 'Agentes de IA', url: 'agentes-ia', h: 'IA que atende e passa para o setor certo', d: 'Agentes que recebem o cliente 24h, respondem com base no conteúdo da sua empresa e transferem para a equipe quando precisa.', ic: ['M12 8V4H8', 'M4 8h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z', 'M2 14h2', 'M20 14h2', 'M15 13v2', 'M9 13v2'] },
+      { id: 'painel-atendimentos', t: 'Painel ao vivo', url: 'painel-atendimentos', h: 'Supervisão da equipe em tempo real', d: 'Veja quem está atendendo quem, os tickets abertos e pendentes de cada atendente e as conversas com a IA.', ic: ['M2 4h20v12H2z', 'M8 20h8', 'M12 16v4'] },
+    ];
+    const pTab = this.state.platTab, pOn = PLAT[pTab];
+    const platTabs = PLAT.map((p, i) =>
+      React.createElement('button', { key: p.id, type: 'button', role: 'tab', 'aria-selected': i === pTab ? 'true' : 'false', className: 'plat-tab' + (i === pTab ? ' on' : ''), onClick: () => this.pickPlat(i) },
+        React.createElement('svg', { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' }, p.ic.map((d, k) => React.createElement('path', { key: k, d }))),
+        React.createElement('span', null, p.t),
+        (i === pTab && !this._reduce) ? React.createElement('i', { key: 'pg' + this.state.platRun, className: 'plat-prog' }) : null
+      )
+    );
+    const platShots = PLAT.map((p, i) =>
+      React.createElement('img', { key: p.id, src: 'assets/telas/tela-' + p.id + '.webp', alt: 'Tela ' + p.t + ' do NX Systems', width: 1380, height: 863, loading: 'lazy', decoding: 'async', className: i === pTab ? 'on' : '' })
+    );
     return {
       bfTicker,
       goForm,
@@ -1278,6 +1558,7 @@ class Component extends DCLogic {
       recursos,
       conversas,
       botHeading: botHeadingEl,
+      platTabs, platShots, platTitle: pOn.h, platDesc: pOn.d, platUrl: 'web.nxsystems.com.br/' + pOn.url,
       botBullets,
       botMessages,
       botCardStyle,

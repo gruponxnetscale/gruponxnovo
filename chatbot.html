@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var r=document.documentElement;var b=t.closest(".hdr-burger");if(b){var o=r.classList.toggle("nx-menu");b.setAttribute("aria-expanded",o?"true":"false");b.setAttribute("aria-label",o?"Fechar menu":"Abrir menu");return}var nb=t.closest("header .head-nav > div > button");if(nb&&window.matchMedia("(max-width:920px)").matches){var d=nb.parentElement,was=d.classList.contains("nx-open");document.querySelectorAll("header .head-nav > div.nx-open").forEach(function(x){x.classList.remove("nx-open")});if(!was)d.classList.add("nx-open");return}if(t.closest("header a")){r.classList.remove("nx-menu")}});</script>
+<script>(function(){var f=function(){document.documentElement.classList.toggle("nx-sc",window.scrollY>12)};window.addEventListener("scroll",f,{passive:true});f();})();</script>
 <script src="./support.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18554704161"></script>
 <script>
@@ -34,9 +36,10 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
 <meta name="twitter:title" content="Chatbot para WhatsApp | NX Digital">
 <meta name="twitter:description" content="Chatbot para WhatsApp com menu de opções que direciona cada cliente ao setor certo, 24h por dia. Configurado pela NX Digital.">
 <meta name="twitter:image" content="https://gruponxdigital.com/assets/og-nx.png">
-<link rel="icon" type="image/png" href="assets/nx-logo.png" />
-<link rel="apple-touch-icon" href="assets/nx-logo.png" />
-<link rel="shortcut icon" type="image/png" href="assets/nx-logo.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-nx-48.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-nx-192.png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon-nx.png" />
+<link rel="shortcut icon" type="image/png" href="assets/favicon-nx-48.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -211,6 +214,60 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
   .bf-trk{animation:bfTick 26s linear infinite}
   @media(max-width:760px){.bf-trk{animation-duration:14s!important;gap:9px!important;padding:5px 0!important}.bf-trk svg{width:10px!important;height:10px!important}.bf-pill{font-size:10.5px!important;padding:3px 9px!important;letter-spacing:.3px!important}.bf-bar{border-bottom-width:2px!important}}
   @media(prefers-reduced-motion:reduce){.bf-trk{animation:none!important}}
+
+  /* ===== CABEÇALHO novo (reto, logo NX nova, branco ao rolar) ===== */
+  .hdr-logo .logo-w{display:none!important}
+  header.hdr-sub{transition:background .25s ease,box-shadow .25s ease}
+  @media(min-width:921px){
+    header.hdr-sub .hdr-in{max-width:1280px!important;padding:0 8px!important}
+    header.hdr-sub .hdr-pill{background:transparent!important;border-radius:0!important;box-shadow:none!important}
+    header.hdr-sub .hdr-pill > .wrap-pad{max-width:none!important;padding:16px 24px!important;transition:padding .25s ease}
+    html.nx-sc header.hdr-sub{background:rgba(255,255,255,.9)!important;-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);box-shadow:0 1px 0 rgba(15,23,42,.07),0 12px 30px -20px rgba(15,23,42,.3)}
+    html.nx-sc header.hdr-sub .hdr-pill > .wrap-pad{padding:11px 24px!important}
+    header.hdr-dark .hdr-logo .logo-w{display:block!important}
+    header.hdr-dark .hdr-logo .logo-b{display:none!important}
+    header.hdr-dark .head-nav > div > button{color:#fff!important}
+    header.hdr-dark .head-nav > div > button:hover{color:#bcd2ff!important}
+    header.hdr-dark a.hdr-cta{background:#fff!important;color:#0756FF!important}
+    html.nx-sc header.hdr-dark .hdr-logo .logo-w{display:none!important}
+    html.nx-sc header.hdr-dark .hdr-logo .logo-b{display:block!important}
+    html.nx-sc header.hdr-dark .head-nav > div > button{color:#334155!important}
+    html.nx-sc header.hdr-dark .head-nav > div > button:hover{color:#0756FF!important}
+    html.nx-sc header.hdr-dark a.hdr-cta{background:#0756FF!important;color:#fff!important}
+  }
+  @media(max-width:920px){
+    header.hdr-sub{background:#fff!important;box-shadow:0 2px 10px -4px rgba(15,23,42,.25)}
+    header.hdr-sub .hdr-in{padding:0!important;max-width:none!important}
+    header.hdr-sub .hdr-pill{border-radius:0!important;box-shadow:none!important}
+    header.hdr-sub .hdr-logo img{height:26px!important}
+  }
+
+  /* ===== CELULAR: cabeçalho compacto com botão de menu ===== */
+  .hdr-burger{display:none}
+  @media(max-width:920px){
+    header .wrap-pad{padding:10px 14px!important}
+    header .hdr-logo img{height:28px!important}
+    header .wrap-pad > div:last-child > div:first-child{top:4px!important;right:12px!important;align-items:center!important}
+    header .wrap-pad > div:first-child{padding-right:150px!important}
+    header .wrap-pad > div:last-child > div:first-child button.hdr-burger{width:40px!important;height:40px!important;border-radius:10px!important;overflow:visible!important}
+    header .hdr-burger{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:40px;height:40px;margin-left:8px;padding:0 10px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    header .hdr-burger span{display:block;height:2px;border-radius:2px;background:#0B1220;transition:transform .2s ease,opacity .2s ease}
+    html.nx-menu header .hdr-burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+    html.nx-menu header .hdr-burger span:nth-child(2){opacity:0}
+    html.nx-menu header .hdr-burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+    html:not(.nx-menu) header .head-nav{display:none!important}
+    html:not(.nx-menu) header .wrap-pad > div:last-child > a{display:none!important}
+    html.nx-menu header .wrap-pad > div:last-child{padding-top:10px!important}
+    html.nx-menu header .head-nav{display:flex!important;flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;gap:0!important;padding:6px 0 4px!important;max-height:calc(100vh - 150px);overflow-y:auto!important;overflow-x:hidden!important}
+    html.nx-menu header .head-nav > div{position:relative!important;width:100%}
+    html.nx-menu header .head-nav > div > button{width:100%;justify-content:space-between!important;padding:13px 4px!important;font-size:15.5px!important;border-bottom:1px solid #eef2f8!important}
+    header .head-nav > div > div{display:none!important}
+    header .head-nav > div.nx-open > div{display:block!important;position:static!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;padding:6px 0 10px!important;width:auto!important}
+    header .head-nav > div.nx-open > div > div{box-shadow:none!important;border:0!important;padding:4px!important;min-width:0!important;width:100%!important;max-height:none!important;background:#f5f8fe!important;border-radius:12px!important}
+    header .head-nav > div.nx-open > div a{font-size:14.5px!important;padding:11px 12px!important;white-space:normal!important}
+    header .head-nav > div.nx-open > button svg{transform:rotate(180deg)!important}
+    .hfloat{display:none!important}
+  }
 </style>
 <script type="application/ld+json" id="ld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://gruponxdigital.com/"},{"@type":"ListItem","position":2,"name":"Chatbot para WhatsApp","item":"https://gruponxdigital.com/chatbot"}]}</script>
 <script type="application/ld+json" id="ld-service">{"@context":"https://schema.org","@type":"Service","name":"Chatbot para WhatsApp","description":"Chatbot para WhatsApp com menu de opções que direciona cada cliente ao setor certo, 24h por dia. Configurado pela NX Digital.","serviceType":"Chatbot para WhatsApp","url":"https://gruponxdigital.com/chatbot","areaServed":{"@type":"Country","name":"Brasil"},"provider":{"@type":"Organization","name":"NX Digital","url":"https://gruponxdigital.com/"}}</script>
@@ -245,16 +302,17 @@ window.nxValidate=function(f){
 </script>
 </helmet>
 
-<div style="width:100%;overflow-x:hidden;background:#fff">
+<div style="width:100%;overflow-x:hidden;overflow-x:clip;background:#fff">
 
   <!-- HEADER -->
-  <header style="position:sticky;top:0;z-index:50;padding:0;background:#eaf1ff">
+  <header class="hdr-sub" style="position:sticky;top:0;z-index:50;padding:0;background:#eaf1ff">
     
-    <div style="max-width:1240px;margin:0 auto;padding:12px 24px 0">
-    <div style="background:#fff;border-radius:22px;box-shadow:0 14px 40px -16px rgba(7,86,255,.35)">
+    <div class="hdr-in" style="max-width:1240px;margin:0 auto;padding:12px 24px 0">
+    <div class="hdr-pill" style="background:#fff;border-radius:22px;box-shadow:0 14px 40px -16px rgba(7,86,255,.35)">
     <div class="wrap-pad" style="max-width:1200px;margin:0 auto;padding:8px 28px;display:flex;align-items:center;justify-content:space-between">
-      <a href="/" style="display:flex;align-items:center;gap:8px">
-        <img src="assets/nx-logo.png" alt="NX Digital" style="height:40px;object-fit:contain;display:block" />
+      <a href="/" class="hdr-logo" aria-label="NX Digital, página inicial" style="display:flex;align-items:center;gap:8px">
+        <img class="logo-w" src="assets/nx-logo-branco.png" alt="NX Digital" width="295" height="116" style="height:30px;width:auto;display:block" />
+          <img class="logo-b" src="assets/nx-logo-azul.png" alt="NX Digital" width="295" height="116" style="height:30px;width:auto;display:block" />
       </a>
       <nav class="head-nav" style="display:flex;align-items:center;gap:32px">
         <div style="position:relative" onMouseEnter="{{ openSol }}" onMouseLeave="{{ closeSol }}">
@@ -280,6 +338,7 @@ window.nxValidate=function(f){
           <button onClick="{{ toggleQuem }}" style="display:inline-flex;align-items:center;gap:6px;background:none;border:none;padding:0;cursor:pointer;color:#334155;font-weight:600;font-size:15px;font-family:inherit;transition:color .15s" style-hover="color:#0756FF">Quem somos<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="{{ quemChevronStyle }}"><path d="m6 9 6 6 6-6"></path></svg></button>
           <div style="{{ quemMenuStyle }}">
             <div style="background:#fff;border:1px solid #eef2f8;border-radius:16px;box-shadow:0 24px 60px -18px rgba(15,23,42,.3);padding:10px;min-width:290px;display:flex;flex-direction:column">
+              <a href="/nossa-historia" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Nossa História</a>
               <a href="/protecao-de-dados" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Proteção de Dados e Segurança</a>
               <a href="/politica-de-chatbot-e-ia" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Política de Chatbot e Inteligência Artificial</a>
               <a href="/politica-de-privacidade" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Política de Privacidade</a>
@@ -288,7 +347,6 @@ window.nxValidate=function(f){
               <a href="/codigo-de-etica" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Código de Ética</a>
               <a href="/politica-anticorrupcao" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Política Anticorrupção</a>
               <a href="/politicas-da-meta" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Políticas da Meta</a>
-              <a href="/nossa-historia" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Nossa História</a>
             </div>
           </div>
         </div>
@@ -315,8 +373,9 @@ window.nxValidate=function(f){
           <button onClick="{{ setLangEn }}" aria-label="English (US)" title="English" style="width:26px;height:19px;border-radius:4px;border:none;padding:0;overflow:hidden;cursor:pointer;background:none;display:flex;transition:transform .15s" style-hover="transform:scale(1.14)">
             <svg width="26" height="19" viewBox="0 0 26 19"><rect width="26" height="19" fill="#fff"/><g fill="#b22234"><rect width="26" height="1.46"/><rect y="2.92" width="26" height="1.46"/><rect y="5.85" width="26" height="1.46"/><rect y="8.77" width="26" height="1.46"/><rect y="11.69" width="26" height="1.46"/><rect y="14.62" width="26" height="1.46"/><rect y="17.54" width="26" height="1.46"/></g><rect width="11.5" height="8.77" fill="#3c3b6e"/></svg>
           </button>
+          <button type="button" class="hdr-burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
         </div>
-        <a href="#form" style="display:inline-flex;align-items:center;gap:8px;background:#0756FF;color:#fff;font-weight:700;font-size:14.5px;padding:12px 24px;border-radius:100px;transition:background .15s;box-shadow:0 8px 20px -8px rgba(7,86,255,.6)" style-hover="background:#0445CC">Fale com o especialista</a>
+        <a class="hdr-cta" href="#form" style="display:inline-flex;align-items:center;gap:8px;background:#0756FF;color:#fff;font-weight:700;font-size:14.5px;padding:12px 24px;border-radius:100px;transition:background .15s;box-shadow:0 8px 20px -8px rgba(7,86,255,.6)" style-hover="background:#0445CC">Fale com o especialista</a>
         <a href="#form" style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;font-weight:700;font-size:14.5px;padding:12px 24px;border-radius:100px;transition:filter .15s;box-shadow:0 8px 20px -8px rgba(37,211,102,.6)" style-hover="filter:brightness(.95)">Preços e Planos</a>
       </div>
     </div>
@@ -574,7 +633,7 @@ window.nxValidate=function(f){
     <div style="max-width:1180px;margin:0 auto;position:relative;z-index:2">
       <div class="foot-grid" style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:44px;padding-bottom:44px">
         <div>
-          <div style="display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:12px 16px;border-radius:14px;margin-bottom:20px;box-shadow:0 10px 24px -12px rgba(0,0,0,.4)"><img src="assets/nx-logo.png" alt="NX Digital" style="height:40px;object-fit:contain;display:block" /></div>
+          <div style="display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:12px 16px;border-radius:14px;margin-bottom:20px;box-shadow:0 10px 24px -12px rgba(0,0,0,.4)"><img src="assets/nx-logo-azul.png" alt="NX Digital" width="295" height="116" style="height:28px;width:auto;object-fit:contain;display:block" /></div>
           <p style="font-size:14.5px;line-height:1.6;color:#cdddff;max-width:320px;margin:0 0 22px">Plataforma de atendimento multicanal com API oficial da Meta. A gente implementa, configura e treina o seu time.</p>
           <div style="display:flex;gap:10px">
             <a href="https://instagram.com/gruponxdigital" target="_blank" rel="noopener" aria-label="Instagram @gruponxdigital" style="width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;transition:background .15s" style-hover="background:rgba(255,255,255,.24)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.2" fill="#fff" stroke="none"></circle></svg></a>
