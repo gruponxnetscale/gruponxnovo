@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(){var f=function(){document.documentElement.classList.toggle("nx-sc",window.scrollY>12)};window.addEventListener("scroll",f,{passive:true});f();})();</script>
 <title>Plataforma de atendimento no WhatsApp com API Oficial | NX Digital</title>
 <meta name="description" content="Veja o NX Systems por dentro em um tour guiado de 2 minutos: vários atendentes no mesmo número, API Oficial da Meta, agente de IA 24h, chatbot, CRM e campanhas. A partir de R$ 349/mês.">
 <link rel="canonical" href="https://gruponxdigital.com/tour">
@@ -16,8 +17,9 @@
 <meta property="og:image" content="https://gruponxdigital.com/assets/og-nx.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://gruponxdigital.com/assets/og-nx.png">
-<link rel="icon" type="image/png" href="../assets/nx-logo.png">
-<link rel="apple-touch-icon" href="../assets/nx-logo.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-nx-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-nx-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon-nx.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
@@ -305,6 +307,22 @@ footer a:hover{color:#fff;text-decoration:underline}
   .bfr{width:100%}.bfr .btn{width:100%;white-space:normal}
 }
 @media (prefers-reduced-motion:reduce){.trk2,.bfc,.bfr .btn,.cd i{animation:none}}
+
+/* ===== Cabeçalho novo: reto, logo NX nova, branco ao rolar ===== */
+.logo img{height:30px!important;width:auto}
+.logo .logo-w{display:none}
+.hdr{transition:background .25s ease,box-shadow .25s ease}
+@media (min-width:761px){
+  .hdr{padding:0}
+  .hdr .bar{background:transparent;border-radius:0;box-shadow:none;height:70px;padding:0 4px;transition:height .25s ease}
+  .hdr .logo .logo-w{display:block}.hdr .logo .logo-b{display:none}
+  .hdr .meta-badge{color:#fff;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22)}
+  html.nx-sc .hdr{background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);box-shadow:0 1px 0 rgba(15,23,42,.07),0 12px 30px -20px rgba(15,23,42,.3)}
+  html.nx-sc .hdr .bar{height:60px}
+  html.nx-sc .hdr .logo .logo-w{display:none}html.nx-sc .hdr .logo .logo-b{display:block}
+  html.nx-sc .hdr .meta-badge{color:var(--ink);background:#f3f7ff;border-color:#dbe6fb}
+}
+@media (max-width:760px){.logo img{height:26px!important}}
 </style>
 </head>
 <body>
@@ -319,7 +337,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 <header class="hdr">
   <div class="wrap">
     <div class="bar">
-      <a class="logo" href="https://gruponxdigital.com/" aria-label="NX Digital"><img src="../assets/nx-logo.png" alt="NX Digital" width="38" height="38"></a>
+      <a class="logo" href="https://gruponxdigital.com/" aria-label="NX Digital"><img class="logo-w" src="../assets/nx-logo-branco.png" alt="NX Digital" width="295" height="116"><img class="logo-b" src="../assets/nx-logo-azul.png" alt="NX Digital" width="295" height="116"></a>
       <span class="meta-badge"><img src="../assets/meta-business-partner.png" alt="" width="38" height="18">Parceiro Oficial Meta</span>
       <span class="sp"></span>
       <a class="btn btn-wa" data-wa="header" data-msg="Olá! Estou no site da NX e quero falar com um especialista.">
@@ -510,7 +528,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 
 <footer>
   <div class="wrap">
-    <div class="fl"><img src="../assets/nx-logo.png" alt="NX Digital" width="32" height="32"><span>GRUPO NX NETSCALE LTDA · CNPJ 59.935.008/0001-92 · Av. Expedicionário José Pedro Coelho, 1237, Centro, Tubarão/SC · <a href="tel:+5548936181649">(48) 93618-1649</a></span></div>
+    <div class="fl"><img src="../assets/favicon-nx-192.png" alt="NX Digital" width="32" height="32"><span>GRUPO NX NETSCALE LTDA · CNPJ 59.935.008/0001-92 · Av. Expedicionário José Pedro Coelho, 1237, Centro, Tubarão/SC · <a href="tel:+5548936181649">(48) 93618-1649</a></span></div>
     <span><a href="https://gruponxdigital.com/politica-de-privacidade">Política de Privacidade</a> · <a href="https://gruponxdigital.com/termos-de-uso">Termos de Uso</a></span>
   </div>
 </footer>
