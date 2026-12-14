@@ -4,7 +4,32 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var r=document.documentElement;var b=t.closest(".hdr-burger");if(b){var o=r.classList.toggle("nx-menu");b.setAttribute("aria-expanded",o?"true":"false");b.setAttribute("aria-label",o?"Fechar menu":"Abrir menu");return}var nb=t.closest("header .head-nav > div > button");if(nb&&window.matchMedia("(max-width:920px)").matches){var d=nb.parentElement,was=d.classList.contains("nx-open");document.querySelectorAll("header .head-nav > div.nx-open").forEach(function(x){x.classList.remove("nx-open")});if(!was)d.classList.add("nx-open");return}if(t.closest("header a")){r.classList.remove("nx-menu")}});</script>
+<script>(function(){var R=document.documentElement;function chev(){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';}function build(){  var old=document.getElementById("nx-mob");if(old)old.remove();  var nav=document.querySelector("header .head-nav");var m=document.createElement("div");m.id="nx-mob";m.setAttribute("aria-hidden","true");  var h="";  if(nav){[].forEach.call(nav.children,function(g){var btn=g.querySelector(":scope > button");var links=g.querySelectorAll("a");if(btn&&links.length){h+='<div class="m-grp"><button type="button" class="m-row m-tg">'+btn.textContent.trim()+chev()+'</button><div class="m-sub">';[].forEach.call(links,function(a){h+='<a href="'+a.getAttribute("href")+'">'+a.textContent.trim()+'</a>';});h+='</div></div>';}else{var a=g.tagName==="A"?g:g.querySelector("a");if(a)h+='<a class="m-row" href="'+a.getAttribute("href")+'">'+a.textContent.trim()+'</a>';}});}  var cta=document.querySelector("header .hdr-cta");var cs=document.querySelectorAll("header .wrap-pad > div:last-child > a");var plan=cs.length>1?cs[cs.length-1]:null;  if(plan)h+='<a class="m-row" href="'+plan.getAttribute("href")+'">'+plan.textContent.trim()+'</a>';  h+='<a class="m-row" href="https://web.nxsystems.com.br" target="_blank" rel="noopener">Entrar na plataforma</a>';  if(cta)h+='<a class="m-cta" href="'+cta.getAttribute("href")+'">'+cta.textContent.trim()+'</a>';  m.innerHTML=h;document.body.appendChild(m);}function setOpen(o,b){if(o)build();R.classList.toggle("nx-menu",o);var m=document.getElementById("nx-mob");if(m)m.setAttribute("aria-hidden",o?"false":"true");document.querySelectorAll(".hdr-burger").forEach(function(x){x.setAttribute("aria-expanded",o?"true":"false");x.setAttribute("aria-label",o?"Fechar menu":"Abrir menu");});}document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;  var b=t.closest(".hdr-burger");if(b){setOpen(!R.classList.contains("nx-menu"),b);return}  var tg=t.closest("#nx-mob .m-tg");if(tg){var g=tg.parentElement,was=g.classList.contains("on");document.querySelectorAll("#nx-mob .m-grp.on").forEach(function(x){x.classList.remove("on")});if(!was)g.classList.add("on");return}  if(t.closest("#nx-mob a")||t.closest("header a")){setOpen(false);return}  var nb=t.closest("header .head-nav > div > button");if(nb&&window.matchMedia("(max-width:920px)").matches){var d=nb.parentElement,w=d.classList.contains("nx-open");document.querySelectorAll("header .head-nav > div.nx-open").forEach(function(x){x.classList.remove("nx-open")});if(!w)d.classList.add("nx-open");}});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&R.classList.contains("nx-menu"))setOpen(false);});window.addEventListener("resize",function(){if(window.innerWidth>920&&R.classList.contains("nx-menu"))setOpen(false);});})();</script>
+<style id="nx-mob-css">#nx-mob{display:none}
+@media (max-width:920px){
+  #nx-mob{display:flex;position:fixed;inset:0;z-index:990;flex-direction:column;background:linear-gradient(165deg,#0756FF 0%,#0438b8 55%,#031f6e 100%);color:#fff;padding:104px 28px 32px;overflow-y:auto;opacity:0;pointer-events:none;transform:translateY(-12px);transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+  html.nx-menu #nx-mob{opacity:1;pointer-events:auto;transform:none}
+  #nx-mob .m-row{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.14);color:#fff;font-family:inherit;font-size:24px;font-weight:300;line-height:1.3;text-align:left;padding:14px 0;letter-spacing:-.2px;text-decoration:none;cursor:pointer}
+  #nx-mob button.m-row{font-size:24px!important;font-weight:300!important;color:#fff!important;letter-spacing:-.2px!important;line-height:1.3!important}
+  #nx-mob .m-row svg{opacity:.8;transition:transform .25s}
+  #nx-mob .m-grp.on .m-row svg{transform:rotate(180deg)}
+  #nx-mob .m-sub{display:none;flex-direction:column;padding:6px 0 10px 14px;border-bottom:1px solid rgba(255,255,255,.14)}
+  #nx-mob .m-grp.on .m-sub{display:flex}
+  #nx-mob .m-grp.on .m-tg{border-bottom-color:transparent}
+  #nx-mob .m-sub a{color:rgba(255,255,255,.86);font-size:16px;font-weight:400;padding:8px 0;text-decoration:none}
+  #nx-mob .m-cta{display:flex;align-items:center;justify-content:center;margin-top:26px;background:#fff;color:#0438b8;font-size:17px;font-weight:600;padding:17px 24px;border-radius:999px;text-decoration:none;box-shadow:0 0 40px rgba(255,255,255,.25),0 12px 30px rgba(2,18,90,.3);flex-shrink:0}
+  html.nx-menu.nx-menu body{overflow:hidden!important}
+  html.nx-menu.nx-menu body header{z-index:1000!important;background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+  html.nx-menu.nx-menu body header .hdr-in,html.nx-menu.nx-menu body header .hdr-pill,html.nx-menu.nx-menu body header .wrap-pad{background:transparent!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  html.nx-menu.nx-menu body header nav.head-nav{display:none!important}
+  html.nx-menu.nx-menu body header div.wrap-pad > div:last-child > a{display:none!important}
+  html.nx-menu.nx-menu body header div.wrap-pad > div:last-child{padding-top:0!important}
+  html.nx-menu.nx-menu body header .hdr-logo img.logo-b{display:none!important}
+  html.nx-menu.nx-menu body header .hdr-logo img.logo-w{display:block!important}
+  html.nx-menu.nx-menu body header button.hdr-burger{background:transparent!important;border:1.5px solid rgba(255,255,255,.45)!important;width:44px!important;height:44px!important;border-radius:13px!important}
+  html.nx-menu.nx-menu body header button.hdr-burger span{background:#fff!important}
+}
+</style>
 <script src="./support.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18554704161"></script>
 <script>
@@ -673,8 +698,8 @@ window.nxValidate=function(f){
           <button onClick="{{ toggleSol }}" style="display:inline-flex;align-items:center;gap:6px;background:none;border:none;padding:0;cursor:pointer;color:#334155;font-weight:600;font-size:15px;font-family:inherit;transition:color .15s" style-hover="color:#0756FF">Soluções<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="{{ solChevronStyle }}"><path d="m6 9 6 6 6-6"></path></svg></button>
           <div style="{{ solMenuStyle }}">
             <div style="background:#fff;border:1px solid #eef2f8;border-radius:16px;box-shadow:0 24px 60px -18px rgba(15,23,42,.3);padding:10px;min-width:250px;display:flex;flex-direction:column">
-              <a href="/chatbot" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Chatbot</a>
               <a href="/agente-de-ia" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Agente de IA</a>
+              <a href="/chatbot" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Chatbot</a>
               <a href="/copiloto-de-ia" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Copiloto de IA</a>
               <a href="/crm-inteligente" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">CRM Inteligente</a>
               <a href="/disparo-em-massa" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Disparo em massa</a>
@@ -955,36 +980,6 @@ window.nxValidate=function(f){
     </div>
   </section>
 
-  <!-- ===================== CHATBOT / IA ===================== -->
-  <section style="background:linear-gradient(180deg,#f4f6ff 0%,#eef1ff 100%);padding:96px 0;overflow:hidden">
-    <div class="wrap-pad" style="max-width:1180px;margin:0 auto;padding:0 32px">
-      <div class="rec-grid" style="display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:center">
-        <div data-reveal>
-          <span style="display:inline-flex;width:72px;height:72px;border-radius:22px;background:#0756FF;align-items:center;justify-content:center;margin-bottom:26px;box-shadow:0 16px 34px -14px rgba(7,86,255,.8)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"></rect><path d="M12 8V4M9 4h6"></path><path d="M1 12v3M23 12v3"></path><circle cx="9" cy="13.5" r="1.2" fill="#fff" stroke="none"></circle><circle cx="15" cy="13.5" r="1.2" fill="#fff" stroke="none"></circle></svg></span>
-          <h2 style="font-size:40px;line-height:1.1;font-weight:900;letter-spacing:-1.4px;color:#0B1220;margin:0 0 24px;text-wrap:balance">{{ botHeading }}</h2>
-          <ul style="list-style:none;margin:0 0 34px;padding:0;display:flex;flex-direction:column;gap:14px">
-            {{ botBullets }}
-          </ul>
-          <a href="#form" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#0756FF;color:#fff;font-weight:700;font-size:16px;padding:16px 38px;border-radius:14px;box-shadow:0 16px 34px -14px rgba(7,86,255,.7);transition:background .15s,transform .15s" style-hover="background:#0445CC;transform:translateY(-2px)">Quero automatizar meu atendimento</a>
-        </div>
-
-        <div data-reveal style="position:relative;padding-top:38px">
-          <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:4px;background:#fff;border:1px solid #e6e9f5;border-radius:100px;padding:5px;box-shadow:0 18px 38px -16px rgba(7,86,255,.4)">
-            <button onClick="{{ setBot }}" style="{{ tabChatbotStyle }}">Chatbot</button>
-            <button onClick="{{ setIa }}" style="{{ tabIaStyle }}">IA</button>
-          </div>
-          <div style="position:relative;z-index:2;width:100%;max-width:360px;margin:0 auto;background:#141a26;border-radius:56px;padding:14px;box-shadow:0 60px 110px -40px rgba(7,86,255,.6),inset 0 0 0 2px rgba(255,255,255,.06);border:1px solid #232c3d">
-            <div style="position:absolute;top:27px;left:50%;transform:translateX(-50%);width:80px;height:8px;background:#0a0e16;border-radius:100px;z-index:6"></div>
-            <div style="{{ botCardStyle }}">
-              {{ botMessages }}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
   <!-- ===================== PARA QUEM É ===================== -->
   <section id="para-quem" class="nx-sec" style="background:#fff;padding:96px 0 0;scroll-margin-top:80px">
     <div class="wrap-pad" style="max-width:1200px;margin:0 auto;padding:0 32px">
@@ -1170,8 +1165,8 @@ window.nxValidate=function(f){
         <div>
           <h4 style="font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8fb4ff;margin:0 0 18px">Soluções</h4>
           <div style="display:flex;flex-direction:column;gap:11px">
-            <a href="/chatbot" style="font-size:14.5px;color:#dce8ff;transition:color .15s" style-hover="color:#fff">Chatbot</a>
             <a href="/agente-de-ia" style="font-size:14.5px;color:#dce8ff;transition:color .15s" style-hover="color:#fff">Agente de IA</a>
+            <a href="/chatbot" style="font-size:14.5px;color:#dce8ff;transition:color .15s" style-hover="color:#fff">Chatbot</a>
             <a href="/copiloto-de-ia" style="font-size:14.5px;color:#dce8ff;transition:color .15s" style-hover="color:#fff">Copiloto de IA</a>
             <a href="/crm-inteligente" style="font-size:14.5px;color:#dce8ff;transition:color .15s" style-hover="color:#fff">CRM Inteligente</a>
             <a href="/disparo-em-massa" style="font-size:14.5px;color:#dce8ff;transition:color .15s" style-hover="color:#fff">Disparo em massa</a>
@@ -1594,46 +1589,6 @@ class Component extends DCLogic {
     );
     const svgI = (d, extra) => React.createElement('svg', { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: '#fff', strokeWidth: 1.9, strokeLinecap: 'round', strokeLinejoin: 'round' }, ...(Array.isArray(d) ? d : [d]).map((p, i) => React.createElement('path', { key: i, d: p })), ...(extra || []));
     const segData = [
-      { name: 'Educação', avatar: 'ES', icon: svgI(['M22 10 12 5 2 10l10 5 10-5z', 'M6 12v5c0 1 2.5 3 6 3s6-2 6-3v-5']),
-        desc: 'Da captação de alunos à secretaria: um número só para matrículas, dúvidas de responsáveis e avisos, com respostas na hora.',
-        features: ['Bot responde valores, turmas e horários 24h', 'Distribui leads de matrícula por unidade', 'Lembretes de mensalidade e reunião automáticos'],
-        stats: [['-68%', 'ligações na secretaria'], ['3x', 'mais matrículas respondidas'], ['24h', 'atendimento aos pais']],
-        msgs: [['user', 'Oi, boa tarde! Queria saber sobre matrícula pro 1º ano.'], ['bot', 'Boa tarde! 🙂 Aqui é a Secretaria do Colégio Horizonte. As matrículas do 1º ano estão abertas!'], ['bot', 'A mensalidade é R$ 620 e o material está incluso. Quer agendar uma visita pra conhecer a escola?'], ['user', 'Quero sim! Pode ser sexta de manhã?'], ['bot', 'Perfeito! Agendei sexta às 9h. Vou te enviar o endereço e um lembrete no dia. 📍']] },
-      { name: 'Saúde', avatar: 'SA', icon: svgI('M22 12h-4l-3 9L9 3l-3 9H2'),
-        desc: 'Agende, confirme e faça follow-up de pacientes sem sobrecarregar a recepção — tudo pelo WhatsApp da clínica.',
-        features: ['Agendamento e confirmação de consultas automáticos', 'Lembrete 24h antes reduz faltas', 'Triagem inicial encaminha ao setor certo'],
-        stats: [['-72%', 'faltas em consultas'], ['+40%', 'agendas preenchidas'], ['0', 'paciente sem resposta']],
-        msgs: [['user', 'Olá! Queria agendar uma consulta com a dermatologista.'], ['bot', 'Olá! 🙂 Aqui é a Clínica Bem Viver. Claro, posso te ajudar com isso!'], ['bot', 'Tenho horários na quinta às 14h ou na sexta às 9h. Qual fica melhor pra você?'], ['user', 'Quinta às 14h fica ótimo.'], ['bot', 'Agendado! ✅ Vou te mandar a confirmação e um lembrete 24h antes. Precisa de mais alguma coisa?']] },
-      { name: 'Imobiliário', avatar: 'IM', icon: svgI(['m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', 'M9 21v-6h6v6']),
-        desc: 'Distribua leads entre corretores com inteligência, organize conversas por imóvel e acelere as negociações.',
-        features: ['Lead de anúncio cai direto no corretor de plantão', 'Bot qualifica orçamento e região antes do humano', 'Histórico por imóvel e follow-up automático'],
-        stats: [['1min', 'para o 1º retorno'], ['+55%', 'visitas agendadas'], ['100%', 'leads distribuídos']],
-        msgs: [['user', 'Oi! Vi o apê de 2 quartos no Centro no anúncio de vocês.'], ['bot', 'Oi! 🙂 Aqui é a Imobiliária Prime. Ótima escolha, esse apê é bem procurado!'], ['bot', 'Ele está R$ 320 mil, com vaga e sacada. Você pensa em financiar ou à vista?'], ['user', 'Financiado. Dá pra visitar esse fim de semana?'], ['bot', 'Dá sim! Já vou te conectar com o corretor responsável pra agendar a visita. 👍']] },
-      { name: 'Varejo', avatar: 'VA', icon: svgI(['M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z', 'M3 6h18M16 10a4 4 0 0 1-8 0']),
-        desc: 'Responda rápido, recupere carrinhos abandonados e transforme conversas em vendas repetidas.',
-        features: ['Bot informa preço, estoque e prazo na hora', 'Recuperação de carrinho por WhatsApp', 'Disparo de ofertas para a base de clientes'],
-        stats: [['+32%', 'conversão em vendas'], ['-50%', 'tempo de resposta'], ['+2x', 'recompra']],
-        msgs: [['user', 'Boa tarde! Aquele tênis branco tem no 40?'], ['bot', 'Boa tarde! 🙂 Temos sim, no 40! Sai por R$ 199 com frete grátis pra sua região.'], ['user', 'Ótimo! E parcela?'], ['bot', 'Pode dividir em até 3x sem juros. 💳 Quer que eu já reserve e te mande o link de pagamento?'], ['user', 'Quero, pode reservar!'], ['bot', 'Reservado! ✅ Te encaminho pro checkout agora. 🛒']] },
-      { name: 'Serviços Financeiros', avatar: 'SF', icon: svgI('M3 21h18M4 10h16M5 10 12 3l7 7M6 10v11M18 10v11M10 10v11M14 10v11'),
-        desc: 'Atendimento consultivo, seguro e rastreável em vários canais, com histórico completo de cada cliente.',
-        features: ['Atendimento com registro e rastreabilidade total', 'Bot tira dúvidas de contratos e vencimentos', 'Encaminha ao especialista certo por perfil'],
-        stats: [['100%', 'conversas registradas'], ['-60%', 'retrabalho'], ['+45%', 'produtividade']],
-        msgs: [['user', 'Olá! Queria simular um empréstimo.'], ['bot', 'Olá! 🙂 Aqui é a NX Crédito. Claro! Qual valor você tem em mente?'], ['user', 'Uns R$ 10 mil.'], ['bot', 'Perfeito! Para R$ 10 mil, temos parcelas a partir de R$ 420/mês. 🔒'], ['bot', 'Vou te conectar com um especialista pra uma simulação personalizada e segura. 👍']] },
-      { name: 'Contabilidade', avatar: 'CO', icon: svgI('M8 6h8M8 10h8M8 14h3M8 18h3M15 14h1M15 18h1', [React.createElement('rect', { key: 'r', x: 4, y: 2, width: 16, height: 20, rx: 2 })]),
-        desc: 'Centralize solicitações, organize o envio de documentos e as demandas dos clientes com agilidade e segurança.',
-        features: ['Coleta de documentos organizada por cliente', 'Lembretes de obrigações e prazos fiscais', 'Bot responde dúvidas recorrentes na hora'],
-        stats: [['-65%', 'e-mails perdidos'], ['+50%', 'agilidade nas demandas'], ['0', 'prazo esquecido']],
-        msgs: [['user', 'Bom dia! Preciso enviar as notas fiscais do mês.'], ['bot', 'Bom dia! 🙂 Aqui é o Escritório Contábil NX. Pode me enviar por aqui mesmo!'], ['user', 'Enviei os arquivos agora.'], ['bot', 'Recebi tudo. 📎 Já organizei na sua pasta e avisei o contador responsável.'], ['bot', 'Fico de olho no prazo do imposto e te lembro antes do vencimento. Mais alguma coisa?'], ['user', 'Só isso, muito obrigado!']] },
-      { name: 'Meu negócio', avatar: 'NX', icon: svgI('M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01'),
-        desc: 'Seja qual for o seu ramo, a NX adapta canais, automações e fluxos à sua operação — e a nossa equipe configura tudo com você.',
-        features: ['Atendimento centralizado de todos os canais', 'Bot e IA respondem na hora, 24h por dia', 'Fluxos e automações sob medida pro seu negócio'],
-        stats: [['1', 'painel para tudo'], ['24h', 'atendimento no ar'], ['100%', 'feito com você']],
-        msgs: [['user', 'Oi! Vi vocês no Instagram e queria entender como funciona.'], ['bot', 'Boa tarde! 🙂 Que bom ter você aqui! A NX centraliza WhatsApp, Instagram e Direct num painel só, com IA respondendo na hora.'], ['user', 'E é difícil de configurar?'], ['bot', 'Nada! A gente implementa, configura e ainda treina o seu time. Você não mexe em nada. 👍'], ['bot', 'Quer que eu chame um especialista pra montar a solução ideal pro seu negócio?'], ['user', 'Quero sim!']] },
-      { name: 'Provedor de internet', avatar: 'PV', icon: svgI('M5 12.55a11 11 0 0 1 14 0M8.5 16.03a6 6 0 0 1 7 0M2 8.82a15 15 0 0 1 20 0M12 20h.01'),
-        desc: 'Do primeiro contato ao suporte técnico: vendas de planos, 2ª via de boleto e abertura de chamados sem lotar o telefone.',
-        features: ['Bot emite 2ª via de boleto e Pix na hora', 'Abertura e acompanhamento de chamados', 'Suporte técnico nível 1 automatizado 24h'],
-        stats: [['-70%', 'ligações no suporte'], ['+45%', 'boletos pagos no prazo'], ['24h', 'abertura de chamado']],
-        msgs: [['user', 'Boa noite! Minha internet caiu.'], ['bot', 'Boa noite! 🙂 Aqui é a DigaWeb Telecom. Sinto muito! Já verifiquei sua conexão por aqui.'], ['bot', 'Identifiquei uma instabilidade na sua região. Pode tentar reiniciar o modem por 30 segundos?'], ['user', 'Reiniciei, mas continua sem sinal.'], ['bot', 'Entendi. Vou abrir um chamado técnico prioritário e te manter atualizado por aqui. Protocolo #48213. 🔧']] },
       { name: 'Academia', avatar: 'AC', icon: svgI('M6.5 6.5 17.5 17.5M4 8l2-2M8 4l-2 2M16 20l2-2M20 16l-2 2M6 14l-2 2 2 2 2-2M18 6l2-2M14 6l4 4'),
         desc: 'Capte alunos, agende aulas experimentais e cobre a mensalidade sem depender da recepção estar livre.',
         features: ['Bot responde planos, horários e agenda aula grátis', 'Lembrete e cobrança de mensalidade automáticos', 'Reativação de alunos inativos por WhatsApp'],
@@ -1644,6 +1599,46 @@ class Component extends DCLogic {
         features: ['Bot informa preço, estoque e formas de pagamento', 'Orçamento e catálogo enviados na hora', 'Follow-up automático de quem não respondeu'],
         stats: [['+38%', 'vendas fechadas'], ['-55%', 'tempo de resposta'], ['0', 'orçamento esquecido']],
         msgs: [['user', 'Boa tarde! Vocês têm esse produto em estoque?'], ['bot', 'Boa tarde! 🙂 Temos sim em estoque! Posso te enviar o valor e as formas de pagamento?'], ['user', 'Pode sim!'], ['bot', 'Sai por R$ 149 no Pix (com 5% de desconto) ou em 3x sem juros no cartão.'], ['user', 'Vou querer no Pix.'], ['bot', 'Ótima escolha! 🛍️ Já te envio o QR Code e reservo a sua unidade.']] },
+      { name: 'Contabilidade', avatar: 'CO', icon: svgI('M8 6h8M8 10h8M8 14h3M8 18h3M15 14h1M15 18h1', [React.createElement('rect', { key: 'r', x: 4, y: 2, width: 16, height: 20, rx: 2 })]),
+        desc: 'Centralize solicitações, organize o envio de documentos e as demandas dos clientes com agilidade e segurança.',
+        features: ['Coleta de documentos organizada por cliente', 'Lembretes de obrigações e prazos fiscais', 'Bot responde dúvidas recorrentes na hora'],
+        stats: [['-65%', 'e-mails perdidos'], ['+50%', 'agilidade nas demandas'], ['0', 'prazo esquecido']],
+        msgs: [['user', 'Bom dia! Preciso enviar as notas fiscais do mês.'], ['bot', 'Bom dia! 🙂 Aqui é o Escritório Contábil NX. Pode me enviar por aqui mesmo!'], ['user', 'Enviei os arquivos agora.'], ['bot', 'Recebi tudo. 📎 Já organizei na sua pasta e avisei o contador responsável.'], ['bot', 'Fico de olho no prazo do imposto e te lembro antes do vencimento. Mais alguma coisa?'], ['user', 'Só isso, muito obrigado!']] },
+      { name: 'Educação', avatar: 'ES', icon: svgI(['M22 10 12 5 2 10l10 5 10-5z', 'M6 12v5c0 1 2.5 3 6 3s6-2 6-3v-5']),
+        desc: 'Da captação de alunos à secretaria: um número só para matrículas, dúvidas de responsáveis e avisos, com respostas na hora.',
+        features: ['Bot responde valores, turmas e horários 24h', 'Distribui leads de matrícula por unidade', 'Lembretes de mensalidade e reunião automáticos'],
+        stats: [['-68%', 'ligações na secretaria'], ['3x', 'mais matrículas respondidas'], ['24h', 'atendimento aos pais']],
+        msgs: [['user', 'Oi, boa tarde! Queria saber sobre matrícula pro 1º ano.'], ['bot', 'Boa tarde! 🙂 Aqui é a Secretaria do Colégio Horizonte. As matrículas do 1º ano estão abertas!'], ['bot', 'A mensalidade é R$ 620 e o material está incluso. Quer agendar uma visita pra conhecer a escola?'], ['user', 'Quero sim! Pode ser sexta de manhã?'], ['bot', 'Perfeito! Agendei sexta às 9h. Vou te enviar o endereço e um lembrete no dia. 📍']] },
+      { name: 'Imobiliário', avatar: 'IM', icon: svgI(['m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', 'M9 21v-6h6v6']),
+        desc: 'Distribua leads entre corretores com inteligência, organize conversas por imóvel e acelere as negociações.',
+        features: ['Lead de anúncio cai direto no corretor de plantão', 'Bot qualifica orçamento e região antes do humano', 'Histórico por imóvel e follow-up automático'],
+        stats: [['1min', 'para o 1º retorno'], ['+55%', 'visitas agendadas'], ['100%', 'leads distribuídos']],
+        msgs: [['user', 'Oi! Vi o apê de 2 quartos no Centro no anúncio de vocês.'], ['bot', 'Oi! 🙂 Aqui é a Imobiliária Prime. Ótima escolha, esse apê é bem procurado!'], ['bot', 'Ele está R$ 320 mil, com vaga e sacada. Você pensa em financiar ou à vista?'], ['user', 'Financiado. Dá pra visitar esse fim de semana?'], ['bot', 'Dá sim! Já vou te conectar com o corretor responsável pra agendar a visita. 👍']] },
+      { name: 'Provedor de internet', avatar: 'PV', icon: svgI('M5 12.55a11 11 0 0 1 14 0M8.5 16.03a6 6 0 0 1 7 0M2 8.82a15 15 0 0 1 20 0M12 20h.01'),
+        desc: 'Do primeiro contato ao suporte técnico: vendas de planos, 2ª via de boleto e abertura de chamados sem lotar o telefone.',
+        features: ['Bot emite 2ª via de boleto e Pix na hora', 'Abertura e acompanhamento de chamados', 'Suporte técnico nível 1 automatizado 24h'],
+        stats: [['-70%', 'ligações no suporte'], ['+45%', 'boletos pagos no prazo'], ['24h', 'abertura de chamado']],
+        msgs: [['user', 'Boa noite! Minha internet caiu.'], ['bot', 'Boa noite! 🙂 Aqui é a DigaWeb Telecom. Sinto muito! Já verifiquei sua conexão por aqui.'], ['bot', 'Identifiquei uma instabilidade na sua região. Pode tentar reiniciar o modem por 30 segundos?'], ['user', 'Reiniciei, mas continua sem sinal.'], ['bot', 'Entendi. Vou abrir um chamado técnico prioritário e te manter atualizado por aqui. Protocolo #48213. 🔧']] },
+      { name: 'Saúde', avatar: 'SA', icon: svgI('M22 12h-4l-3 9L9 3l-3 9H2'),
+        desc: 'Agende, confirme e faça follow-up de pacientes sem sobrecarregar a recepção — tudo pelo WhatsApp da clínica.',
+        features: ['Agendamento e confirmação de consultas automáticos', 'Lembrete 24h antes reduz faltas', 'Triagem inicial encaminha ao setor certo'],
+        stats: [['-72%', 'faltas em consultas'], ['+40%', 'agendas preenchidas'], ['0', 'paciente sem resposta']],
+        msgs: [['user', 'Olá! Queria agendar uma consulta com a dermatologista.'], ['bot', 'Olá! 🙂 Aqui é a Clínica Bem Viver. Claro, posso te ajudar com isso!'], ['bot', 'Tenho horários na quinta às 14h ou na sexta às 9h. Qual fica melhor pra você?'], ['user', 'Quinta às 14h fica ótimo.'], ['bot', 'Agendado! ✅ Vou te mandar a confirmação e um lembrete 24h antes. Precisa de mais alguma coisa?']] },
+      { name: 'Serviços Financeiros', avatar: 'SF', icon: svgI('M3 21h18M4 10h16M5 10 12 3l7 7M6 10v11M18 10v11M10 10v11M14 10v11'),
+        desc: 'Atendimento consultivo, seguro e rastreável em vários canais, com histórico completo de cada cliente.',
+        features: ['Atendimento com registro e rastreabilidade total', 'Bot tira dúvidas de contratos e vencimentos', 'Encaminha ao especialista certo por perfil'],
+        stats: [['100%', 'conversas registradas'], ['-60%', 'retrabalho'], ['+45%', 'produtividade']],
+        msgs: [['user', 'Olá! Queria simular um empréstimo.'], ['bot', 'Olá! 🙂 Aqui é a NX Crédito. Claro! Qual valor você tem em mente?'], ['user', 'Uns R$ 10 mil.'], ['bot', 'Perfeito! Para R$ 10 mil, temos parcelas a partir de R$ 420/mês. 🔒'], ['bot', 'Vou te conectar com um especialista pra uma simulação personalizada e segura. 👍']] },
+      { name: 'Varejo', avatar: 'VA', icon: svgI(['M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z', 'M3 6h18M16 10a4 4 0 0 1-8 0']),
+        desc: 'Responda rápido, recupere carrinhos abandonados e transforme conversas em vendas repetidas.',
+        features: ['Bot informa preço, estoque e prazo na hora', 'Recuperação de carrinho por WhatsApp', 'Disparo de ofertas para a base de clientes'],
+        stats: [['+32%', 'conversão em vendas'], ['-50%', 'tempo de resposta'], ['+2x', 'recompra']],
+        msgs: [['user', 'Boa tarde! Aquele tênis branco tem no 40?'], ['bot', 'Boa tarde! 🙂 Temos sim, no 40! Sai por R$ 199 com frete grátis pra sua região.'], ['user', 'Ótimo! E parcela?'], ['bot', 'Pode dividir em até 3x sem juros. 💳 Quer que eu já reserve e te mande o link de pagamento?'], ['user', 'Quero, pode reservar!'], ['bot', 'Reservado! ✅ Te encaminho pro checkout agora. 🛒']] },
+      { name: 'Meu negócio', avatar: 'NX', icon: svgI('M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01'),
+        desc: 'Seja qual for o seu ramo, a NX adapta canais, automações e fluxos à sua operação — e a nossa equipe configura tudo com você.',
+        features: ['Atendimento centralizado de todos os canais', 'Bot e IA respondem na hora, 24h por dia', 'Fluxos e automações sob medida pro seu negócio'],
+        stats: [['1', 'painel para tudo'], ['24h', 'atendimento no ar'], ['100%', 'feito com você']],
+        msgs: [['user', 'Oi! Vi vocês no Instagram e queria entender como funciona.'], ['bot', 'Boa tarde! 🙂 Que bom ter você aqui! A NX centraliza WhatsApp, Instagram e Direct num painel só, com IA respondendo na hora.'], ['user', 'E é difícil de configurar?'], ['bot', 'Nada! A gente implementa, configura e ainda treina o seu time. Você não mexe em nada. 👍'], ['bot', 'Quer que eu chame um especialista pra montar a solução ideal pro seu negócio?'], ['user', 'Quero sim!']] },
     ];
     const seg = segData[this.state.seg] || segData[0];
     const paraQuemCards = segData.map((sg, i) => React.createElement('button', { key: i, type: 'button', className: 'nx-pq-card' + (i === this.state.seg ? ' on' : ''), 'aria-pressed': i === this.state.seg,
@@ -1663,16 +1658,16 @@ class Component extends DCLogic {
       React.createElement('div', { style: { fontSize: '28px', fontWeight: 900, letterSpacing: '-1px', color: '#0756FF' } }, st[0]),
       React.createElement('div', { style: { fontSize: '13px', color: '#64748b', maxWidth: '110px', lineHeight: 1.3 } }, st[1])));
     const segBotOpts = [
-      { greet: 'Boa tarde! 🙂 Aqui é o Colégio Horizonte. Como posso ajudar?', opts: ['Matrículas', 'Mensalidade', 'Falar com a secretaria'], pick: 'Matrículas', reply: 'Perfeito! Já estou te transferindo para o setor de Matrículas. Um atendente vai continuar por aqui. 👍' },
-      { greet: 'Olá! 🙂 Clínica Bem Viver. O que você precisa hoje?', opts: ['Agendar consulta', 'Confirmar horário', 'Resultados de exame'], pick: 'Agendar consulta', reply: 'Perfeito! Já estou te transferindo para a recepção de Agendamentos. Um atendente vai continuar por aqui. 👍' },
-      { greet: 'Oi! 🙂 Imobiliária Prime. Como posso te ajudar?', opts: ['Comprar imóvel', 'Alugar imóvel', 'Falar com corretor'], pick: 'Comprar imóvel', reply: 'Perfeito! Já estou te transferindo para um corretor de Vendas. Ele vai continuar por aqui. 👍' },
-      { greet: 'Boa tarde! 🙂 Bem-vindo à nossa loja. Escolha uma opção:', opts: ['Ver produtos', 'Status do pedido', 'Falar com vendedor'], pick: 'Ver produtos', reply: 'Perfeito! Já estou te transferindo para o time de Vendas. Um atendente vai continuar por aqui. 👍' },
-      { greet: 'Olá! 🙂 NX Crédito. Selecione uma opção para começar:', opts: ['Simular empréstimo', '2ª via de contrato', 'Falar com especialista'], pick: 'Simular empréstimo', reply: 'Perfeito! Já estou te transferindo para um especialista de Crédito. Ele vai continuar por aqui. 👍' },
-      { greet: 'Bom dia! 🙂 Escritório Contábil NX. Como posso ajudar?', opts: ['Enviar documentos', 'Dúvidas fiscais', 'Falar com o contador'], pick: 'Enviar documentos', reply: 'Perfeito! Já estou te transferindo para o contador responsável. Ele vai continuar por aqui. 👍' },
-      { greet: 'Boa tarde! 🙂 Que bom ter você por aqui. Como posso ajudar?', opts: ['Quero contratar', 'Sou cliente', 'Falar com especialista'], pick: 'Quero contratar', reply: 'Perfeito! Já estou te transferindo para um especialista Comercial. Ele vai continuar por aqui. 👍' },
-      { greet: 'Boa noite! 🙂 DigaWeb Telecom. Selecione uma opção:', opts: ['2ª via de boleto', 'Suporte técnico', 'Contratar plano'], pick: 'Suporte técnico', reply: 'Perfeito! Já estou te transferindo para o Suporte Técnico. Um atendente vai continuar por aqui. 👍' },
       { greet: 'Bom dia! 🙂 Academia Spart. Como posso ajudar?', opts: ['Ver planos', 'Aula experimental', '2ª via mensalidade'], pick: 'Aula experimental', reply: 'Perfeito! Já estou te transferindo para a recepção. Um atendente vai continuar por aqui. 👍' },
       { greet: 'Boa tarde! 🙂 Bem-vindo! Escolha uma opção:', opts: ['Ver produtos', 'Fazer orçamento', 'Falar com vendedor'], pick: 'Fazer orçamento', reply: 'Perfeito! Já estou te transferindo para o time de Vendas. Um atendente vai continuar por aqui. 👍' },
+      { greet: 'Bom dia! 🙂 Escritório Contábil NX. Como posso ajudar?', opts: ['Enviar documentos', 'Dúvidas fiscais', 'Falar com o contador'], pick: 'Enviar documentos', reply: 'Perfeito! Já estou te transferindo para o contador responsável. Ele vai continuar por aqui. 👍' },
+      { greet: 'Boa tarde! 🙂 Aqui é o Colégio Horizonte. Como posso ajudar?', opts: ['Matrículas', 'Mensalidade', 'Falar com a secretaria'], pick: 'Matrículas', reply: 'Perfeito! Já estou te transferindo para o setor de Matrículas. Um atendente vai continuar por aqui. 👍' },
+      { greet: 'Oi! 🙂 Imobiliária Prime. Como posso te ajudar?', opts: ['Comprar imóvel', 'Alugar imóvel', 'Falar com corretor'], pick: 'Comprar imóvel', reply: 'Perfeito! Já estou te transferindo para um corretor de Vendas. Ele vai continuar por aqui. 👍' },
+      { greet: 'Boa noite! 🙂 DigaWeb Telecom. Selecione uma opção:', opts: ['2ª via de boleto', 'Suporte técnico', 'Contratar plano'], pick: 'Suporte técnico', reply: 'Perfeito! Já estou te transferindo para o Suporte Técnico. Um atendente vai continuar por aqui. 👍' },
+      { greet: 'Olá! 🙂 Clínica Bem Viver. O que você precisa hoje?', opts: ['Agendar consulta', 'Confirmar horário', 'Resultados de exame'], pick: 'Agendar consulta', reply: 'Perfeito! Já estou te transferindo para a recepção de Agendamentos. Um atendente vai continuar por aqui. 👍' },
+      { greet: 'Olá! 🙂 NX Crédito. Selecione uma opção para começar:', opts: ['Simular empréstimo', '2ª via de contrato', 'Falar com especialista'], pick: 'Simular empréstimo', reply: 'Perfeito! Já estou te transferindo para um especialista de Crédito. Ele vai continuar por aqui. 👍' },
+      { greet: 'Boa tarde! 🙂 Bem-vindo à nossa loja. Escolha uma opção:', opts: ['Ver produtos', 'Status do pedido', 'Falar com vendedor'], pick: 'Ver produtos', reply: 'Perfeito! Já estou te transferindo para o time de Vendas. Um atendente vai continuar por aqui. 👍' },
+      { greet: 'Boa tarde! 🙂 Que bom ter você por aqui. Como posso ajudar?', opts: ['Quero contratar', 'Sou cliente', 'Falar com especialista'], pick: 'Quero contratar', reply: 'Perfeito! Já estou te transferindo para um especialista Comercial. Ele vai continuar por aqui. 👍' },
     ];
     const segIsBot = this.state.segMode !== 'ia';
     const bo = segBotOpts[this.state.seg] || segBotOpts[0];
@@ -1683,13 +1678,14 @@ class Component extends DCLogic {
     let segMessages;
     if (segIsBot) {
       segMessages = [
+        bBubble('hi', 'user', 'Olá!'),
         bBubble('g', 'bot', bo.greet),
         ...bo.opts.map((o, i) => React.createElement('div', { key: 'o' + i, style: { alignSelf: 'flex-start', width: '90%', background: '#fff', borderRadius: '10px', padding: '10px', textAlign: 'center', fontSize: '13px', fontWeight: 700, color: '#0756FF', boxShadow: segMsgSh, border: o === bo.pick ? '1.5px solid #0756FF' : '1.5px solid transparent' } }, '› ' + o)),
         bBubble('p', 'user', bo.pick),
         bBubble('r', 'bot', bo.reply),
       ];
     } else {
-      segMessages = seg.msgs.map((m, i) => bBubble(i, m[0], m[1]));
+      segMessages = seg.msgs.map((m, i) => bBubble(i, m[0], m[0] === 'bot' ? [React.createElement('b', { key: 'n', style: { display: 'block', fontWeight: 800, marginBottom: '2px' } }, 'Luiza, IA NX'), m[1]] : m[1]));
     }
     const segTabBase = 'border:none;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:800;padding:8px 24px;border-radius:100px;transition:background .18s,color .18s;';
     const segTabBotStyle = segTabBase + (segIsBot ? 'background:#0756FF;color:#fff;' : 'background:transparent;color:#8698b5;');
