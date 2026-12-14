@@ -4,7 +4,32 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var r=document.documentElement;var b=t.closest(".hdr-burger");if(b){var o=r.classList.toggle("nx-menu");b.setAttribute("aria-expanded",o?"true":"false");b.setAttribute("aria-label",o?"Fechar menu":"Abrir menu");return}var nb=t.closest("header .head-nav > div > button");if(nb&&window.matchMedia("(max-width:920px)").matches){var d=nb.parentElement,was=d.classList.contains("nx-open");document.querySelectorAll("header .head-nav > div.nx-open").forEach(function(x){x.classList.remove("nx-open")});if(!was)d.classList.add("nx-open");return}if(t.closest("header a")){r.classList.remove("nx-menu")}});</script>
+<script>(function(){var R=document.documentElement;function chev(){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';}function build(){  var old=document.getElementById("nx-mob");if(old)old.remove();  var nav=document.querySelector("header .head-nav");var m=document.createElement("div");m.id="nx-mob";m.setAttribute("aria-hidden","true");  var h="";  if(nav){[].forEach.call(nav.children,function(g){var btn=g.querySelector(":scope > button");var links=g.querySelectorAll("a");if(btn&&links.length){h+='<div class="m-grp"><button type="button" class="m-row m-tg">'+btn.textContent.trim()+chev()+'</button><div class="m-sub">';[].forEach.call(links,function(a){h+='<a href="'+a.getAttribute("href")+'">'+a.textContent.trim()+'</a>';});h+='</div></div>';}else{var a=g.tagName==="A"?g:g.querySelector("a");if(a)h+='<a class="m-row" href="'+a.getAttribute("href")+'">'+a.textContent.trim()+'</a>';}});}  var cta=document.querySelector("header .hdr-cta");var cs=document.querySelectorAll("header .wrap-pad > div:last-child > a");var plan=cs.length>1?cs[cs.length-1]:null;  if(plan)h+='<a class="m-row" href="'+plan.getAttribute("href")+'">'+plan.textContent.trim()+'</a>';  h+='<a class="m-row" href="https://web.nxsystems.com.br" target="_blank" rel="noopener">Entrar na plataforma</a>';  if(cta)h+='<a class="m-cta" href="'+cta.getAttribute("href")+'">'+cta.textContent.trim()+'</a>';  m.innerHTML=h;document.body.appendChild(m);}function setOpen(o,b){if(o)build();R.classList.toggle("nx-menu",o);var m=document.getElementById("nx-mob");if(m)m.setAttribute("aria-hidden",o?"false":"true");document.querySelectorAll(".hdr-burger").forEach(function(x){x.setAttribute("aria-expanded",o?"true":"false");x.setAttribute("aria-label",o?"Fechar menu":"Abrir menu");});}document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;  var b=t.closest(".hdr-burger");if(b){setOpen(!R.classList.contains("nx-menu"),b);return}  var tg=t.closest("#nx-mob .m-tg");if(tg){var g=tg.parentElement,was=g.classList.contains("on");document.querySelectorAll("#nx-mob .m-grp.on").forEach(function(x){x.classList.remove("on")});if(!was)g.classList.add("on");return}  if(t.closest("#nx-mob a")||t.closest("header a")){setOpen(false);return}  var nb=t.closest("header .head-nav > div > button");if(nb&&window.matchMedia("(max-width:920px)").matches){var d=nb.parentElement,w=d.classList.contains("nx-open");document.querySelectorAll("header .head-nav > div.nx-open").forEach(function(x){x.classList.remove("nx-open")});if(!w)d.classList.add("nx-open");}});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&R.classList.contains("nx-menu"))setOpen(false);});window.addEventListener("resize",function(){if(window.innerWidth>920&&R.classList.contains("nx-menu"))setOpen(false);});})();</script>
+<style id="nx-mob-css">#nx-mob{display:none}
+@media (max-width:920px){
+  #nx-mob{display:flex;position:fixed;inset:0;z-index:990;flex-direction:column;background:linear-gradient(165deg,#0756FF 0%,#0438b8 55%,#031f6e 100%);color:#fff;padding:104px 28px 32px;overflow-y:auto;opacity:0;pointer-events:none;transform:translateY(-12px);transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+  html.nx-menu #nx-mob{opacity:1;pointer-events:auto;transform:none}
+  #nx-mob .m-row{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.14);color:#fff;font-family:inherit;font-size:24px;font-weight:300;line-height:1.3;text-align:left;padding:14px 0;letter-spacing:-.2px;text-decoration:none;cursor:pointer}
+  #nx-mob button.m-row{font-size:24px!important;font-weight:300!important;color:#fff!important;letter-spacing:-.2px!important;line-height:1.3!important}
+  #nx-mob .m-row svg{opacity:.8;transition:transform .25s}
+  #nx-mob .m-grp.on .m-row svg{transform:rotate(180deg)}
+  #nx-mob .m-sub{display:none;flex-direction:column;padding:6px 0 10px 14px;border-bottom:1px solid rgba(255,255,255,.14)}
+  #nx-mob .m-grp.on .m-sub{display:flex}
+  #nx-mob .m-grp.on .m-tg{border-bottom-color:transparent}
+  #nx-mob .m-sub a{color:rgba(255,255,255,.86);font-size:16px;font-weight:400;padding:8px 0;text-decoration:none}
+  #nx-mob .m-cta{display:flex;align-items:center;justify-content:center;margin-top:26px;background:#fff;color:#0438b8;font-size:17px;font-weight:600;padding:17px 24px;border-radius:999px;text-decoration:none;box-shadow:0 0 40px rgba(255,255,255,.25),0 12px 30px rgba(2,18,90,.3);flex-shrink:0}
+  html.nx-menu.nx-menu body{overflow:hidden!important}
+  html.nx-menu.nx-menu body header{z-index:1000!important;background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+  html.nx-menu.nx-menu body header .hdr-in,html.nx-menu.nx-menu body header .hdr-pill,html.nx-menu.nx-menu body header .wrap-pad{background:transparent!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  html.nx-menu.nx-menu body header nav.head-nav{display:none!important}
+  html.nx-menu.nx-menu body header div.wrap-pad > div:last-child > a{display:none!important}
+  html.nx-menu.nx-menu body header div.wrap-pad > div:last-child{padding-top:0!important}
+  html.nx-menu.nx-menu body header .hdr-logo img.logo-b{display:none!important}
+  html.nx-menu.nx-menu body header .hdr-logo img.logo-w{display:block!important}
+  html.nx-menu.nx-menu body header button.hdr-burger{background:transparent!important;border:1.5px solid rgba(255,255,255,.45)!important;width:44px!important;height:44px!important;border-radius:13px!important}
+  html.nx-menu.nx-menu body header button.hdr-burger span{background:#fff!important}
+}
+</style>
 <script>(function(){var f=function(){var b=document.body;document.documentElement.classList.toggle("nx-sc",Math.max(window.scrollY||0,document.documentElement.scrollTop||0,b?b.scrollTop:0)>12)};window.addEventListener("scroll",f,{passive:true});document.addEventListener("scroll",f,{passive:true,capture:true});f();})();</script>
 <script src="./support.js"></script>
 </head>
@@ -300,8 +325,8 @@ window.nxValidate=function(f){
           <button onClick="{{ toggleSol }}" style="display:inline-flex;align-items:center;gap:6px;background:none;border:none;padding:0;cursor:pointer;color:#334155;font-weight:600;font-size:15px;font-family:inherit;transition:color .15s" style-hover="color:#0756FF">Soluções<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="{{ solChevronStyle }}"><path d="m6 9 6 6 6-6"></path></svg></button>
           <div style="{{ solMenuStyle }}">
             <div style="background:#fff;border:1px solid #eef2f8;border-radius:16px;box-shadow:0 24px 60px -18px rgba(15,23,42,.3);padding:10px;min-width:250px;display:flex;flex-direction:column">
-              <a href="/chatbot" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Chatbot</a>
               <a href="/agente-de-ia" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Agente de IA</a>
+              <a href="/chatbot" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Chatbot</a>
               <a href="/copiloto-de-ia" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Copiloto de IA</a>
               <a href="/crm-inteligente" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">CRM Inteligente</a>
               <a href="/disparo-em-massa" style="padding:11px 16px;border-radius:10px;color:#334155;font-weight:600;font-size:14.5px;transition:background .12s,color .12s" style-hover="background:#f4f7ff;color:#0756FF">Disparo em massa</a>
@@ -517,8 +542,8 @@ window.nxValidate=function(f){
         <div>
           <h4 style="font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8fb4ff;margin:0 0 18px">Soluções</h4>
           <div style="display:flex;flex-direction:column;gap:11px">
-            <a href="/chatbot" style="font-size:14.5px;color:#dce8ff;transition:color .15s" style-hover="color:#fff">Chatbot</a>
             <a href="/agente-de-ia" style="font-size:14.5px;color:#dce8ff;transition:color .15s" style-hover="color:#fff">Agente de IA</a>
+            <a href="/chatbot" style="font-size:14.5px;color:#dce8ff;transition:color .15s" style-hover="color:#fff">Chatbot</a>
             <a href="/copiloto-de-ia" style="font-size:14.5px;color:#dce8ff;transition:color .15s" style-hover="color:#fff">Copiloto de IA</a>
             <a href="/crm-inteligente" style="font-size:14.5px;color:#dce8ff;transition:color .15s" style-hover="color:#fff">CRM Inteligente</a>
             <a href="/disparo-em-massa" style="font-size:14.5px;color:#dce8ff;transition:color .15s" style-hover="color:#fff">Disparo em massa</a>
