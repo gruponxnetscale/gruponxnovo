@@ -5,8 +5,7 @@
     "/planos": "noindex, nofollow",
     "/planos-suporte": "noindex, nofollow",
     "/obrigado": "noindex, nofollow",
-    "/mapa-do-site": "noindex, follow",
-    "/kanban": "noindex, follow"
+    "/mapa-do-site": "noindex, follow"
   },
   "overrides": {
     "/relatorios": {

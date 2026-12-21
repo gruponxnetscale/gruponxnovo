@@ -33,7 +33,7 @@
         "name": "Tubarão, Santa Catarina, Brasil"
       },
       "telephone": "+55 48 93618-1649",
-      "email": "atendimento@nxsystems.com.br",
+      "email": "comercial@gruponxdigital.com",
       "taxID": "59.935.008/0001-92",
       "priceRange": "A partir de R$ 349/mês",
       "currenciesAccepted": "BRL",
@@ -91,7 +91,7 @@
         {
           "@type": "ContactPoint",
           "telephone": "+55 48 93618-1649",
-          "email": "atendimento@nxsystems.com.br",
+          "email": "comercial@gruponxdigital.com",
           "contactType": "sales",
           "areaServed": "BR",
           "availableLanguage": [
