@@ -284,13 +284,13 @@
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
   state = { solOpen:false, quemOpen:false, contOpen:false,
-    qty: { users:5, numComum:0, numOficial:0, ligacao:0, extras:0 },
+    qty: { users:5, userExtra:0, numComum:0, numOficial:0, ligacao:0, extras:0 },
     setup: { oficial:false, comum:false, ia:false, iaplus:false, site:false },
     period: 3, showSetup:{}, showSvc:{}, nomeCliente:'', cnpjCliente:'', cliErro:false, admin:false, soPeriodo:false, pOver:{}, sOver:{}, rOver:{}, mOver:null, valOv:null, valEdit:null };
   waNumber = '5548936181649';
   MIN_MENSAL = 349; // mensalidade mínima (5 usuários)
   // preços editáveis (mensais por unidade)
-  PRICES = { numComum:9.90, numOficial:49.90, ligacao:99.90, extras:59.90 };
+  PRICES = { userExtra:39.90, numComum:9.90, numOficial:49.90, ligacao:99.90, extras:59.90 };
   // planos iguais aos da página pública /planos (mensal cheio, sem desconto)
   PLANOS = [ {n:'Starter',u:5,num:2,v:349}, {n:'Essential',u:10,num:4,v:449}, {n:'Pro',u:20,num:6,v:549,pop:true}, {n:'Enterprise',u:50,num:10,v:1049} ];
   plano(){ const u=this.state.qty.users; return this.PLANOS.find(p=>p.u===u)||this.PLANOS[0]; }
@@ -432,6 +432,7 @@ class Component extends DCLogic {
     const numHint=numExtra>0?('R$ '+numExtra.toLocaleString('pt-BR',{minimumFractionDigits:2})+' por número na mensalidade'):'Selecione uma API no setup para adicionar números';
     let items=[
       ['users','Plano '+this.plano().n,uUnit,5,'Até '+this.plano().num+' números na API comum e até '+this.plano().num+' números na API oficial. Todas as funções inclusas.', uTotal],
+      ['userExtra','Usuário adicional',this.pVal('userExtra'),0,'Além dos '+q.users+' usuários já inclusos no plano '+this.plano().n],
       ['numComum','Número adicional · API Comum',this.pVal('numComum'),0,'Além dos '+this.plano().num+' números já inclusos no plano '+this.plano().n],
       ['numOficial','Número adicional · API Oficial',this.pVal('numOficial'),0,'Além dos '+this.plano().num+' números já inclusos no plano '+this.plano().n],
       ['ligacao','Ligação',this.pVal('ligacao'),0,'Ligação via WhatsApp: faz e recebe chamadas'],
@@ -499,7 +500,7 @@ class Component extends DCLogic {
     if(_vo&&!isNaN(_vo.v)){ if(_vo.k==='parc'){ mensal=_vo.v; total=mensal*meses; avista=Math.min(avista,total); } else if(_vo.k==='tot'){ total=_vo.v; mensal=total/meses; avista=Math.min(avista,total); } else { avista=_vo.v; total=avista; mensal=avista/meses; } }
     const economia=total-avista;
     const _baseU=Math.round((this.usersTotal(q.users)-9)/10)*10+9;
-    const mensalPadrao=Math.round(_baseU*_fatorP)+['numComum','numOficial','ligacao','extras'].reduce((a,k)=>a+(q[k]>0?Math.round(q[k]*this.PRICES[k]*_fatorP):0),0);
+    const mensalPadrao=Math.round(_baseU*_fatorP)+['userExtra','numComum','numOficial','ligacao','extras'].reduce((a,k)=>a+(q[k]>0?Math.round(q[k]*this.PRICES[k]*_fatorP):0),0);
     const descMes=Math.max(0,Math.round((mensalPadrao-mensal)*100)/100);
     const descTotal=Math.round(descMes*meses*100)/100;
     const temDesc=descMes>=0.01;
@@ -515,7 +516,7 @@ class Component extends DCLogic {
     const setupTotal=(this.state.setup.oficial?this.setupVal('oficial'):0)+(this.state.setup.comum?this.setupVal('comum'):0)+(this.state.setup.ia?this.setupVal('ia'):0)+(this.state.setup.iaplus?this.setupVal('iaplus'):0)+((this.state.setup.oficial&&this.state.setup.site)?this.setupVal('site'):0);
     const waMsg='Olá! Montei meu plano na NX:\n'+resumoData.map(r=>'• '+r[0]).join('\n')+'\nPeríodo: '+meses+' meses\nMensalidade: '+brl(mensal)+'\nTotal do período: '+brl(total)+(setupTotal>0?('\nSetup: '+setupList.join(', ')+' = '+brl(setupTotal)):'');
     const waLink='https://wa.me/'+this.waNumber+'?text='+encodeURIComponent(waMsg);
-    const cenarios=[3,6,12].map(m=>{ const pd={3:0,6:10,12:15}[m]; const rw=mensalBase*(1-pd/100); const mc=items.filter(([k2,,,,,ov2])=>ov2!=null||q[k2]>0).reduce((a,[k2,,p2,,,ov2])=>a+Math.round((ov2!=null?ov2:q[k2]*p2)*(1-pd/100)),0); const _f=1-pd/100; const padM=Math.round(_baseU*_f)+['numComum','numOficial','ligacao','extras'].reduce((a,k)=>a+(q[k]>0?Math.round(q[k]*this.PRICES[k]*_f):0),0); const mm=(m===meses)?mensal:(temDesc?(m>meses?mensal:Math.max(padM,mensal)):mc); return { meses:m, desc:pd, mensal:brl(mm), total:brl(mm*m), avista:brl(mm*m*0.9), totalS:this.money(mm*m), parcS:this.money(mm), atual:m===meses }; });
+    const cenarios=[3,6,12].map(m=>{ const pd={3:0,6:10,12:15}[m]; const rw=mensalBase*(1-pd/100); const mc=items.filter(([k2,,,,,ov2])=>ov2!=null||q[k2]>0).reduce((a,[k2,,p2,,,ov2])=>a+Math.round((ov2!=null?ov2:q[k2]*p2)*(1-pd/100)),0); const _f=1-pd/100; const padM=Math.round(_baseU*_f)+['userExtra','numComum','numOficial','ligacao','extras'].reduce((a,k)=>a+(q[k]>0?Math.round(q[k]*this.PRICES[k]*_f):0),0); const mm=(m===meses)?mensal:(temDesc?(m>meses?mensal:Math.max(padM,mensal)):mc); return { meses:m, desc:pd, mensal:brl(mm), total:brl(mm*m), avista:brl(mm*m*0.9), totalS:this.money(mm*m), parcS:this.money(mm), atual:m===meses }; });
     const prazos=[]; if(this.state.setup.comum) prazos.push([3,'até 3 dias úteis']); if(this.state.setup.oficial) prazos.push([5,'até 5 dias úteis']); if(this.state.setup.ia) prazos.push([15,'até 15 dias úteis']); if(this.state.setup.iaplus) prazos.push([20,'até 20 dias úteis']);
     const prazoTxt = prazos.length ? prazos.sort((a,b)=>b[0]-a[0])[0][1] : '';
     const _pagS=meses+' parcelas de '+this.money(mensal)+' via boleto ou cartão de crédito, ou à vista por '+this.money(mensal*meses*0.9)+' (-10%).';
