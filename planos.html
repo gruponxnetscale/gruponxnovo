@@ -307,10 +307,10 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
 <script>
 (function(){
   var PLANOS=[
-    {n:'Starter',u:5,base:349,f:[['<b>Agentes de IA</b>'],['Copiloto de IA para atendentes'],['CRM e funil de vendas'],['Disparo em massa'],['Instagram e Facebook'],['Integrações personalizadas'],'Relatórios de atendimento',['Transferência entre setores'],'Treinamento e suporte humanizado','Vários atendentes no mesmo número',['WhatsApp (API comum ou oficial)']]},
-    {n:'Essential',u:10,base:449,f:[['<b>Agentes de IA</b>'],['Copiloto de IA para atendentes'],['CRM e funil de vendas'],['Disparo em massa'],['Instagram e Facebook'],['Integrações personalizadas'],'Relatórios de atendimento',['Transferência entre setores'],'Treinamento e suporte humanizado','Vários atendentes no mesmo número',['WhatsApp (API comum ou oficial)']]},
-    {n:'Pro',u:20,base:549,pop:true,f:[['<b>Agentes de IA</b>'],['Copiloto de IA para atendentes'],['CRM e funil de vendas'],['Disparo em massa'],['Instagram e Facebook'],['Integrações personalizadas'],'Relatórios de atendimento',['Transferência entre setores'],'Treinamento e suporte humanizado','Vários atendentes no mesmo número',['WhatsApp (API comum ou oficial)']]},
-    {n:'Enterprise',u:50,base:1049,f:[['<b>Agentes de IA</b>'],['Copiloto de IA para atendentes'],['CRM e funil de vendas'],['Disparo em massa'],['Instagram e Facebook'],['Integrações personalizadas'],'Relatórios de atendimento',['Transferência entre setores'],'Treinamento e suporte humanizado','Vários atendentes no mesmo número',['WhatsApp (API comum ou oficial)']]}
+    {n:'Starter',u:5,num:2,base:349,f:[['<b>Agentes de IA</b>'],['Copiloto de IA para atendentes'],['CRM e funil de vendas'],['Disparo em massa'],['Instagram e Facebook'],['Integrações personalizadas'],'Relatórios de atendimento',['Transferência entre setores'],'Treinamento e suporte humanizado','Vários atendentes no mesmo número',['WhatsApp (API comum ou oficial)']]},
+    {n:'Essential',u:10,num:4,base:449,f:[['<b>Agentes de IA</b>'],['Copiloto de IA para atendentes'],['CRM e funil de vendas'],['Disparo em massa'],['Instagram e Facebook'],['Integrações personalizadas'],'Relatórios de atendimento',['Transferência entre setores'],'Treinamento e suporte humanizado','Vários atendentes no mesmo número',['WhatsApp (API comum ou oficial)']]},
+    {n:'Pro',u:20,num:6,base:549,pop:true,f:[['<b>Agentes de IA</b>'],['Copiloto de IA para atendentes'],['CRM e funil de vendas'],['Disparo em massa'],['Instagram e Facebook'],['Integrações personalizadas'],'Relatórios de atendimento',['Transferência entre setores'],'Treinamento e suporte humanizado','Vários atendentes no mesmo número',['WhatsApp (API comum ou oficial)']]},
+    {n:'Enterprise',u:50,num:10,base:1049,f:[['<b>Agentes de IA</b>'],['Copiloto de IA para atendentes'],['CRM e funil de vendas'],['Disparo em massa'],['Instagram e Facebook'],['Integrações personalizadas'],'Relatórios de atendimento',['Transferência entre setores'],'Treinamento e suporte humanizado','Vários atendentes no mesmo número',['WhatsApp (API comum ou oficial)']]}
   ];
   var DESC={3:0,6:10,12:15};
   var XX='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
@@ -320,7 +320,7 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
     var d=DESC[m];
     document.getElementById('cards').innerHTML=PLANOS.map(function(p){
       var mensal=Math.round(p.base*(1-d/100)), eco=(p.base-mensal)*m;
-      var lista=[['<b>Até '+p.u+' usuários</b>'],['R$ '+brl(mensal/p.u,true)+' por usuário']].concat(p.f.map(function(f){return typeof f==='string'?[f]:f;}).filter(function(f){return f[1]!==0;})).concat(p.f.filter(function(f){return typeof f!=='string'&&f[1]===0;}));
+      var lista=[['<b>Até '+p.u+' usuários</b>'],['R$ '+brl(mensal/p.u,true)+' por usuário'],['Até '+p.num+' números API comum'],['Até '+p.num+' números API oficial']].concat(p.f.map(function(f){return typeof f==='string'?[f]:f;}).filter(function(f){return f[1]!==0;})).concat(p.f.filter(function(f){return typeof f!=='string'&&f[1]===0;}));
       return '<div class="pl'+(p.pop?' pop':'')+'">'+(p.pop?'<span class="tag">MAIS POPULAR</span>':'')+
         '<h3>'+p.n+'</h3>'+
         '<div class="de">'+(d?'<s>R$ '+brl(p.base)+'/mês</s><em>-R$ '+brl(eco)+'</em>':'')+'</div>'+
