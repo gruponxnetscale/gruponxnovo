@@ -124,7 +124,9 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
   .done .when{display:inline-block;background:var(--azc);color:var(--az);font-weight:800;padding:9px 14px;border-radius:10px;margin:8px 0 12px}
   .done p{color:var(--mu);font-size:14px;line-height:1.55;margin:0 0 8px}
   .vazio{text-align:center;padding:60px 24px;color:var(--mu);font-size:14.5px;line-height:1.6}
-  .vazio a{display:inline-flex;margin-top:14px;background:#25D366;color:#fff;font-weight:700;padding:11px 16px;border-radius:10px}
+  .vazio a{color:var(--az);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  .vazio button{margin:14px 0 12px;background:var(--az);color:#fff;font:inherit;font-weight:700;padding:11px 20px;border:0;border-radius:10px;cursor:pointer}
+  .vazio button:disabled{opacity:.6;cursor:default}
   .sk{height:300px;border-radius:12px;background:linear-gradient(90deg,#f1f4fa,#f8faff,#f1f4fa);background-size:200% 100%;animation:sk 1.2s linear infinite}
   @keyframes sk{to{background-position:-200% 0}}
 
@@ -327,6 +329,8 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
   @media(max-width:620px){
     .bpre{display:inline}
     .bar{font-size:10.5px;padding:9px 8px;white-space:nowrap;letter-spacing:-.1px}
+    .bdia{display:none}
+    @media(max-width:350px){.bpre{display:none}}
     .bar a{letter-spacing:0}
     .bar svg{width:13px;height:13px}
   }
@@ -533,7 +537,7 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
       <details><summary>Preciso instalar alguma coisa antes?</summary><p>Não. A reunião é pelo Google Meet, no navegador ou no celular, e a NX também funciona direto no navegador.</p></details>
       <details><summary>Vou ter que assistir uma apresentação de vendas?</summary><p>Não. A maior parte do tempo é sobre a sua operação: como vocês atendem, onde perdem clientes e como a plataforma resolveria isso no seu caso.</p></details>
       <details><summary>Funciona com o número que eu já uso?</summary><p>Sim. Mantemos o número da sua empresa e conectamos pela API oficial do WhatsApp ou pela API comum, conforme o seu caso.</p></details>
-      <details><summary>Quanto dura a reunião?</summary><p>Cerca de 30 minutos. Se precisar remarcar, responda o convite do e-mail ou chame a gente no WhatsApp (48) 93618-1649.</p></details>
+      <details><summary>Quanto dura a reunião?</summary><p>Cerca de 30 minutos. Se precisar remarcar, é só responder o convite que chega no seu e-mail.</p></details>
     </div>
   </div>
 </section>
@@ -588,12 +592,14 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
     }).catch(function(){ semHorario(true); });
   }
   function semHorario(falha){
-    $('vCal').innerHTML='<div class="vazio">'+(falha?'Não conseguimos carregar a agenda agora.':'A agenda está cheia nos próximos dias.')+'<br>Fale com a gente no WhatsApp que encaixamos você.<br><a href="https://wa.me/5548936181649?text=Ol%C3%A1%21%20Vim%20da%20p%C3%A1gina%20de%20demonstra%C3%A7%C3%A3o%20da%20NX%20Digital%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar pelo WhatsApp</a></div>';
-    $('finT').innerHTML='Agende pelo <span class="hl">WhatsApp</span>';
+    $('vCal').innerHTML='<div class="vazio">'+(falha?'Não conseguimos carregar a agenda agora.<br><button type="button" id="denovo">Tentar de novo</button>':'Os horários dos próximos dias já foram preenchidos.')+'<br>Se preferir, escreva para <a href="mailto:comercial@gruponxdigital.com">comercial@gruponxdigital.com</a> que encaixamos você.</div>';
+    if($('denovo')) $('denovo').addEventListener('click',function(){ this.disabled=true; this.textContent='Carregando...'; carregar(); });
+    $('finT').innerHTML='Agende sua <span class="hl">demonstração grátis</span>';
   }
   function topo(){
     var s=slots[0]; var t=quando(s)+' às '+s.hora;
-    $('barProx').textContent='Próximo horário: '+t;
+    var longo=(s.data!==hoje&&s.data!==amanha);
+    $('barProx').innerHTML='Próximo horário: '+(longo?'<span class="bdia">'+s.diaSemana+', </span>'+s.diaLabel:quando(s))+' às '+s.hora;
     $('finT').innerHTML='Próximo horário disponível: <span class="hl">'+t+'</span>';
   }
 
@@ -671,10 +677,10 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
           return;
         }
         if(j&&j.erro==='HORARIO_INDISPONIVEL'){ alert(j.mensagem||'Esse horário acabou de ser reservado. Escolha outro.'); carregar(); return; }
-        er.innerHTML=(j&&j.erro==='DADOS_INVALIDOS')?'Preencha todos os campos obrigatórios (*).':'Não conseguimos confirmar agora. <a href="https://wa.me/5548936181649?text=Ol%C3%A1%21%20Vim%20da%20p%C3%A1gina%20de%20demonstra%C3%A7%C3%A3o%20da%20NX%20Digital%20e%20gostaria%20de%20saber%20mais." style="text-decoration:underline;font-weight:700">Agendar pelo WhatsApp</a>';
+        er.innerHTML=(j&&j.erro==='DADOS_INVALIDOS')?'Preencha todos os campos obrigatórios (*).':'Não conseguimos confirmar agora. Clique em Confirmar de novo em alguns segundos.';
         er.style.display='block';
       })
-      .catch(function(){ bt.disabled=false; bt.textContent='Confirmar'; er.innerHTML='Falha de conexão. Tente de novo ou <a href="https://wa.me/5548936181649?text=Ol%C3%A1%21%20Vim%20da%20p%C3%A1gina%20de%20demonstra%C3%A7%C3%A3o%20da%20NX%20Digital%20e%20gostaria%20de%20saber%20mais." style="text-decoration:underline;font-weight:700">agende pelo WhatsApp</a>.'; er.style.display='block'; });
+      .catch(function(){ bt.disabled=false; bt.textContent='Confirmar'; er.innerHTML='Falha de conexão. Confira sua internet e clique em Confirmar de novo.'; er.style.display='block'; });
   });
 
   carregar();
