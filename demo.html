@@ -51,11 +51,14 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
   .bar b{font-weight:800}
   .bar a{text-decoration:underline;font-weight:800;text-transform:uppercase;letter-spacing:.3px}
 
+  html[lang=en] .mes b,html[lang=en] .cal .w{text-transform:none!important}
+
   /* hero */
   .hero{position:relative;padding:40px 0 70px;background:
       linear-gradient(rgba(7,86,255,.045) 1px,transparent 1px) 0 0/44px 44px,
       linear-gradient(90deg,rgba(7,86,255,.045) 1px,transparent 1px) 0 0/44px 44px,
       radial-gradient(1200px 500px at 70% 0%,#eef3ff,#fff 70%)}
+  .hero .wrap{position:relative}
   .hero .logo{display:block;height:28px;margin-bottom:34px}
   .hgrid{display:grid;grid-template-columns:1fr 440px;gap:48px;align-items:start}
   .hero h1{font-size:44px;line-height:1.06;letter-spacing:-1.8px;font-weight:900;margin:8px 0 18px}
@@ -646,11 +649,16 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
   [].forEach.call(document.querySelectorAll('[data-volta="hora"]'),function(b){ b.onclick=function(){ horarios(diaSel); }; });
 
   $('whatsapp').addEventListener('input',function(e){
+    if(document.documentElement.hasAttribute('data-nx-lang')||/^\s*\+/.test(e.target.value)){ // espanhol/inglês ou número de fora: +código do país
+      var x=e.target.value.replace(/\D/g,'').slice(0,15); e.target.value=x||/\+/.test(e.target.value)?'+'+x:''; return; }
     var v=e.target.value.replace(/\D/g,'').slice(0,11),o=v;
     if(v.length>2) o='('+v.slice(0,2)+') '+v.slice(2);
     if(v.length>7) o='('+v.slice(0,2)+') '+v.slice(2,v.length-4)+'-'+v.slice(-4);
     e.target.value=o;
   });
+
+  // número de fora com até 11 dígitos vai com 00 na frente, senão a agenda entenderia como Brasil (+55)
+  function foneEnvio(v){ var d=v.replace(/\D/g,''); return /^\+/.test(v)&&d.slice(0,2)!=='55'&&d.length<=11?'00'+d:v; }
 
   $('form').addEventListener('submit',function(e){
     e.preventDefault();
@@ -662,7 +670,7 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
     var er=$('err');
     if(!ok){ er.textContent='Preencha todos os campos obrigatórios (*).'; er.style.display='block'; return; }
     var bt=$('enviar'); bt.disabled=true; bt.textContent='Confirmando...'; er.style.display='none';
-    var dados={slot_id:slotSel.id,nome:f.nome.value,empresa:f.empresa.value,email:f.email.value,whatsapp:f.whatsapp.value,ramo:f.ramo.value,equipe:f.equipe.value,canal:f.canal.value,desafio:f.desafio.value,website:f.website.value,origem:((document.referrer?'ref: '+document.referrer+' ':'')+(location.search||'')).slice(0,110)};
+    var dados={slot_id:slotSel.id,nome:f.nome.value,empresa:f.empresa.value,email:f.email.value,whatsapp:foneEnvio(f.whatsapp.value),ramo:f.ramo.value,equipe:f.equipe.value,canal:f.canal.value,desafio:f.desafio.value,website:f.website.value,origem:((document.documentElement.getAttribute('data-nx-lang')?'site em '+document.documentElement.getAttribute('data-nx-lang')+' ':'')+(document.referrer?'ref: '+document.referrer+' ':'')+(location.search||'')).slice(0,110)};
     fetch(API+'/nx-demo-agendar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)})
       .then(function(r){return r.json();})
       .then(function(j){
