@@ -66,15 +66,18 @@
 
   /* ---------- troca dos textos na página (guarda sempre o original em português) ---------- */
   var orig = new WeakMap(), ATR = ['placeholder', 'aria-label', 'title', 'alt'], PULA = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEMPLATE: 1, TEXTAREA: 1, 'X-DC': 1 };
-  function troca(raw) {
+  var limpa = function (s) { return s.replace(/\s+/g, ' ').trim(); };
+  // frase quebrada em pedaços: a chave "pedaço|próximo pedaço" vale mais que a do pedaço sozinho
+  function vizinho(n) { var x = n.nextSibling || n.parentNode && n.parentNode.nextSibling; while (x && x.nodeType === 1) x = x.firstChild; if (!x || x.nodeType !== 3) return ''; var o = orig.get(x); return limpa(o && o.out === x.nodeValue ? o.pt : x.nodeValue); }
+  function troca(raw, n) {
     if (L === 'pt') return raw;
-    var k = raw.replace(/\s+/g, ' ').trim(), v = k && tr(k);
-    return v ? raw.match(/^\s*/)[0] + v + raw.match(/\s*$/)[0] : raw;
+    var k = limpa(raw), c = n && k && k.length < 40 ? k + '|' + vizinho(n) : '', v = c && tem(dic, c) ? dic[c] : k && tr(k);
+    return v || v === '' ? raw.match(/^\s*/)[0] + v + (v ? raw.match(/\s*$/)[0] : '') : raw;
   }
   function texto(n) {
     var raw = n.nodeValue; if (!raw || !/\S/.test(raw)) return;
     var o = orig.get(n); if (o && o.out === raw) raw = o.pt;
-    var p = n.parentNode, out = troca(raw);
+    var p = n.parentNode, out = troca(raw, n);
     if (p && p.nodeName === 'OPTION' && !p.hasAttribute('value')) p.setAttribute('value', raw.trim()); // o formulário continua enviando em português
     if (out !== raw || o) orig.set(n, { pt: raw, out: out });
     if (n.nodeValue !== out) n.nodeValue = out;
@@ -139,7 +142,7 @@
     mostra(l);
     if (R.classList.contains('nx-menu')) D.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     if (R.classList.contains('mopen')) { var b = D.querySelector('.bg'); if (b) b.click(); }
-    Promise.all([carrega(l), espera(350)]).then(function () {
+    Promise.all([carrega(l), espera(350), Promise.race([lobo().then(function () { t0 = Date.now(); }), espera(2500)])]).then(function () {
       aplica(l);
       try { localStorage.setItem('nx-lang', l); } catch (e) {}
       if (/[?&]lang=/.test(location.search)) try { var u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) {}
@@ -180,8 +183,15 @@
   D.addEventListener('keydown', function (e) { var b = (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('span.fl[title]'); if (b) { e.preventDefault(); muda(idioma(b)); } });
   D.addEventListener('pointerover', function (e) {
     var b = e.target.closest && e.target.closest(SEL), l = b && idioma(b);
-    if (l && l !== L) { carrega(l).catch(function () {}); if (!poe.img) { poe.img = new Image(); poe.img.src = '/assets/mascote-correndo.webp'; } }
+    if (l && l !== L) { carrega(l).catch(function () {}); lobo(); }
   }, { passive: true });
+  // o mascote é baixado com a página já pronta, para estar na mão quando clicarem
+  function lobo() {
+    if (!lobo.p) lobo.p = new Promise(function (ok) { var i = new Image(); i.onload = i.onerror = ok; i.src = '/assets/mascote-correndo.webp' + (C.v ? '?v=' + C.v : ''); });
+    return lobo.p;
+  }
+  function deixaPronto() { setTimeout(function () { var n = navigator.connection; if (!(n && n.saveData)) (window.requestIdleCallback || setTimeout)(lobo); }, 2500); }
+  if (D.readyState === 'complete') deixaPronto(); else window.addEventListener('load', deixaPronto);
 
   function zap(u) {
     try {
