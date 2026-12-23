@@ -436,11 +436,11 @@ class Component extends DCLogic {
     const _ro=(k)=>{ const v=(this.state.rOver||{})[k]; return (v!=null&&!isNaN(v))?v:null; };
     let items=[
       ['users','Plano '+this.plano().n,uUnit,5,'Até '+this.plano().num+' números na API comum e até '+this.plano().num+' números na API oficial. Todas as funções inclusas.', uTotal],
-      ['userExtra','Usuário adicional',this.pVal('userExtra'),0,'Além dos '+q.users+' usuários já inclusos no plano '+this.plano().n],
       ['numComum','Número adicional · API Comum',this.pVal('numComum'),0,'Além dos '+this.plano().num+' números já inclusos no plano '+this.plano().n],
       ['numOficial','Número adicional · API Oficial',this.pVal('numOficial'),0,'Além dos '+this.plano().num+' números já inclusos no plano '+this.plano().n],
-      ['ligacao','Ligação',this.pVal('ligacao'),0,'Ligação via WhatsApp: faz e recebe chamadas'],
+      ['userExtra','Usuário adicional',this.pVal('userExtra'),0,'Além dos '+q.users+' usuários já inclusos no plano '+this.plano().n],
       ['extras','Canais extras',this.pVal('extras'),0,'Gmail, OLX, Mercado Livre e outros'],
+      ['ligacao','Ligação',this.pVal('ligacao'),0,'Ligação via WhatsApp: faz e recebe chamadas'],
     ];
     const h=React.createElement;
     const CK=(w)=>h('svg',{width:w||15,height:w||15,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2.6,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('path',{d:'M20 6 9 17l-5-5'}));
