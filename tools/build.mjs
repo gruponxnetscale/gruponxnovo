@@ -15,12 +15,14 @@
 //  6. Converte imagens pesadas para WebP no tamanho em que aparecem.
 //  6b. Reserva o espaço de cada imagem (aspect-ratio) para a página não "pular".
 //  7. Serve a fonte Inter do próprio site (pré-carregada, sem "pulo" de layout).
+//  7b. Põe em toda página pública o troca-idioma PT/ES/EN (tools/i18n-head.html).
 //  8. Aplica noindex/títulos do tools/seo.config.json, injeta Schema.org
 //     (tools/schema.json + Service + BreadcrumbList), gera sitemap.xml e llms-full.txt.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
+import crypto from 'node:crypto';
 import { execSync } from 'node:child_process';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
@@ -422,6 +424,22 @@ async function optimizeImages(pages, sizeMap) {
   }
 }
 
+// ---------- idiomas (PT / ES / EN) ----------
+// As páginas são escritas só em português; a tradução fica em assets/nx-i18n-*.json e o
+// assets/nx-i18n.js troca os textos no navegador quando a pessoa clica na bandeira.
+// Páginas internas e o /tour ficam de fora.
+const I18N_FORA = /^\/(planosinterno|planos-suporte|tour)(\/|$)/;
+const I18N_ARQS = ['assets/nx-i18n.js', 'assets/nx-i18n-es.json', 'assets/nx-i18n-en.json', 'assets/mascote-correndo.webp'];
+const i18nHead = (() => {
+  const h = crypto.createHash('sha1');
+  for (const f of I18N_ARQS) h.update(fs.readFileSync(path.join(ROOT, f)));
+  return fs.readFileSync(path.join(ROOT, 'tools/i18n-head.html'), 'utf8').trim().split('%V%').join(h.digest('hex').slice(0, 8));
+})();
+function addI18n(html, up) {
+  if (I18N_FORA.test(up)) return html;
+  return html.replace(/<meta\s+name=["']viewport["'][^>]*>/i, (m) => m + '\n' + i18nHead);
+}
+
 // ---------- principal ----------
 async function main() {
   rmrf(OUT);
@@ -493,6 +511,8 @@ async function main() {
 
   await optimizeImages(pages, sizeMap);
   for (const p of pages) p.html = await reserveImgBox(p.html, p.rel);
+  for (const p of pages) p.html = addI18n(p.html, p.up);
+  fs.writeFileSync(path.join(OUT, '404.html'), addI18n(fs.readFileSync(path.join(ROOT, '404.html'), 'utf8'), '/404'));
   for (const p of pages) fs.writeFileSync(path.join(OUT, p.rel), p.html);
 
   // ---------- sitemap.xml ----------

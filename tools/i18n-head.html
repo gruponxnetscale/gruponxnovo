@@ -1,0 +1,22 @@
+<!-- idiomas (PT / ES / EN): ver assets/nx-i18n.js -->
+<style>
+html.nx-tr::before{content:"";position:fixed;inset:0;z-index:2147483000;background:radial-gradient(60% 50% at 50% 46%,#fff 0%,#f1f5ff 70%,#e6eeff 100%)}
+html.nx-tr::after{content:"";position:fixed;left:50%;top:46%;width:210px;height:225px;margin:-113px 0 0 -105px;z-index:2147483001;background:url(/assets/mascote-correndo.webp?v=%V%) 0 0/1400% 100% no-repeat;animation:nxcorre .583s steps(14) infinite}
+@keyframes nxcorre{to{background-position:107.6923% 0}}
+#nx-tr-t{position:fixed;left:0;right:0;top:calc(46% + 132px);z-index:2147483002;text-align:center;font:600 16px/1.4 Inter,system-ui,sans-serif;color:#0438b8;pointer-events:none}
+#nx-tr-t::before{content:"";display:block;width:240px;max-width:60vw;height:3px;margin:0 auto 18px;border-radius:3px;background:repeating-linear-gradient(90deg,#0756FF 0 26px,transparent 26px 44px);animation:nxpista .3s linear infinite}
+@keyframes nxpista{to{background-position:-44px 0}}
+html.nx-tr::before,html.nx-tr::after,#nx-tr-t{transition:opacity .35s}
+html.nx-tr-fim::before,html.nx-tr-fim::after,html.nx-tr-fim #nx-tr-t{opacity:0}
+@media(prefers-reduced-motion:reduce){html.nx-tr::after,#nx-tr-t::before{animation:none}}
+.nx-fls{display:flex;gap:9px}
+.nx-fls button{width:26px;height:19px;border:0;padding:0;border-radius:4px;overflow:hidden;display:flex;background:none;cursor:pointer}
+.nx-fls-mob{margin-top:26px;justify-content:center;gap:16px}
+.nx-fls-mob button{width:39px;height:28px;border-radius:6px}.nx-fls-mob svg{width:100%;height:100%}
+.nx-fls-topo{position:absolute;top:0;right:24px;height:28px;align-items:center;z-index:5}@media(max-width:920px){.nx-fls-topo{top:12px;right:16px}}
+span.fl{cursor:pointer;transition:transform .15s}span.fl:hover,.nx-fls button:hover{transform:scale(1.12)}
+</style>
+<script>(function(w,d){var l='pt',R=d.documentElement;try{l=(/[?&]lang=(pt|es|en)\b/.exec(location.search)||[])[1]||localStorage.getItem('nx-lang')||'pt';localStorage.setItem('nx-lang',l)}catch(e){}
+var C=w.nxI18n={v:'%V%',lang:l};if(l!=='es'&&l!=='en')return;R.setAttribute('data-nx-lang',l);R.classList.add('nx-tr');
+C.pre=fetch('/assets/nx-i18n-'+l+'.json?v=%V%').then(function(r){if(!r.ok)throw r.status;return r.json()});C.t=setTimeout(function(){R.classList.remove('nx-tr')},7000)})(window,document)</script>
+<script defer src="/assets/nx-i18n.js?v=%V%"></script>
