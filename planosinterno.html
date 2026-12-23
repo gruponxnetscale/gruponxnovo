@@ -34,241 +34,246 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
+  :root{--az:#0756FF;--az2:#0438b8;--azc:#e8efff;--azm:#cfdcff;--tx:#0B1220;--mu:#5b6a83;--li:#e6ebf4;--dk:#0B1220}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:'Inter',sans-serif;color:#0B1220;background:#f4f8ff;-webkit-font-smoothing:antialiased}
-  a{color:#0756FF;text-decoration:none}
-  a:hover{color:#0445CC}
-  @media(max-width:920px){.incl-grid{grid-auto-flow:row!important;grid-template-rows:none!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.head-nav{display:none!important}.sub-title{font-size:38px!important}}
-  @media(max-width:860px){.pl-grid{grid-template-columns:1fr!important}.pl-setup{grid-template-columns:1fr 1fr!important}.pl-planos{grid-template-columns:1fr 1fr!important}}
-  @media(max-width:560px){.pl-setup{grid-template-columns:1fr!important}}
-  @media(max-width:860px){.pl-resumo{grid-template-columns:1fr!important}}
-  @media(max-width:760px){.sup-grid{grid-template-columns:1fr!important}.sup-form-grid{grid-template-columns:1fr!important}}
-  @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--tx);background:#fff;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button,input{font-family:inherit}
+  .pg{overflow-x:hidden}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 
-  /* ===== MOBILE (não afeta desktop) ===== */
-  @media(max-width:760px){
-    html,body{overflow-x:hidden!important}
-    img{max-width:100%!important;height:auto!important}
-    h1,.sub-title{font-size:clamp(27px,7.6vw,36px)!important;line-height:1.12!important;letter-spacing:-1.1px!important}
-    h2{font-size:clamp(22px,6.2vw,29px)!important;line-height:1.16!important;letter-spacing:-.8px!important}
-    h3{font-size:18px!important}
-    section{padding-left:16px!important;padding-right:16px!important}
-    section > div, footer > div{max-width:100%!important}
-    div[style*="grid-template-columns"]{grid-template-columns:1fr!important}
-    div[style*="position:sticky"],div[style*="position: sticky"]{position:static!important;top:auto!important}
-    p{font-size:15.5px!important;line-height:1.6!important}
-    a[style*="padding:16px 3"],a[style*="padding:15px 3"],a[style*="padding: 16px 3"],a[style*="padding: 15px 3"]{width:100%!important;justify-content:center!important}
-    div[style*="max-width:520px"],div[style*="max-width:560px"],div[style*="max-width:460px"],div[style*="max-width:440px"],div[style*="max-width:420px"],div[style*="max-width:400px"]{max-width:100%!important}
-    img[style*="margin-left:-9%"]{width:100%!important;margin-left:0!important}
-    img[style*="margin-left:-24px"]{margin-left:0!important}
-  }
-  @media(max-width:560px){
-    section{padding-top:44px!important;padding-bottom:44px!important}
-    div[style*="padding:56px"],div[style*="padding:64px"],div[style*="padding: 56px"],div[style*="padding: 64px"]{padding:26px 18px!important}
-    div[style*="border-radius:28px"]{border-radius:20px!important}
-  }
+  /* topo igual ao da /planos */
+  .hero{position:relative;padding:44px 0 30px;text-align:center;background:radial-gradient(900px 420px at 50% 0%,#eef3ff,#fff 70%)}
+  .hero .logo{height:32px;width:auto;display:block;margin:0 auto 34px}
+  .hero h1{font-size:62px;line-height:1.04;letter-spacing:-2.6px;font-weight:800;margin:0 0 20px}
+  .hero h1 span{display:block;color:var(--az)}
+  .hero .sub2{font-size:16px;line-height:1.6;color:var(--mu);margin:0 auto;max-width:600px}
+  .desc{margin:34px 0 10px;font-size:12.5px;font-weight:700;color:var(--az)}
+  .per{display:inline-flex;background:#eef1f7;border-radius:100px;padding:4px;gap:2px}
+  .per button{border:none;background:transparent;border-radius:100px;padding:9px 20px;font-size:13.5px;font-weight:700;color:#64748b;cursor:pointer;white-space:nowrap}
+  .per button.on{background:var(--dk);color:#fff;box-shadow:0 6px 14px -6px rgba(11,18,32,.6)}
+  .masc{position:absolute;top:-140px;left:max(8px,calc(50% - 690px));width:210px;z-index:5;pointer-events:none}
+  .masc img{width:210px;height:auto;display:block}
+  @media(max-width:1259px){.masc{display:none}}
 
-  /* nav mobile: mostra os menus em linha rolável */
-  @media(max-width:920px){
-    header .head-nav{display:flex!important;order:3;width:100%;gap:18px!important;overflow:visible;padding:8px 2px 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-    header .head-nav::-webkit-scrollbar{display:none}
-    header .head-nav > *{flex-shrink:0}
-    header .head-nav a,header .head-nav button{font-size:13.5px!important;white-space:nowrap}
-    header .wrap-pad,header > div > div > div{flex-wrap:wrap!important}
-  }
-  @media(max-width:560px){
-    header a[style*="border-radius:100px"]{font-size:12.5px!important;padding:9px 15px!important}
-    header img{height:30px!important}
-  }
+  /* cards dos planos */
+  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:40px auto 0;text-align:left;align-items:stretch}
+  .pl{position:relative;background:#fff;border:1px solid var(--li);border-radius:18px;padding:24px 20px 20px;display:flex;flex-direction:column;box-shadow:0 14px 34px -28px rgba(15,23,42,.35);cursor:pointer;transition:box-shadow .2s,border-color .2s}
+  .pl:hover{border-color:#b9ccff}
+  .pl.pop{background:var(--dk);color:#fff;border-color:var(--dk);transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(11,18,32,.7)}
+  .pl.sel{border-color:var(--az);box-shadow:0 0 0 2px var(--az),0 26px 50px -28px rgba(7,86,255,.75)}
+  .pl .tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--az);color:#fff;font-size:10px;font-weight:800;letter-spacing:.8px;padding:5px 11px;border-radius:100px;white-space:nowrap}
+  .pl h3{margin:0 0 14px;font-size:18px;font-weight:800}
+  .pl .de{display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8;min-height:22px}
+  .pl .de s{text-decoration:line-through}
+  .pl .de em{font-style:normal;font-size:11px;font-weight:800;color:#15803d;background:#dcfce7;border-radius:6px;padding:2px 7px}
+  .pl .pr{display:flex;align-items:baseline;gap:3px;margin:2px 0 3px}
+  .pl .pr b{font-size:30px;font-weight:800;letter-spacing:-1px}
+  .pl .pr span{font-size:14px;color:var(--mu);font-weight:600}
+  .pl .co{font-size:12px;color:var(--mu)}
+  .pl .imp{font-size:12px;color:var(--az);font-weight:700;margin-top:6px}
+  .pl.pop .pr span,.pl.pop .co{color:#a9b6cc}
+  .pl.pop .imp{color:#8fb3ff}
+  .pl.pop .de em{background:rgba(34,197,94,.18);color:#86efac}
+  .pl ul{list-style:none;margin:20px 0 24px;display:grid;gap:11px;flex:1;align-content:start}
+  .pl li{display:flex;gap:9px;font-size:13.5px;line-height:1.45;color:#334155}
+  .pl li svg{flex:none;margin-top:2px;color:var(--az)}
+  .pl li b{color:var(--az);font-weight:700}
+  .pl.pop li{color:#fff;font-weight:600;letter-spacing:-.15px}
+  .pl.pop li svg{color:#fff}
+  .pl.pop li b{color:#8fb3ff}
+  .pl .bt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border:0;cursor:pointer;background:var(--dk);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.5px;border-radius:100px;box-shadow:0 12px 24px -14px rgba(11,18,32,.6);transition:background .2s,box-shadow .2s}
+  .pl.pop .bt{background:#fff;color:var(--dk)}
+  .pl .bt:hover,.pl .bt:focus-visible,.pl.sel .bt{background:linear-gradient(90deg,#2b6dff,#0756FF);color:#fff;box-shadow:0 14px 28px -12px rgba(7,86,255,.7)}
 
-  /* ===== MOBILE v2 — refinos (desktop intocado) ===== */
-  @media(max-width:760px){
-    *{max-width:100%}
-    svg{max-width:100%}
-    div[style*="width:420px"],div[style*="width:440px"],div[style*="width:460px"],div[style*="width:360px"],div[style*="width:340px"],div[style*="width:330px"],div[style*="width:320px"],div[style*="width:310px"],div[style*="width:300px"],div[style*="width:290px"],div[style*="width:270px"],div[style*="width:250px"],div[style*="width:230px"]{width:100%!important}
-    div[style*="min-width:110px"],div[style*="min-width:150px"],div[style*="min-width:104px"]{min-width:0!important}
-    div[style*="position:absolute"][style*="animation:floaty"]{position:static!important;animation:none!important;margin:12px auto 0!important;transform:none!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important}
-    div[style*="animation:marquee"]{gap:34px!important}
-    div[style*="animation:marquee"] > span{font-size:19px!important}
-    table{display:block;overflow:visible;white-space:nowrap}
-    p[style*="white-space:nowrap"],div[style*="white-space:nowrap"]{white-space:normal!important}
-    div[style*="aspect-ratio:1"]{max-height:78vw}
-    input,select,textarea,button{font-size:16px!important;max-width:100%}
-    select{background-position:right 12px center!important}
-    div[style*="display:flex"][style*="flex-wrap:wrap"] > a{flex:1 1 100%}
-  }
-  @media(max-width:560px){
-    h1,.sub-title,.h1-xl{font-size:clamp(25px,7.4vw,31px)!important;letter-spacing:-.9px!important}
-    h2,.sec-title{font-size:clamp(21px,6vw,26px)!important}
-    div[style*="padding:32px 30px"],div[style*="padding:30px 28px"],div[style*="padding:34px 30px"],div[style*="padding:26px 26px"],div[style*="padding:28px 26px"]{padding:20px 16px!important}
-    div[style*="border-radius:26px"],div[style*="border-radius:24px"],div[style*="border-radius:22px"],div[style*="border-radius:20px"]{border-radius:16px!important}
-    div[style*="font-size:56px"],div[style*="font-size:44px"],div[style*="font-size:42px"]{font-size:32px!important;letter-spacing:-1px!important}
-    a[style*="position:fixed"]{bottom:14px!important;right:14px!important;transform:scale(.9)}
-  }
+  /* etapas */
+  .etapas{padding:34px 0 80px;background:linear-gradient(#fff,#f6f9ff 340px)}
+  .bx{background:#fff;border:1px solid var(--li);border-radius:20px;padding:30px 30px 26px;box-shadow:0 20px 50px -42px rgba(15,23,42,.45);margin-top:22px}
+  .bx h2,.tit{font-size:24px;font-weight:800;letter-spacing:-.7px;color:var(--tx);line-height:1.2}
+  .bx h2 small{font-size:13px;font-weight:600;letter-spacing:0;color:#94a3b8;margin-left:6px}
+  .bx .sb{font-size:14px;line-height:1.55;color:var(--mu);margin-top:5px}
 
-  /* ===== MOBILE v3 — correções (desktop intocado) ===== */
-  @media(max-width:760px){
-    header .wrap-pad{flex-wrap:wrap!important;gap:8px!important;padding:8px 12px!important}
-    header .wrap-pad > div:first-child{flex:0 0 auto}
-    header .wrap-pad > div:last-child{flex:1 1 100%;order:2;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;justify-content:flex-start!important}
-    header .wrap-pad > div:last-child > div:first-child{order:1;flex:0 0 auto}
-    header .wrap-pad > div:last-child > a{flex:1 1 auto;min-width:0;justify-content:center!important;text-align:center;font-size:13px!important;padding:10px 12px!important;white-space:nowrap}
-    header .head-nav{order:3;flex:1 1 100%}
-    div[style*="animation:marquee"]{width:max-content!important;max-width:none!important;flex-wrap:nowrap!important}
-    div[style*="animation:marquee"] > span{max-width:none!important;flex-shrink:0!important}
-    section p[style*="white-space:nowrap"]{white-space:normal!important;font-size:17px!important;text-align:left!important}
-    img[src*="moca"],img[src*="hero-"]{width:100%!important;max-width:420px!important;margin:0 auto!important;display:block!important}
-    a[style*="position:fixed"]{z-index:90!important}
-  }
-  @media(max-width:560px){
-    header .wrap-pad > div:last-child > a{font-size:12.5px!important;padding:9px 10px!important}
-    header img{height:26px!important}
-    div[style*="animation:marquee"] > span{font-size:17px!important}
-    section p[style*="white-space:nowrap"]{font-size:15.5px!important}
-  }
+  .rw{display:grid;grid-template-columns:minmax(0,1fr) auto 32px 124px;align-items:center;gap:16px;padding:16px 0;border-top:1px solid #eef1f6}
+  .rw:first-child{border-top:0}
+  .rws{margin-top:12px}
+  .rw .nm b{display:block;font-size:15.5px;font-weight:700}
+  .rw .nm span{display:block;font-size:13px;color:var(--mu);margin-top:2px;line-height:1.45}
+  .qt{display:flex;align-items:center;gap:6px;background:#f1f4fa;border-radius:100px;padding:4px}
+  .qt button{width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:var(--az);font-size:19px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 2px 6px -2px rgba(15,23,42,.25)}
+  .qt button:hover{background:var(--az);color:#fff}
+  .qt span{min-width:30px;text-align:center;font-size:16px;font-weight:800}
+  .eye{width:32px;height:32px;border-radius:9px;border:0;background:var(--azc);color:var(--az);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+  .rw .vl{text-align:right;white-space:nowrap}
+  .rw .vl b{display:block;font-size:19px;font-weight:800;letter-spacing:-.5px;color:#a3afc4}
+  .rw .vl.at b{color:var(--az)}
+  .rw .vl span{font-size:11.5px;color:#94a3b8;font-weight:600}
 
-  /* MOBILE marquee speed */
-  @media(max-width:760px){
-    div[style*="animation:marquee"]{animation-duration:9s!important}
-  }
-  @media(max-width:560px){
-    div[style*="animation:marquee"]{animation-duration:7s!important}
-  }
+  .sts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px;align-items:stretch}
+  .st{position:relative;background:#fff;border:1px solid var(--li);border-radius:18px;padding:20px 18px 18px;display:flex;flex-direction:column;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+  .st:hover{border-color:#b9ccff}
+  .st.sel{border-color:var(--az);box-shadow:0 0 0 2px var(--az),0 26px 50px -30px rgba(7,86,255,.7)}
+  .st .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-height:44px}
+  .st h3{font-size:16px;font-weight:800;line-height:1.3}
+  .ck{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #cbd5e1;display:flex;align-items:center;justify-content:center;color:#fff}
+  .sel .ck{background:var(--az);border-color:var(--az)}
+  .st .pv{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px}
+  .st .pv b{font-size:22px;font-weight:800;letter-spacing:-.7px;white-space:nowrap}
+  .st .co{font-size:12px;color:var(--mu);line-height:1.45;margin-top:2px}
+  .st ul{list-style:none;display:grid;gap:8px;margin:14px 0}
+  .st li{display:flex;gap:8px;font-size:13px;line-height:1.4;color:#334155}
+  .st li svg{flex:none;margin-top:2px;color:var(--az)}
+  .st .ob{font-size:12px;line-height:1.5;color:var(--mu);border-top:1px solid #eef1f6;padding-top:12px;margin-bottom:12px}
+  .st .pz{margin-top:auto;font-size:12px;font-weight:700;color:var(--az)}
 
-  /* MOBILE footer logo */
-  @media(max-width:760px){
-    footer .foot-grid > div:first-child > div:first-child{display:inline-flex!important;width:auto!important;max-width:150px!important;padding:8px 12px!important;border-radius:10px!important}
-    footer .foot-grid img{height:30px!important;width:auto!important;max-width:120px!important;object-fit:contain!important}
-  }
+  .pds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  .pd{position:relative;background:#fff;border:1px solid var(--li);border-radius:18px;padding:20px 20px 18px;text-align:left;cursor:pointer;color:var(--tx);transition:border-color .2s,box-shadow .2s}
+  .pd:hover{border-color:#b9ccff}
+  .pd.sel{border-color:var(--az);box-shadow:0 0 0 2px var(--az),0 26px 50px -30px rgba(7,86,255,.7)}
+  .pd .hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .pd strong{font-size:17px;font-weight:800}
+  .pd em{font-style:normal;font-size:12px;font-weight:700;color:var(--mu)}
+  .pd em.ds{font-size:11px;font-weight:800;color:#15803d;background:#dcfce7;border-radius:6px;padding:3px 8px}
+  .pd .pv{display:block;font-size:24px;font-weight:800;letter-spacing:-.8px;margin-top:10px}
+  .pd .pv i{font-style:normal;font-size:13px;font-weight:600;color:var(--mu);letter-spacing:0;margin-left:3px}
+  .pd .co{display:block;font-size:12px;color:var(--mu);margin-top:2px}
 
-  /* MOBILE cabeçalho: bandeirinhas pequenas na primeira linha */
-  @media(max-width:760px){
-    header .wrap-pad{position:relative}
-    header .wrap-pad > div:last-child > div:first-child{position:absolute!important;top:10px!important;right:14px!important;gap:5px!important;z-index:5}
-    header .wrap-pad > div:last-child > div:first-child button{width:20px!important;height:15px!important;border-radius:3px!important}
-    header .wrap-pad > div:last-child > div:first-child button svg{width:20px!important;height:15px!important}
-    header .wrap-pad > div:last-child{padding-top:2px!important}
-    header .wrap-pad > div:first-child{padding-right:82px}
-  }
+  /* resumo no mesmo escuro do card Pro */
+  .res{margin-top:22px;background:var(--dk);color:#fff;border-radius:24px;padding:36px;box-shadow:0 40px 80px -44px rgba(11,18,32,.9)}
+  .res .tit{color:#fff;font-size:28px;margin-bottom:22px}
+  .res .g{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+  .res .k{font-size:12.5px;font-weight:700;color:#8fb3ff;margin-bottom:12px}
+  .res .it{padding:12px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px;font-weight:700;line-height:1.4}
+  .res .it span{display:block;font-size:12.5px;font-weight:500;color:#a9b6cc;margin-top:2px}
+  .res .it.s1{border-top:0;padding-top:0}
+  .res .fs{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}
+  .res .fs li{display:flex;gap:8px;font-size:13px;line-height:1.4;color:#dbe4f5}
+  .res .fs svg{flex:none;margin-top:2px;color:#8fb3ff}
+  .res .bl{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;margin-top:10px}
+  .tt{background:#fff;color:var(--tx);border-radius:18px;padding:22px 22px 18px}
+  .tt .l{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #eef1f6;font-size:14px;color:var(--mu)}
+  .tt .l.p{border-top:0;padding-top:0}
+  .tt .l b{font-size:16px;font-weight:800;color:var(--tx);white-space:nowrap}
+  .tt .l.p b{font-size:30px;letter-spacing:-1px}
+  .tt .l.p b i{font-style:normal;font-size:14px;font-weight:600;color:var(--mu);letter-spacing:0;margin-left:3px}
+  .tt .l.v span,.tt .l.v b{color:var(--az)}
+  .bon{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#dcfce7;border-radius:12px;padding:10px 14px;margin-top:8px;font-size:12.5px;color:#166534}
+  .bon b{display:block;font-size:13px}
+  .bon strong{font-size:16px;font-weight:800;white-space:nowrap}
+  .ac{display:grid;gap:12px;margin-top:14px}
+  .ac input{width:100%;font-size:15px;padding:15px 20px;border:2px solid transparent;border-radius:100px;outline:none;background:#fff;color:var(--tx)}
+  .ac input:focus{border-color:#5b9bff}
+  .ac input.er{border-color:#f43f5e}
+  .ac .em{font-size:13px;font-weight:600;color:#fecdd3;padding:0 20px;margin-top:-4px}
+  .ac button.b1,.ac button.b2{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border:0;border-radius:100px;font-size:13.5px;font-weight:800;letter-spacing:.4px;cursor:pointer}
+  .ac .b1{background:#fff;color:var(--dk)}
+  .ac .b1:hover{background:#e8efff}
+  .ac .b1:disabled{opacity:.7;cursor:default}
+  .ac .b2{background:linear-gradient(90deg,#2b6dff,#0756FF);color:#fff;box-shadow:0 16px 32px -14px rgba(7,86,255,.9)}
+  .ac .b2:hover{filter:brightness(1.08)}
+  .ac .nt{font-size:12px;color:#a9b6cc;line-height:1.5;text-align:center}
+  .tg2{display:flex;gap:14px;justify-content:center}
+  .tg2 button{width:26px;height:16px;border-radius:100px;border:0;cursor:pointer;position:relative}
+  .tg2 span{position:absolute;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .18s}
+  button:focus-visible,.pl:focus-visible,.st:focus-visible{outline:3px solid #8fb3ff;outline-offset:3px}
 
-  /* MOBILE nav centralizado */
-  @media(max-width:920px){
-    header .head-nav{justify-content:center!important;overflow-x:visible!important;flex-wrap:wrap!important;gap:16px!important;padding:6px 2px 2px!important}
+  @media(max-width:1000px){
+    .plans,.sts{grid-template-columns:repeat(2,1fr)}
+    .plans{gap:22px 16px}
+    .pl.pop{transform:none}
+    .res .g{grid-template-columns:1fr}
   }
-
-  /* MOBILE: cabeçalho reto + dropdowns dentro da tela */
-  @media(max-width:760px){
-    header > div:first-child{padding:0!important;max-width:none!important}
-    header > div:first-child > div:first-child{border-radius:0!important;box-shadow:0 2px 10px -4px rgba(15,23,42,.25)!important}
-    header .head-nav > div{position:static!important}
-    header .head-nav > div > div[style*="position:absolute"]{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;width:auto!important;max-width:none!important;padding-top:6px!important}
-    header .head-nav > div > div[style*="position:absolute"] > div{min-width:0!important;width:100%!important;max-height:62vh!important;overflow-y:auto!important;box-sizing:border-box!important}
-    header .head-nav > div > div[style*="position:absolute"] a{font-size:13.5px!important;padding:10px 13px!important;white-space:normal!important;line-height:1.35!important}
+  @media(max-width:620px){
+    .wrap{padding:0 18px}
+    .hero{padding:28px 0 20px}
+    .hero .logo{height:28px;margin-bottom:26px}
+    .hero h1{font-size:38px;letter-spacing:-1.4px}
+    .hero .sub2{font-size:15px}
+    .hero .sub2 br{display:none}
+    .per{display:flex;width:100%}
+    .per button{flex:1;padding:10px 6px}
+    .plans,.sts,.pds{grid-template-columns:1fr}
+    .plans{gap:20px}
+    .bx{padding:24px 18px 20px;border-radius:18px}
+    .bx h2{font-size:21px}
+    .rw{grid-template-columns:auto 32px 1fr;gap:10px 12px}
+    .rw .nm{grid-column:1/-1}
+    .st .hd{min-height:0;margin-bottom:6px}
+    .res{padding:26px 18px;border-radius:20px}
+    .res .tit{font-size:24px}
+    .res .fs{grid-template-columns:1fr}
+    .tt{padding:20px 18px 14px}
+    .ac input{font-size:16px}
   }
-
-  @keyframes bfTick{to{transform:translateX(-50%)}}
-  .bf-trk{animation:bfTick 26s linear infinite}
-  @media(max-width:760px){.bf-trk{animation-duration:14s!important;gap:9px!important;padding:5px 0!important}.bf-trk svg{width:10px!important;height:10px!important}.bf-pill{font-size:10.5px!important;padding:3px 9px!important;letter-spacing:.3px!important}.bf-bar{border-bottom-width:2px!important}}
-  @media(prefers-reduced-motion:reduce){.bf-trk{animation:none!important}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script type="application/ld+json" id="ld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://gruponxdigital.com/"},{"@type":"ListItem","position":2,"name":"Preços e planos","item":"https://gruponxdigital.com/planosinterno"}]}</script>
 </helmet>
 
-<div style="width:100%;overflow-x:hidden;background:#fff">
-
-  
-
-  <!-- HERO -->
-  <section style="background:#f4f8ff;padding:56px 24px 30px">
-    <div style="max-width:820px;margin:0 auto;text-align:center">
-      <span style="display:inline-block;font-size:12px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:#0756FF;background:#e0ebff;border-radius:100px;padding:7px 16px;margin-bottom:18px">Preços e Planos</span>
-      <h1 class="sub-title" style="font-size:48px;line-height:1.05;font-weight:900;letter-spacing:-2px;color:#0a1633;margin:0 0 16px;text-wrap:balance">Monte o seu <span style="color:#0756FF">plano ideal</span></h1>
-      <p style="font-size:18.5px;line-height:1.6;color:#51607a;margin:0 auto;max-width:640px">Escolha o plano, os adicionais e o setup, e veja o valor em tempo real.<br>Os planos são os mesmos da página pública <a href="/planos" target="_blank" style="color:#0756FF;font-weight:700">/planos</a>.</p>
+<div class="pg">
+  <section class="hero" id="planos">
+    <div class="masc" aria-hidden="true"><img src="/assets/mascote-nx.webp" alt="" width="440" height="1257"></div>
+    <div class="wrap">
+      <img class="logo" src="/assets/nx-logo-azul.png" alt="NX Digital">
+      <h1>Monte o seu plano.<span>A NX acompanha.</span></h1>
+      <p class="sub2">Todos os planos vêm com todas as funções.<br> Escolha o plano, os adicionais e o setup e veja o valor na hora.</p>
+      <div class="desc">Desconto progressivo: 10% no plano de 6 meses e 15% no de 12 meses</div>
+      {{ periodTabs }}
+      {{ planCards }}
     </div>
   </section>
 
-  <!-- CALCULADORA -->
-  <section style="background:#f4f8ff;padding:20px 24px 40px">
-    <div class="pl-grid" style="max-width:960px;margin:0 auto">
-      <div style="display:flex;flex-direction:column;gap:20px">
-        <div style="background:#fff;border:1px solid #e6ecf5;border-radius:20px;box-shadow:0 24px 60px -40px rgba(15,23,42,.4);padding:26px 26px 22px">
-          <div style="font-size:20px;font-weight:900;letter-spacing:-.5px;color:#0a1633">1. Escolha o plano</div>
-          <div style="font-size:13.5px;color:#8695af;margin-bottom:16px">Todos os planos têm todas as funções. Muda só a quantidade de usuários e de números.</div>
-          {{ planCards }}
-          <div style="background:#f5f9ff;border:1px solid #dbe6fb;border-radius:14px;padding:13px 15px;margin-bottom:18px">
-            <div style="font-size:13.5px;font-weight:800;color:#0a1633;margin-bottom:3px">Tudo isso já vem incluso em todos os planos</div>
-            <div style="font-size:12.5px;color:#5f6d88;line-height:1.45;margin-bottom:11px">O cliente paga apenas pelo plano (quantidade de usuários e de números).</div>
-            <div class="incl-grid" style="display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,auto);grid-auto-columns:minmax(0,1fr);gap:7px 12px"><div style="display:flex;align-items:center;gap:7px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0756FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:12.5px;font-weight:600;color:#0a1633;line-height:1.3">Agentes de IA</span></div><div style="display:flex;align-items:center;gap:7px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0756FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:12.5px;font-weight:600;color:#0a1633;line-height:1.3">Copiloto de IA para atendentes</span></div><div style="display:flex;align-items:center;gap:7px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0756FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:12.5px;font-weight:600;color:#0a1633;line-height:1.3">CRM e funil de vendas</span></div><div style="display:flex;align-items:center;gap:7px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0756FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:12.5px;font-weight:600;color:#0a1633;line-height:1.3">Disparo em massa</span></div><div style="display:flex;align-items:center;gap:7px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0756FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:12.5px;font-weight:600;color:#0a1633;line-height:1.3">Instagram e Facebook</span></div><div style="display:flex;align-items:center;gap:7px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0756FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:12.5px;font-weight:600;color:#0a1633;line-height:1.3">Integrações personalizadas</span></div><div style="display:flex;align-items:center;gap:7px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0756FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:12.5px;font-weight:600;color:#0a1633;line-height:1.3">Relatórios de atendimento</span></div><div style="display:flex;align-items:center;gap:7px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0756FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:12.5px;font-weight:600;color:#0a1633;line-height:1.3">Treinamento e suporte humanizado</span></div><div style="display:flex;align-items:center;gap:7px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0756FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:12.5px;font-weight:600;color:#0a1633;line-height:1.3">Vários atendentes no mesmo número</span></div><div style="display:flex;align-items:center;gap:7px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0756FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:12.5px;font-weight:600;color:#0a1633;line-height:1.3">WhatsApp (API comum ou oficial)</span></div></div>
-          </div>
-          <div style="font-size:20px;font-weight:900;letter-spacing:-.5px;color:#0a1633;margin-top:22px">2. Adicionais <span style="font-size:13px;font-weight:700;color:#8695af;letter-spacing:0">(opcional)</span></div>
-          <div style="font-size:13.5px;color:#8695af;margin-bottom:6px">Valores mensais por unidade</div>
-          {{ serviceRows }}
-        </div>
-        <div style="background:#fff;border:1px solid #e6ecf5;border-radius:20px;box-shadow:0 24px 60px -40px rgba(15,23,42,.4);padding:26px">
-          <div style="font-size:20px;font-weight:900;letter-spacing:-.5px;color:#0a1633">3. Setup</div>
-          <div style="font-size:13.5px;color:#8695af;margin-bottom:18px">Pagamento único — valores pagos uma única vez pela configuração do projeto (à vista ou parcelado em até 10x com juros do link)</div>
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch" class="pl-setup">{{ setupCards }}</div>
-        </div>
+  <section class="etapas">
+    <div class="wrap">
+      <div class="bx" id="adicionais">
+        <h2>Adicionais <small>(opcional)</small></h2>
+        <p class="sb">Valores mensais, somados ao plano escolhido.</p>
+        {{ serviceRows }}
       </div>
-    </div>
-  </section>
 
-  <!-- RESUMO -->
-  <section style="background:#f4f8ff;padding:20px 24px 80px">
-    <div style="max-width:960px;margin:0 auto">
-      <h2 style="font-size:30px;font-weight:900;letter-spacing:-.8px;color:#0a1633;text-align:center;margin:0 0 20px">Resumo do plano</h2>
-      <div style="background:linear-gradient(160deg,#0a52e8,#0433a8);border-radius:22px;padding:34px 34px;box-shadow:0 40px 80px -34px rgba(7,86,255,.6)">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start" class="pl-resumo">
+      <div class="bx" id="setup">
+        <h2>Setup</h2>
+        <p class="sb">Pagamento único pela configuração do projeto, à vista ou em até 10x com juros do link.</p>
+        {{ setupCards }}
+      </div>
+
+      <div class="bx" id="periodo">
+        <h2>Período do contrato</h2>
+        <p class="sb">Quanto maior o período, menor a mensalidade.</p>
+        {{ periodCards }}
+      </div>
+
+      <div class="res" id="resumo">
+        <h2 class="tit">Resumo do plano</h2>
+        <div class="g">
           <div>
-            <div style="background:rgba(255,255,255,.1);border-radius:14px;padding:18px 20px">
-              <div style="font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#9db8ff;margin-bottom:10px">O que está incluso</div>
-              <div style="display:flex;flex-direction:column;gap:9px">{{ resumoRows }}</div>
-              <sc-if value="{{ hasSetupIncl }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:9px;margin-top:9px">{{ setupInclRows }}</div></sc-if>
-              <div style="height:1px;background:rgba(255,255,255,.16);margin:14px 0 12px"></div>
-              <div style="font-size:11.5px;font-weight:700;color:#bcd2ff;margin-bottom:9px">Já incluso em todos os planos</div>
-              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px"><div style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:#fff;line-height:1.3"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9db8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg>Agentes de IA</div><div style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:#fff;line-height:1.3"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9db8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg>Copiloto de IA para atendentes</div><div style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:#fff;line-height:1.3"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9db8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg>CRM e funil de vendas</div><div style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:#fff;line-height:1.3"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9db8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg>Disparo em massa</div><div style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:#fff;line-height:1.3"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9db8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg>Instagram e Facebook</div><div style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:#fff;line-height:1.3"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9db8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg>Integrações personalizadas</div><div style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:#fff;line-height:1.3"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9db8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg>Relatórios de atendimento</div><div style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:#fff;line-height:1.3"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9db8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg>Treinamento e suporte humanizado</div><div style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:#fff;line-height:1.3"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9db8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg>Vários atendentes no mesmo número</div><div style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:#fff;line-height:1.3"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9db8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg>WhatsApp (API comum ou oficial)</div></div>
+            {{ resumoRows }}
+            <div class="bl">
+              <div class="k">Já incluso em todos os planos</div>
+              {{ funcoes }}
             </div>
           </div>
-          <div style="display:flex;flex-direction:column;gap:12px">
-            <div style="background:#fff;border-radius:14px;padding:18px 20px">
-              <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #eef1f6"><span style="font-size:13.5px;color:#64748b">Parcela</span>{{ parcCell }}</div>
-              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eef1f6"><span style="font-size:13.5px;color:#64748b">Total do período ({{ mesesStr }})</span>{{ totCell }}</div>
-              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eef1f6"><span style="font-size:13.5px;color:#0756FF;font-weight:700">À vista (-10%)</span>{{ avCell }}</div>
-              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px"><span style="font-size:13px;color:#64748b">Setup (uma única vez)</span><span style="font-size:14px;font-weight:800;color:#0a1633">{{ setupStr }}</span></div>
-              <sc-if value="{{ temDesc }}" hint-placeholder-val="{{ false }}">
-                <div style="margin-top:8px;display:flex;align-items:center;gap:7px;background:linear-gradient(135deg,#e9fbf1 0%,#dcf7e8 100%);border:1px solid #b5ecce;border-radius:8px;padding:5px 9px">
-                  <span style="flex-shrink:0;width:19px;height:19px;border-radius:6px;background:#10b981;display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 12.6 12 21.2 3.8 13a2 2 0 0 1-.6-1.4V5a2 2 0 0 1 2-2h6.6a2 2 0 0 1 1.4.6l7.4 7.4a1.4 1.4 0 0 1 0 2z"></path><path d="M7.5 7.5v.01"></path></svg></span>
-                  <div style="flex:1;min-width:0">
-                    <div style="font-size:8.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#047857;line-height:1.2">Bônus concedido</div>
-                    <div style="font-size:10px;color:#065f46;line-height:1.25">{{ descMesesTxt }}</div>
-                  </div>
-                  <div style="text-align:right"><div style="font-size:13px;font-weight:900;color:#047857;letter-spacing:-.2px;white-space:nowrap;line-height:1.1">-{{ descTotalStr }}</div><div style="font-size:8px;font-weight:700;color:#059669">no período</div></div>
-                </div>
-              </sc-if>
+          <div>
+            <div class="tt">
+              <div class="l p"><span>Parcela</span>{{ parcCell }}</div>
+              <div class="l"><span>Total do período ({{ mesesStr }})</span>{{ totCell }}</div>
+              <div class="l v"><span>À vista (-10%)</span>{{ avCell }}</div>
+              <div class="l"><span>Setup (uma única vez)</span><b>{{ setupStr }}</b></div>
+              <sc-if value="{{ temDesc }}" hint-placeholder-val="{{ false }}"><div class="bon"><span><b>Bônus concedido</b>{{ descMesesTxt }}</span><strong>-{{ descTotalStr }}</strong></div></sc-if>
             </div>
-            <input value="{{ nomeCliente }}" onInput="{{ setNome }}" placeholder="Nome do cliente *" style="width:100%;font-family:inherit;font-size:14.5px;padding:13px 14px;border:{{ nomeBorder }};border-radius:12px;outline:none;background:rgba(255,255,255,.92);color:#0a1633" />
-            <sc-if value="{{ cliErro }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;font-weight:700;color:#fff;background:#e0324f;border-radius:9px;padding:8px 11px">Preencha o nome do cliente para gerar o PDF.</div></sc-if>
-            <button onClick="{{ gerarProposta }}" style="width:100%;display:flex;align-items:center;justify-content:center;gap:9px;background:#fff;color:#0756FF;font-family:inherit;font-weight:800;font-size:16px;padding:15px;border:none;border-radius:13px;cursor:pointer;box-shadow:0 14px 30px -14px rgba(0,0,0,.4)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 15h6M9 18h4"></path></svg>Gerar proposta (PDF)</button>
-            <button onClick="{{ gerarPropostaContratar }}" style="width:100%;display:flex;align-items:center;justify-content:center;gap:9px;background:#25D366;color:#fff;font-family:inherit;font-weight:800;font-size:16px;padding:15px;border:none;border-radius:13px;cursor:pointer;box-shadow:0 14px 30px -16px rgba(37,211,102,.6)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 15h6M9 18h4"></path></svg>Contratar meu plano</button>
-            <div style="font-size:11px;color:#bcd2ff;line-height:1.5;text-align:center">Proposta válida por 7 dias. Condições finais no contrato assinado.</div>
-            <div style="align-self:center;display:flex;gap:14px;margin-top:2px"><div style="display:flex;flex-direction:column;align-items:center;gap:3px"><button onClick="{{ toggleAdmin }}" title="B = editar valores / dar bônus" aria-label="B" style="width:26px;height:16px;border-radius:100px;border:none;cursor:pointer;position:relative;margin-top:2px;background:{{ adminDotBg }}"><span style="position:absolute;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .18s;left:{{ adminDotLeft }}"></span></button></div><div style="display:flex;flex-direction:column;align-items:center;gap:3px"><button onClick="{{ toggleSoPer }}" title="P = PDF só com o período escolhido" aria-label="P" style="width:26px;height:16px;border-radius:100px;border:none;cursor:pointer;position:relative;margin-top:2px;background:{{ soPerBg }}"><span style="position:absolute;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .18s;left:{{ soPerLeft }}"></span></button></div></div>
+            <div class="ac">
+              <input class="{{ nomeCls }}" value="{{ nomeCliente }}" onInput="{{ setNome }}" placeholder="Nome do cliente *" aria-label="Nome do cliente" />
+              <sc-if value="{{ cliErro }}" hint-placeholder-val="{{ false }}"><div class="em">Preencha o nome do cliente para gerar a proposta.</div></sc-if>
+              <button type="button" class="b1" onClick="{{ gerarProposta }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 15h6M9 18h4"></path></svg>{{ txtProposta }}</button>
+              <button type="button" class="b2" onClick="{{ gerarPropostaContratar }}">CONTRATAR MEU PLANO<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg></button>
+              <div class="nt">Proposta válida por 7 dias. Condições finais no contrato assinado.</div>
+              <div class="tg2"><button type="button" onClick="{{ toggleAdmin }}" title="B = editar valores / dar bônus" aria-label="B" style="background:{{ adminDotBg }}"><span style="left:{{ adminDotLeft }}"></span></button><button type="button" onClick="{{ toggleSoPer }}" title="P = PDF só com o período escolhido" aria-label="P" style="background:{{ soPerBg }}"><span style="left:{{ soPerLeft }}"></span></button></div>
+            </div>
           </div>
         </div>
       </div>
-      <div style="margin-top:20px;background:#fff;border:1px solid #e6ecf5;border-radius:20px;box-shadow:0 24px 60px -40px rgba(15,23,42,.4);padding:26px">
-        <div style="font-size:20px;font-weight:900;letter-spacing:-.5px;color:#0a1633;margin-bottom:16px">4. Período do contrato</div>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px" class="pl-period">{{ periodCards }}</div>
-      </div>
     </div>
   </section>
-
-  
-
-    <a href="/#form" aria-label="Falar no WhatsApp" style="position:fixed;bottom:24px;right:24px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px -6px rgba(37,211,102,.6);animation:pulseRing 2.4s infinite">
-    <svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.87 9.87 0 0 0 1.523 5.263l-.999 3.648 3.965-1.05zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.767.967-.94 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path></svg>
-  </a>
-
 </div>
 
 <sc-if value="{{ hasPreview }}" hint-placeholder-val="{{ false }}">
@@ -283,16 +288,17 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { solOpen:false, quemOpen:false, contOpen:false,
+  state = {
     qty: { users:5, userExtra:0, numComum:0, numOficial:0, ligacao:0, extras:0 },
     setup: { oficial:false, comum:false, ia:false, iaplus:false, site:false },
     period: 3, showSetup:{}, showSvc:{}, nomeCliente:'', cnpjCliente:'', cliErro:false, admin:false, soPeriodo:false, pOver:{}, sOver:{}, rOver:{}, mOver:null, valOv:null, valEdit:null };
   waNumber = '5548936181649';
   MIN_MENSAL = 349; // mensalidade mínima (5 usuários)
   // preços editáveis (mensais por unidade)
-  PRICES = { userExtra:39.90, numComum:9.90, numOficial:49.90, ligacao:99.90, extras:59.90 };
+  PRICES = { userExtra:39.90, numComum:9.90, numOficial:29.90, ligacao:99, extras:59.90 };
   // planos iguais aos da página pública /planos (mensal cheio, sem desconto)
   PLANOS = [ {n:'Starter',u:5,num:2,v:349}, {n:'Essential',u:10,num:4,v:449}, {n:'Pro',u:20,num:6,v:549,pop:true}, {n:'Enterprise',u:50,num:10,v:1049} ];
+  rv(k,v){ return k==='users'?Math.round(v+1e-6):Math.round(v*100+1e-6)/100; }
   plano(){ const u=this.state.qty.users; return this.PLANOS.find(p=>p.u===u)||this.PLANOS[0]; }
   setPlano(u){ this.setState(s=>{ const p={...s.pOver}; delete p.usersUnit; delete p.usersTotal; const r={...s.rOver}; delete r.users; return {qty:{...s.qty,users:u},pOver:p,rOver:r,mOver:null,valOv:null,valEdit:null}; }); }
   // total mensal dos usuários: base de 5 users = 349; cada user a mais custa menos que o anterior
@@ -301,7 +307,7 @@ class Component extends DCLogic {
   // números inclusos e valor por número adicional na mensalidade
   SETUP_INFO = {
     site:{ inclui:'landing page pronta', extra:0, prazo:'Entrega em até 10 dias úteis', bens:['Landing page personalizada da empresa','Cores, logo e serviços da marca','Integrada ao seu WhatsApp'], obs:'Site no estilo landing page, feito sob medida para a sua empresa.' },
-    oficial:{ inclui:'', extra:49.90, prazo:'Entrega em até 5 dias úteis', bens:['Máxima estabilidade e segurança','Sem risco de bloqueio ou banimento','Conta verificada e segura pela Meta'], obs:'Possui custo da Meta: em média R$ 0,10 a R$ 0,15 por conversa iniciada pela empresa.' },
+    oficial:{ inclui:'', extra:29.90, prazo:'Entrega em até 5 dias úteis', bens:['Máxima estabilidade e segurança','Sem risco de bloqueio ou banimento','Conta verificada e segura pela Meta'], obs:'Possui custo da Meta: em média R$ 0,10 a R$ 0,15 por conversa iniciada pela empresa.' },
     comum:{ inclui:'', extra:9.90, prazo:'Entrega em até 3 dias úteis', bens:['Sem custos por mensagem','Sem burocracia para ativar','Funciona como um WhatsApp normal'], obs:'Modelo mais acessível, porém sujeito a risco de bloqueio se usado de forma irregular.' },
     ia:{ inclui:'IA treinada para o seu negócio', extra:0, prazo:'Entrega em até 15 dias úteis', bens:['Atende e responde 24h por dia','Entende áudio, imagem e responde em áudio','100% personalizada para a sua operação'], obs:'Ideal para operações que querem atender na hora, 24 horas por dia, sem deixar cliente esperando.' },
     iaplus:{ inclui:'IA avançada com integração externa', extra:0, prazo:'Entrega em até 20 dias úteis', bens:['Tudo da IA padrão, mais completa','Puxa informações de sistemas externos (API)','CRM inteligente e automações automáticas'], obs:'Ideal para operações que precisam integrar dados de outros sistemas.' }
@@ -336,7 +342,7 @@ class Component extends DCLogic {
     const fmt=(x)=>x.toLocaleDateString('pt-BR');
     const linhas=d.resumo.map(r=>'<tr><td style="padding:5px 8px;border-bottom:1px solid #eef1f6;color:#334155"><strong style="color:#0a1633">'+r[0]+'</strong>'+(r[2]?('<div style="font-size:9.5px;color:#8695af;margin-top:1px">'+r[2]+'</div>'):'')+'</td></tr>').join('');
     const setupKeys=[['comum','API Comum'],['oficial','API Oficial'],['ia','Agente de IA'],['iaplus','Agente de IA Avançado'],['site','Site']];
-    const SETUP_DESCR={"API Comum":"Modelo semelhante ao WhatsApp Web. Sem custo por mensagem e sem burocracia — o mais acessível. Contempla até "+this.plano().num+" números no plano "+this.plano().n+" (adicionais R$ 9,90/mês cada). Entrega em até 3 dias úteis. Por não ser oficial, existe risco de bloqueio do número em caso de uso indevido.","API Oficial":"Conta verificada pela Meta. Máxima estabilidade e sem risco de bloqueio ou banimento. Contempla até "+this.plano().num+" números no plano "+this.plano().n+" (adicionais R$ 49,90/mês cada). Entrega em até 5 dias úteis. Custo Meta de aprox. R$ 0,10 a R$ 0,15 por conversa iniciada pela empresa.","Agente de IA":"IA que atende e responde 24h por dia, entende áudio e imagem e também responde em áudio. 100% personalizada para o seu negócio. Entrega em até 15 dias úteis. Consumo de tokens por conta do cliente (média de US$ 5 para ~1.000 conversas).","Site":"Landing page personalizada para a sua empresa: cores, logo e serviços da marca, integrada ao seu WhatsApp. Entrega em até 10 dias úteis.","Agente de IA Avançado":"Versão completa: integração externa, busca informações em sistemas do cliente, CRM inteligente e automações avançadas. Entrega em até 20 dias úteis. Consumo de tokens por conta do cliente (média de US$ 5 para ~1.000 conversas)."};
+    const SETUP_DESCR={"API Comum":"Modelo semelhante ao WhatsApp Web. Sem custo por mensagem e sem burocracia — o mais acessível. Contempla até "+this.plano().num+" números no plano "+this.plano().n+" (adicionais "+this.money(this.PRICES.numComum)+"/mês cada). Entrega em até 3 dias úteis. Por não ser oficial, existe risco de bloqueio do número em caso de uso indevido.","API Oficial":"Conta verificada pela Meta. Máxima estabilidade e sem risco de bloqueio ou banimento. Contempla até "+this.plano().num+" números no plano "+this.plano().n+" (adicionais "+this.money(this.PRICES.numOficial)+"/mês cada). Entrega em até 5 dias úteis. Custo Meta de aprox. R$ 0,10 a R$ 0,15 por conversa iniciada pela empresa.","Agente de IA":"IA que atende e responde 24h por dia, entende áudio e imagem e também responde em áudio. 100% personalizada para o seu negócio. Entrega em até 15 dias úteis. Consumo de tokens por conta do cliente (média de US$ 5 para ~1.000 conversas).","Site":"Landing page personalizada para a sua empresa: cores, logo e serviços da marca, integrada ao seu WhatsApp. Entrega em até 10 dias úteis.","Agente de IA Avançado":"Versão completa: integração externa, busca informações em sistemas do cliente, CRM inteligente e automações avançadas. Entrega em até 20 dias úteis. Consumo de tokens por conta do cliente (média de US$ 5 para ~1.000 conversas)."};
     const setupRows=setupKeys.filter(([k])=>this.state.setup[k]).map(([k,nome])=>'<tr><td style="padding:4px 8px;border-bottom:1px solid #eef1f6;color:#334155;word-break:break-word;overflow-wrap:anywhere"><strong style="color:#0a1633">'+nome+'</strong><div style="font-size:8.5px;color:#5f6d88;line-height:1.35;margin-top:1px;white-space:normal;overflow-wrap:anywhere;word-break:break-word">'+(SETUP_DESCR[nome]||'')+'</div></td></tr>').join('');
     const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Proposta NX Digital</title><style>@page{margin:0}*{page-break-inside:avoid;break-inside:avoid}body{font-family:Inter,Arial,sans-serif;margin:0;color:#0a1633;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:760px;margin:0 auto;padding:14px 26px;font-size:9.5px;min-height:1123px;box-sizing:border-box;display:flex;flex-direction:column}</style></head><body><div class="wrap">'
       +'<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0756FF;padding-bottom:7px;margin-bottom:6px"><div style="display:flex;align-items:center;gap:10px"><img src="data:image/jpeg;base64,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" alt="NX" style="width:42px;height:42px;border-radius:10px;display:block"><div><div style="font-size:20px;font-weight:900;letter-spacing:-.8px;color:#0756FF">NX Digital</div><div style="font-size:10px;color:#51607a;margin-top:1px">WhatsApp, Instagram, CRM e IA num só lugar · <strong style="color:#0756FF">Parceiro oficial Meta</strong></div></div></div><div style="text-align:right;font-size:10px;color:#64748b">'+docTitle+'<br>Emitida em '+fmt(dt)+'<br><strong style="color:#e0324f">Válida até '+fmt(val)+'</strong></div></div>'
@@ -428,8 +434,6 @@ class Component extends DCLogic {
     const _uu=this.state.pOver.usersUnit; const _uOk=_uu!=null&&!isNaN(_uu);
     const uTotal=_uOk?Math.round(_uu*q.users*100)/100:((uOverTotal!=null&&!isNaN(uOverTotal))?uOverTotal:Math.round((uRaw-9)/10)*10+9), uUnit=_uOk?_uu:uTotal/q.users;
     const _ro=(k)=>{ const v=(this.state.rOver||{})[k]; return (v!=null&&!isNaN(v))?v:null; };
-    const numExtra=this.numeroExtra();
-    const numHint=numExtra>0?('R$ '+numExtra.toLocaleString('pt-BR',{minimumFractionDigits:2})+' por número na mensalidade'):'Selecione uma API no setup para adicionar números';
     let items=[
       ['users','Plano '+this.plano().n,uUnit,5,'Até '+this.plano().num+' números na API comum e até '+this.plano().num+' números na API oficial. Todas as funções inclusas.', uTotal],
       ['userExtra','Usuário adicional',this.pVal('userExtra'),0,'Além dos '+q.users+' usuários já inclusos no plano '+this.plano().n],
@@ -438,51 +442,50 @@ class Component extends DCLogic {
       ['ligacao','Ligação',this.pVal('ligacao'),0,'Ligação via WhatsApp: faz e recebe chamadas'],
       ['extras','Canais extras',this.pVal('extras'),0,'Gmail, OLX, Mercado Livre e outros'],
     ];
-    const _ed=this.state.edTxt||{}; const adminInput=(val,onIn,w,id)=>React.createElement('input',{value:(id&&_ed[id]!=null)?_ed[id]:val,onInput:(e)=>{ const t=e.target.value; if(id) this.setState(st=>({edTxt:{...(st.edTxt||{}),[id]:t}})); onIn(e); },onBlur:id?(()=>this.setState(st=>{ const x={...(st.edTxt||{})}; delete x[id]; return {edTxt:x}; })):undefined,onClick:(e)=>e.stopPropagation(),style:{width:(w||'80px'),fontFamily:'inherit',fontSize:'12.5px',padding:'5px 8px',border:'1.5px solid #C9971C',borderRadius:'8px',outline:'none',background:'#FDFAEF',color:'#0a1633',fontWeight:700}});
-    const stepBtn=(k,d,label)=>React.createElement('button',{onClick:()=>this.bump(k,d),style:{width:'32px',height:'32px',borderRadius:'9px',border:'1px solid #e2e8f0',background:'#fff',color:'#0756FF',fontSize:'18px',fontWeight:800,cursor:'pointer',lineHeight:1,display:'flex',alignItems:'center',justifyContent:'center'}},label);
-    const _pf={3:1,6:0.9,12:0.85}[this.state.period]||1, _pd={3:0,6:10,12:15}[this.state.period]||0;
-    const _dv=(v)=>{ const r=v*_pf; return Number.isInteger(Math.round(v*100)/100)?Math.round(r):Math.round(r*100)/100; };
-    const serviceRows=items.filter(([k])=>k!=='users').map(([k,nome,preco,mn,hint,ov],i)=>{
-      const sub=_ro(k)!=null?_ro(k):_dv(ov!=null?ov:q[k]*preco);
-      const priceCell=admin
-        ? (k==='users'
-            ? React.createElement('div',{style:{display:'flex',alignItems:'center',gap:'6px',marginTop:'4px',fontSize:'11px',color:'#8695af'}},'R$/usuário',adminInput((Math.round(uUnit*100)/100).toString().replace('.',','),(e)=>this.setUnit('users',e),'84px','u_users'))
-            : React.createElement('div',{style:{display:'flex',alignItems:'center',gap:'6px',marginTop:'4px',fontSize:'11px',color:'#8695af'}},'R$/unidade',adminInput((Math.round(preco*100)/100).toString().replace('.',','),(e)=>this.setUnit(k,e),'84px','u_'+k)))
-        : React.createElement('div',{style:{fontSize:'12.5px',color:hint?'#0756FF':'#8695af',fontWeight:hint?600:400}},hint||'');
-      return React.createElement('div',{key:k,style:{display:'flex',alignItems:'center',gap:'14px',padding:'14px 4px',borderTop:i===0?'none':'1px solid #eef1f6'}},
-        React.createElement('div',{style:{flex:1,minWidth:0}},React.createElement('div',{style:{fontSize:'15px',fontWeight:700,color:'#0a1633'}},nome),priceCell),
-        React.createElement('div',{style:{display:'flex',alignItems:'center',gap:'10px'}},stepBtn(k,-1,'−'),React.createElement('span',{style:{minWidth:'26px',textAlign:'center',fontSize:'16px',fontWeight:800,color:'#0a1633'}},q[k]),stepBtn(k,1,'+')),
-        React.createElement('span',{role:'button',tabIndex:0,'aria-label':(this.state.showSvc||{})[k]?'Ocultar valor':'Mostrar valor',onClick:(e)=>{e.stopPropagation();this.setState(st=>({showSvc:{...(st.showSvc||{}),[k]:!(st.showSvc||{})[k]}}));},onKeyDown:(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this.setState(st=>({showSvc:{...(st.showSvc||{}),[k]:!(st.showSvc||{})[k]}}));}},style:{display:'inline-flex',alignItems:'center',justifyContent:'center',width:'28px',height:'28px',borderRadius:'8px',background:sub>0?'#eaf1ff':'#f1f4f9',cursor:'pointer',flexShrink:0}},React.createElement('svg',{width:15,height:15,viewBox:'0 0 24 24',fill:'none',stroke:sub>0?'#0756FF':'#b6c0d4',strokeWidth:2.2,strokeLinecap:'round',strokeLinejoin:'round'},...((this.state.showSvc||{})[k]?[React.createElement('path',{key:1,d:'M9.9 4.2A9.6 9.6 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6C3.9 8.4 2 12 2 12s3.5 8 10 8c1.9 0 3.6-.6 5-1.5'}),React.createElement('path',{key:2,d:'M3 3l18 18'})]:[React.createElement('path',{key:1,d:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'}),React.createElement('circle',{key:2,cx:12,cy:12,r:3})]))),React.createElement('div',{style:{minWidth:'100px',textAlign:'right'}},admin?adminInput((Math.round(sub*100)/100).toString().replace('.',','),(e)=>this.setRow(k,e),'92px','r_'+k):React.createElement('div',{style:{fontSize:'18px',fontWeight:900,letterSpacing:'-.4px',color:sub>0?'#0756FF':'#b6c0d4',whiteSpace:'nowrap'}},(this.state.showSvc||{})[k]?this.money(sub):'R$ ***'),React.createElement('div',{style:{fontSize:'10px',color:'#8695af',fontWeight:600}},'/mês'))
-      );
-    });
-    const _pfP={3:1,6:0.9,12:0.85}[this.state.period]||1;
-    const planCards=React.createElement('div',{className:'pl-planos',style:{display:'grid',gridTemplateColumns:'repeat(4,minmax(0,1fr))',gap:'10px',marginBottom:'18px'}},...this.PLANOS.map(p=>{ const on=q.users===p.u; const v=Math.round(p.v*_pfP); const pu=(Math.round(v/p.u*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-      return React.createElement('button',{key:p.n,type:'button',onClick:()=>this.setPlano(p.u),style:{position:'relative',textAlign:'left',cursor:'pointer',fontFamily:'inherit',borderRadius:'14px',padding:'14px 13px 12px',border:on?'2px solid #0756FF':'1.5px solid #e2e8f0',background:on?'linear-gradient(160deg,#0a52e8,#0433a8)':'#fff',color:on?'#fff':'#0a1633',boxShadow:on?'0 16px 30px -16px rgba(7,86,255,.7)':'none',transition:'all .15s'}},
-        p.pop?React.createElement('span',{style:{position:'absolute',top:'-9px',left:'12px',fontSize:'8.5px',fontWeight:900,letterSpacing:'.5px',color:'#fff',background:'#0a1633',borderRadius:'100px',padding:'3px 8px'}},'MAIS POPULAR'):null,
-        React.createElement('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center',gap:'6px'}},React.createElement('span',{style:{fontSize:'14.5px',fontWeight:800}},p.n),React.createElement('span',{style:{width:'18px',height:'18px',borderRadius:'50%',border:on?'none':'1.5px solid #cbd5e1',background:on?'#fff':'transparent',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}},on?React.createElement('svg',{width:11,height:11,viewBox:'0 0 24 24',fill:'none',stroke:'#0756FF',strokeWidth:3.4,strokeLinecap:'round',strokeLinejoin:'round'},React.createElement('path',{d:'M20 6 9 17l-5-5'})):null)),
-        React.createElement('div',{style:{fontSize:'12px',fontWeight:700,color:on?'#cddbff':'#0756FF',marginTop:'2px'}},'Até '+p.u+' usuários'),
-        React.createElement('div',{style:{display:'flex',alignItems:'baseline',gap:'3px',marginTop:'9px'}},React.createElement('span',{style:{fontSize:'20px',fontWeight:900,letterSpacing:'-.6px'}},this.money(v)),React.createElement('span',{style:{fontSize:'11px',fontWeight:600,color:on?'#cddbff':'#8695af'}},'/mês')),
-        React.createElement('div',{style:{fontSize:'11px',color:on?'#dbe7ff':'#8695af',marginTop:'1px'}},'R$ '+pu+' por usuário'),
-        React.createElement('div',{style:{fontSize:'11.5px',fontWeight:600,lineHeight:1.5,color:on?'#fff':'#334155',marginTop:'8px',paddingTop:'8px',borderTop:on?'1px solid rgba(255,255,255,.22)':'1px solid #eef1f6'}},React.createElement('div',null,'Até '+p.num+' números API comum'),React.createElement('div',null,'Até '+p.num+' números API oficial')));
-    }));
-    const planAdmin=admin?React.createElement('div',{style:{display:'flex',alignItems:'center',gap:'6px',margin:'-8px 0 14px',fontSize:'11px',color:'#8695af'}},'R$/usuário do plano',adminInput((Math.round(uUnit*100)/100).toString().replace('.',','),(e)=>this.setUnit('users',e),'84px','u_users')):null;
-    let setupData=[['comum','API Comum',this.setupVal('comum')],['oficial','API Oficial',this.setupVal('oficial')],['ia','Agente de IA',this.setupVal('ia')],['iaplus','Agente de IA Avançado',this.setupVal('iaplus')]];
-    const setupCards=setupData.map(([k,nome,val])=>{ const on=this.state.setup[k]; const info=this.SETUP_INFO[k];
-      return React.createElement('button',{key:k,onClick:()=>this.toggleSetup(k),style:{textAlign:'left',cursor:'pointer',border:on?'2px solid #0756FF':'1.5px solid #e2e8f0',background:on?'#f4f8ff':'#fff',borderRadius:'14px',padding:'16px 16px',fontFamily:'inherit',transition:'all .15s',display:'flex',flexDirection:'column',height:'100%'}},
-        React.createElement('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'flex-start',gap:'8px',minHeight:'40px',marginBottom:'6px'}},React.createElement('span',{style:{fontSize:'14.5px',fontWeight:800,color:'#0a1633',lineHeight:1.35}},nome),React.createElement('span',{style:{width:'20px',height:'20px',borderRadius:'6px',border:on?'none':'1.5px solid #cbd5e1',background:on?'#0756FF':'#fff',display:'flex',alignItems:'center',justifyContent:'center'}},on?React.createElement('svg',{width:12,height:12,viewBox:'0 0 24 24',fill:'none',stroke:'#fff',strokeWidth:3,strokeLinecap:'round',strokeLinejoin:'round'},React.createElement('path',{d:'M20 6 9 17l-5-5'})):null)),
-        admin?adminInput(val,(e)=>this.setSOver(k,e),'100%','s_'+k):React.createElement('div',{style:{display:'flex',alignItems:'center',gap:'8px'}},React.createElement('div',{style:{fontSize:'18px',fontWeight:900,color:'#0756FF',minWidth:'88px',whiteSpace:'nowrap',lineHeight:'28px'}},(this.state.showSetup||{})[k]?brl(val):'R$ ***'),React.createElement('span',{role:'button',tabIndex:0,'aria-label':(this.state.showSetup||{})[k]?'Ocultar valor':'Mostrar valor',title:(this.state.showSetup||{})[k]?'Ocultar valor':'Mostrar valor',onClick:(e)=>{e.stopPropagation();this.setState(st=>({showSetup:{...(st.showSetup||{}),[k]:!(st.showSetup||{})[k]}}));},onKeyDown:(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();this.setState(st=>({showSetup:{...(st.showSetup||{}),[k]:!(st.showSetup||{})[k]}}));}},style:{display:'inline-flex',alignItems:'center',justifyContent:'center',width:'28px',height:'28px',borderRadius:'8px',background:'#eaf1ff',cursor:'pointer',flexShrink:0}},React.createElement('svg',{width:15,height:15,viewBox:'0 0 24 24',fill:'none',stroke:'#0756FF',strokeWidth:2.2,strokeLinecap:'round',strokeLinejoin:'round'},...((this.state.showSetup||{})[k]?[React.createElement('path',{key:1,d:'M9.9 4.2A9.6 9.6 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6C3.9 8.4 2 12 2 12s3.5 8 10 8c1.9 0 3.6-.6 5-1.5'}),React.createElement('path',{key:2,d:'M3 3l18 18'})]:[React.createElement('path',{key:1,d:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'}),React.createElement('circle',{key:2,cx:12,cy:12,r:3})])))),
-        React.createElement('div',{style:{fontSize:'11px',color:'#8695af',marginTop:'2px'}},'Pagamento único · '+((k==='comum'||k==='oficial')?('até '+this.plano().num+' números no plano '+this.plano().n):info.inclui)),
-        React.createElement('div',{style:{display:'flex',flexDirection:'column',gap:'5px',margin:'10px 0 8px'}},...info.bens.map((b,bi)=>React.createElement('div',{key:bi,style:{display:'flex',gap:'6px',alignItems:'flex-start',fontSize:'11.5px',lineHeight:1.35,color:'#334155'}},React.createElement('svg',{width:12,height:12,viewBox:'0 0 24 24',fill:'none',stroke:'#0756FF',strokeWidth:3,strokeLinecap:'round',strokeLinejoin:'round',style:{flexShrink:0,marginTop:'2px'}},React.createElement('path',{d:'M20 6 9 17l-5-5'})),React.createElement('span',null,b)))),
-        info.obs?React.createElement('div',{style:{fontSize:'10.5px',lineHeight:1.4,color:'#8695af',borderTop:'1px solid #eef1f6',paddingTop:'7px',marginBottom:'7px'}},info.obs):null,
-        React.createElement('div',{style:{fontSize:'10.5px',color:'#0756FF',fontWeight:600,display:'flex',alignItems:'center',gap:'4px',marginTop:'auto'}},'🕒 '+info.prazo));
-    });
-    const periods=[[3,'3 meses',0,''],[6,'6 meses',10,''],[12,'12 meses',15,'MAIS ESCOLHIDO']];
-    const periodCards=periods.map(([m,label,desc,tag])=>{ const on=this.state.period===m;
-      return React.createElement('button',{key:m,onClick:()=>this.setPeriod(m),style:{position:'relative',textAlign:'center',cursor:'pointer',border:on?'2px solid #0756FF':'1.5px solid #e2e8f0',background:on?'#f4f8ff':'#fff',borderRadius:'14px',padding:'18px 12px',fontFamily:'inherit',transition:'all .15s'}},
-        tag?React.createElement('span',{style:{position:'absolute',top:'-10px',left:'50%',transform:'translateX(-50%)',fontSize:'9px',fontWeight:800,letterSpacing:'.4px',color:'#fff',background:'#0756FF',borderRadius:'100px',padding:'3px 10px',whiteSpace:'nowrap'}},tag):null,
-        React.createElement('div',{style:{fontSize:'16px',fontWeight:800,color:'#0a1633'}},label),
-        React.createElement('div',{style:{fontSize:'12.5px',fontWeight:700,color:desc>0?'#0756FF':'#8695af',marginTop:'2px'}},desc>0?('-'+desc+'%'):'padrão'));
-    });
+    const h=React.createElement;
+    const CK=(w)=>h('svg',{width:w||15,height:w||15,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2.6,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('path',{d:'M20 6 9 17l-5-5'}));
+    const olho=(grupo,k,nome)=>{ const on=!!(this.state[grupo]||{})[k]; const lb=(on?'Ocultar valor: ':'Mostrar valor: ')+nome;
+      return h('button',{type:'button',className:'eye','aria-label':lb,title:on?'Ocultar valor':'Mostrar valor',onClick:(e)=>{ e.stopPropagation(); this.setState(st=>({[grupo]:{...(st[grupo]||{}),[k]:!(st[grupo]||{})[k]}})); }},
+        h('svg',{width:16,height:16,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2.2,strokeLinecap:'round',strokeLinejoin:'round'},...(on?[h('path',{key:1,d:'M9.9 4.2A9.6 9.6 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6C3.9 8.4 2 12 2 12s3.5 8 10 8c1.9 0 3.6-.6 5-1.5'}),h('path',{key:2,d:'M3 3l18 18'})]:[h('path',{key:1,d:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'}),h('circle',{key:2,cx:12,cy:12,r:3})]))); };
+    const tecla=(fn)=>(e)=>{ if(e.target!==e.currentTarget) return; if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fn(); } };
+    const _ed=this.state.edTxt||{}; const adminInput=(val,onIn,w,id)=>h('input',{value:(id&&_ed[id]!=null)?_ed[id]:val,inputMode:'decimal',onInput:(e)=>{ const t=e.target.value; if(id) this.setState(st=>({edTxt:{...(st.edTxt||{}),[id]:t}})); onIn(e); },onBlur:id?(()=>this.setState(st=>{ const x={...(st.edTxt||{})}; delete x[id]; return {edTxt:x}; })):undefined,onClick:(e)=>e.stopPropagation(),style:{width:(w||'80px'),fontSize:'13px',padding:'6px 9px',border:'1.5px solid #C9971C',borderRadius:'8px',outline:'none',background:'#FDFAEF',color:'#0a1633',fontWeight:700}});
+    const v2=(v)=>(Math.round(v*100)/100).toString().replace('.',',');
+    const DESC={3:0,6:10,12:15}, _m=this.state.period, _pd=DESC[_m]||0, _pf=1-_pd/100;
+    const FUNCOES=['Agentes de IA','Copiloto de IA para atendentes','CRM e funil de vendas','Disparo em massa','Instagram e Facebook','Integrações personalizadas','Relatórios de atendimento','Treinamento e suporte humanizado','Vários atendentes no mesmo número','WhatsApp (API comum ou oficial)'];
+    const funcoes=h('ul',{className:'fs'},...FUNCOES.map(f=>h('li',{key:f},CK(14),h('span',null,f))));
+    // período (mesmo seletor da /planos)
+    const periodTabs=h('div',{className:'per',role:'group','aria-label':'Período do contrato'},...[3,6,12].map(m=>h('button',{key:m,type:'button',className:_m===m?'on':'','aria-pressed':_m===m,onClick:()=>this.setPeriod(m)},m+' meses')));
+    // cards dos planos (iguais aos da /planos)
+    const cards=h('div',{className:'plans'},...this.PLANOS.map(p=>{ const on=q.users===p.u; const v=Math.round(p.v*_pf), eco=(p.v-v)*_m; const pu=(v/p.u).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); const n0=(x)=>x.toLocaleString('pt-BR');
+      const lista=[[h('b',null,'Até '+p.u+' usuários')],['R$ '+pu+' por usuário'],['Até '+p.num+' números API comum'],['Até '+p.num+' números API oficial'],...FUNCOES.map((f,i)=>[i===0?h('b',null,f):f])];
+      return h('div',{key:p.n,className:'pl'+(p.pop?' pop':'')+(on?' sel':''),onClick:()=>this.setPlano(p.u)},
+        p.pop?h('span',{className:'tag'},'MAIS POPULAR'):null,
+        h('h3',null,p.n),
+        h('div',{className:'de'},_pd?h('s',null,'R$ '+n0(p.v)+'/mês'):null,_pd?h('em',null,'-R$ '+n0(eco)):null),
+        h('div',{className:'pr'},h('b',null,'R$ '+n0(v)),h('span',null,'/mês')),
+        h('div',{className:'co'},'Plano de '+_m+' meses'),
+        h('div',{className:'imp'},'*Setup à parte'),
+        h('ul',null,...lista.map((f,i)=>h('li',{key:i},CK(15),h('span',null,f[0])))),
+        h('button',{type:'button',className:'bt','aria-pressed':on,onClick:(e)=>{ e.stopPropagation(); this.setPlano(p.u); }},on?CK(16):null,on?'PLANO ESCOLHIDO':'ESCOLHER PLANO')); }));
+    const planAdmin=admin?h('div',{style:{display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',marginTop:'18px',fontSize:'13px',color:'#5b6a83'}},'R$ por usuário do plano '+this.plano().n,adminInput(v2(uUnit),(e)=>this.setUnit('users',e),'92px','u_users')):null;
+    const planCards=h('div',null,cards,planAdmin);
+    // adicionais: com o olho aberto mostra o preço de 1 unidade e, com quantidade, o subtotal
+    const serviceRows=h('div',{className:'rws'},...items.filter(([k])=>k!=='users').map(([k,nome,preco,mn,hint])=>{
+      const n=q[k], tem=n>0||_ro(k)!=null; const val=_ro(k)!=null?_ro(k):this.rv(k,(n>0?n:1)*preco*_pf); const ver=!!(this.state.showSvc||{})[k];
+      return h('div',{key:k,className:'rw'},
+        h('div',{className:'nm'},h('b',null,nome),admin?h('span',{style:{display:'flex',alignItems:'center',gap:'8px',marginTop:'5px'}},'R$ por unidade',adminInput(v2(preco),(e)=>this.setUnit(k,e),'92px','u_'+k)):h('span',null,hint)),
+        h('div',{className:'qt'},h('button',{type:'button','aria-label':'Tirar 1: '+nome,onClick:()=>this.bump(k,-1)},'−'),h('span',null,n),h('button',{type:'button','aria-label':'Colocar 1: '+nome,onClick:()=>this.bump(k,1)},'+')),
+        olho('showSvc',k,nome),
+        h('div',{className:'vl'+(tem?' at':'')},admin?adminInput(v2(tem?val:0),(e)=>this.setRow(k,e),'100px','r_'+k):h('b',null,ver?this.money(val):'R$ ***'),h('span',{style:admin?{display:'block',marginTop:'3px'}:null},tem||!ver||admin?'/mês':'/mês cada'))); }));
+    const setupData=[['comum','API Comum'],['oficial','API Oficial'],['ia','Agente de IA'],['iaplus','Agente de IA Avançado']];
+    const setupCards=h('div',{className:'sts'},...setupData.map(([k,nome])=>{ const on=!!this.state.setup[k], info=this.SETUP_INFO[k], val=this.setupVal(k), troca=()=>this.toggleSetup(k);
+      return h('div',{key:k,className:'st'+(on?' sel':''),role:'checkbox','aria-checked':on,'aria-label':'Setup '+nome,tabIndex:0,onClick:troca,onKeyDown:tecla(troca)},
+        h('div',{className:'hd'},h('h3',null,nome),h('span',{className:'ck'},on?CK(13):null)),
+        h('div',{className:'pv'},admin?adminInput(val,(e)=>this.setSOver(k,e),'100%','s_'+k):h('b',null,(this.state.showSetup||{})[k]?brl(val):'R$ ***'),admin?null:olho('showSetup',k,'setup '+nome)),
+        h('div',{className:'co'},'Pagamento único, '+((k==='comum'||k==='oficial')?('até '+this.plano().num+' números no plano '+this.plano().n):info.inclui)),
+        h('ul',null,...info.bens.map((b,i)=>h('li',{key:i},CK(14),h('span',null,b)))),
+        info.obs?h('div',{className:'ob'},info.obs):null,
+        h('div',{className:'pz'},info.prazo)); }));
     // cálculo
     const mensalBase=items.reduce((a,[k,,preco,,,ov])=>a+(ov!=null?ov:q[k]*preco),0);
     const periodInfo={3:0,6:10,12:15}[this.state.period];
@@ -491,8 +494,8 @@ class Component extends DCLogic {
     // cada item arredondado com o desconto do período; a mensalidade é a soma exata
     const _fatorP=(1-periodInfo/100);
     const _itensAtivos=items.filter(([k,,,,,ov])=>ov!=null||q[k]>0||_ro(k)!=null);
-    const _vals=_itensAtivos.map(([k,nome,preco,,hint,ov])=>_ro(k)!=null?_ro(k):Math.round((ov!=null?ov:q[k]*preco)*_fatorP));
-    const mensalCalc=_vals.reduce((a,b)=>a+b,0);
+    const _vals=_itensAtivos.map(([k,nome,preco,,hint,ov])=>_ro(k)!=null?_ro(k):this.rv(k,(ov!=null?ov:q[k]*preco)*_fatorP));
+    const mensalCalc=Math.round(_vals.reduce((a,b)=>a+b,0)*100)/100;
     let mensal=(this.state.mOver!=null&&!isNaN(this.state.mOver))?this.state.mOver:mensalCalc;
     let total=mensal*meses;
     let avista=mensalCalc*meses*0.9; // à vista segue o cálculo dos itens
@@ -500,7 +503,7 @@ class Component extends DCLogic {
     if(_vo&&!isNaN(_vo.v)){ if(_vo.k==='parc'){ mensal=_vo.v; total=mensal*meses; avista=Math.min(avista,total); } else if(_vo.k==='tot'){ total=_vo.v; mensal=total/meses; avista=Math.min(avista,total); } else { avista=_vo.v; total=avista; mensal=avista/meses; } }
     const economia=total-avista;
     const _baseU=Math.round((this.usersTotal(q.users)-9)/10)*10+9;
-    const mensalPadrao=Math.round(_baseU*_fatorP)+['userExtra','numComum','numOficial','ligacao','extras'].reduce((a,k)=>a+(q[k]>0?Math.round(q[k]*this.PRICES[k]*_fatorP):0),0);
+    const mensalPadrao=Math.round(_baseU*_fatorP)+['userExtra','numComum','numOficial','ligacao','extras'].reduce((a,k)=>a+(q[k]>0?this.rv(k,q[k]*this.PRICES[k]*_fatorP):0),0);
     const descMes=Math.max(0,Math.round((mensalPadrao-mensal)*100)/100);
     const descTotal=Math.round(descMes*meses*100)/100;
     const temDesc=descMes>=0.01;
@@ -508,50 +511,37 @@ class Component extends DCLogic {
     let _vShow=_vals.slice();
     if(_vShow.length && Math.abs(_mR-_soma)>0.004){ if(_soma>0){ _vShow=_vals.map(v=>Math.round(v*_mR/_soma*100)/100); } const _d=Math.round((_mR-_vShow.reduce((a,b)=>a+b,0))*100)/100; _vShow[0]=Math.round((_vShow[0]+_d)*100)/100; }
     const resumoData=_itensAtivos.map(([k,nome,preco,,hint,ov],i)=>[k==='users'?(nome+' · até '+q.users+' usuários'):(q[k]+'× '+nome), this.money(_vShow[i])+'/mês', hint||'']);
-    const resumoRows=resumoData.map(([l,v],i)=>React.createElement('div',{key:i,style:{display:'flex',justifyContent:'space-between',fontSize:'13px',color:'#dbe7ff'}},React.createElement('span',null,l,i===0?React.createElement('span',{style:{display:'block',fontSize:'11.5px',color:'#9db8ff',marginTop:'2px'}},'Até '+this.plano().num+' números na API comum e até '+this.plano().num+' na API oficial'):null)));
-    const _setupNomes=[['comum','API Comum'],['oficial','API Oficial'],['ia','Agente de IA'],['iaplus','Agente de IA Avançado'],['site','Site']].filter(([k])=>this.state.setup[k]).map(([,n])=>n);
-    const setupInclRows=_setupNomes.map((n,i)=>React.createElement('div',{key:'s'+i,style:{display:'flex',justifyContent:'space-between',alignItems:'center',fontSize:'13px',color:'#dbe7ff'}},React.createElement('span',null,n)));
-    const hasSetupIncl=_setupNomes.length>0;
+    const _setupNomes=[['comum','API Comum'],['oficial','API Oficial'],['ia','Agente de IA'],['iaplus','Agente de IA Avançado']].filter(([k])=>this.state.setup[k]).map(([,n])=>n);
+    const resumoRows=h('div',null,h('div',{className:'k'},'O que está incluso'),
+      ...resumoData.map(([l],i)=>h('div',{key:i,className:'it'+(i===0?' s1':'')},l,i===0?h('span',null,'Até '+this.plano().num+' números na API comum e até '+this.plano().num+' na API oficial'):null)),
+      _setupNomes.length?h('div',{className:'it'},'Setup',h('span',null,_setupNomes.join(', '))):null);
     const setupList=[this.state.setup.oficial?'API Oficial':null,this.state.setup.comum?'API Comum':null,this.state.setup.ia?'Agente de IA':null,this.state.setup.iaplus?'Agente de IA Avançado':null,(this.state.setup.oficial&&this.state.setup.site)?'Site':null].filter(Boolean);
     const setupTotal=(this.state.setup.oficial?this.setupVal('oficial'):0)+(this.state.setup.comum?this.setupVal('comum'):0)+(this.state.setup.ia?this.setupVal('ia'):0)+(this.state.setup.iaplus?this.setupVal('iaplus'):0)+((this.state.setup.oficial&&this.state.setup.site)?this.setupVal('site'):0);
     const waMsg='Olá! Montei meu plano na NX:\n'+resumoData.map(r=>'• '+r[0]).join('\n')+'\nPeríodo: '+meses+' meses\nMensalidade: '+brl(mensal)+'\nTotal do período: '+brl(total)+(setupTotal>0?('\nSetup: '+setupList.join(', ')+' = '+brl(setupTotal)):'');
     const waLink='https://wa.me/'+this.waNumber+'?text='+encodeURIComponent(waMsg);
-    const cenarios=[3,6,12].map(m=>{ const pd={3:0,6:10,12:15}[m]; const rw=mensalBase*(1-pd/100); const mc=items.filter(([k2,,,,,ov2])=>ov2!=null||q[k2]>0).reduce((a,[k2,,p2,,,ov2])=>a+Math.round((ov2!=null?ov2:q[k2]*p2)*(1-pd/100)),0); const _f=1-pd/100; const padM=Math.round(_baseU*_f)+['userExtra','numComum','numOficial','ligacao','extras'].reduce((a,k)=>a+(q[k]>0?Math.round(q[k]*this.PRICES[k]*_f):0),0); const mm=(m===meses)?mensal:(temDesc?(m>meses?mensal:Math.max(padM,mensal)):mc); return { meses:m, desc:pd, mensal:brl(mm), total:brl(mm*m), avista:brl(mm*m*0.9), totalS:this.money(mm*m), parcS:this.money(mm), atual:m===meses }; });
+    const cenarios=[3,6,12].map(m=>{ const pd={3:0,6:10,12:15}[m]; const rw=mensalBase*(1-pd/100); const mc=items.filter(([k2,,,,,ov2])=>ov2!=null||q[k2]>0).reduce((a,[k2,,p2,,,ov2])=>a+this.rv(k2,(ov2!=null?ov2:q[k2]*p2)*(1-pd/100)),0); const _f=1-pd/100; const padM=Math.round(_baseU*_f)+['userExtra','numComum','numOficial','ligacao','extras'].reduce((a,k)=>a+(q[k]>0?this.rv(k,q[k]*this.PRICES[k]*_f):0),0); const mm=(m===meses)?mensal:(temDesc?(m>meses?mensal:Math.max(padM,mensal)):mc); return { meses:m, desc:pd, mensal:brl(mm), total:brl(mm*m), avista:brl(mm*m*0.9), totalS:this.money(mm*m), parcS:this.money(mm), atual:m===meses }; });
+    const periodCards=h('div',{className:'pds'},...cenarios.map(c=>h('button',{key:c.meses,type:'button',className:'pd'+(c.atual?' sel':''),'aria-pressed':c.atual,onClick:()=>this.setPeriod(c.meses)},
+      h('span',{className:'hd'},h('strong',null,c.meses+' meses'),c.desc?h('em',{className:'ds'},'-'+c.desc+'%'):h('em',null,'sem desconto')),
+      h('span',{className:'pv'},c.parcS,h('i',null,'/mês')),
+      h('span',{className:'co'},'Total de '+c.totalS+' no período'))));
     const prazos=[]; if(this.state.setup.comum) prazos.push([3,'até 3 dias úteis']); if(this.state.setup.oficial) prazos.push([5,'até 5 dias úteis']); if(this.state.setup.ia) prazos.push([15,'até 15 dias úteis']); if(this.state.setup.iaplus) prazos.push([20,'até 20 dias úteis']);
     const prazoTxt = prazos.length ? prazos.sort((a,b)=>b[0]-a[0])[0][1] : '';
     const _pagS=meses+' parcelas de '+this.money(mensal)+' via boleto ou cartão de crédito, ou à vista por '+this.money(mensal*meses*0.9)+' (-10%).';
     this._proposta={ meses, temDesc, descMesS:this.money(descMes), descTotalS:this.money(descTotal), soPeriodo:this.state.soPeriodo, acessoS:'Plano de '+meses+' meses com acesso garantido durante todo o período.', prazo:prazoTxt, nome:(this.state.nomeCliente||'').trim(), cnpj:this.state.cnpjCliente, totalS:this.money(mensal*meses), parcS:meses+'x de '+this.money(mensal), pagS:_pagS, resumo:resumoData, setupList, setupStr:brl(setupTotal), periodo:meses+' meses', mensal:brl(mensal), total:brl(total), avista:brl(avista), cenarios };
     this._waLink=waLink;
-    const menu = (open) => `position:absolute;top:100%;left:-10px;padding-top:14px;z-index:60;transition:opacity .18s,transform .18s;transform-origin:top left;opacity:${open?1:0};transform:${open?'translateY(0) scale(1)':'translateY(-6px) scale(.98)'};visibility:${open?'visible':'hidden'};pointer-events:${open?'auto':'none'}`;
-    const chev = (open) => `transition:transform .18s;transform:rotate(${open?180:0}deg)`;
     return {
-      planCards:React.createElement('div',null,planCards,planAdmin), serviceRows, setupCards, periodCards, resumoRows, setupInclRows, hasSetupIncl, temDesc, descMesStr:this.money(descMes), descTotalStr:this.money(descTotal), descMesesTxt:'R$ '+(Math.round(descMes*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:Number.isInteger(Math.round(descMes*100)/100)?0:2,maximumFractionDigits:2})+'/mês × '+meses+' meses',
-      planoLabel: 'Plano de '+meses+' meses · '+this.money(mensal*meses), totalHero: this.money(mensal*meses), parcPrefix: meses+'x de', parcelaStr: this.money(mensal),
-      cnpjCliente:this.state.cnpjCliente, setCnpj:(e)=>this.setCnpj(e), cliErro:this.state.cliErro,
-      nomeBorder: (this.state.cliErro&&(this.state.nomeCliente||'').trim().length<2)?'2px solid #e0324f':'none',
-      cnpjBorder: (this.state.cliErro&&(this.state.cnpjCliente||'').replace(/\D/g,'').length!==14)?'2px solid #e0324f':'none',
-      acessoTxt: 'Plano de '+meses+' meses com acesso garantido durante todo o período. O valor total é dividido em '+meses+' parcelas de '+this.money(mensal)+'.',
-      parcCell: admin?this.valCell('parc',mensal,{size:'16px',w:900,color:'#0a1633'}):React.createElement('span',{style:{fontSize:'17px',fontWeight:900,color:'#0a1633'}},this.money(mensal)),
-      totCell: admin?this.valCell('tot',total,{size:'15px',w:800,color:'#0a1633'}):React.createElement('span',{style:{fontSize:'15px',fontWeight:800,color:'#0a1633'}},brl(total)),
-      avCell: admin?this.valCell('av',avista,{size:'15px',w:900,color:'#0756FF'}):React.createElement('span',{style:{fontSize:'15px',fontWeight:900,color:'#0756FF'}},brl(avista)),
-      mensalStr: brl(mensal), totalStr: brl(total), avistaStr: brl(avista), economiaStr: brl(economia),
-      setupStr: setupTotal>0?brl(setupTotal):'nenhum selecionado',
-      periodoLabel: 'Contrato de '+meses+' meses'+(periodInfo>0?(' (-'+periodInfo+'% na mensalidade)'):''),
-      waLink, trackWhats:()=>{},
-      mensalHero: admin
-        ? React.createElement('span',{style:{display:'inline-flex',alignItems:'baseline',gap:'6px'}},React.createElement('span',{style:{fontSize:'24px',fontWeight:800,color:'#fff'}},'R$'),React.createElement('input',{value:mensal,onInput:(e)=>this.setMOver(e),style:{width:'160px',fontFamily:'inherit',fontSize:'34px',fontWeight:900,letterSpacing:'-1px',padding:'2px 10px',border:'2px solid #ffd25a',borderRadius:'10px',outline:'none',background:'rgba(255,255,255,.95)',color:'#0a1633'}}))
-        : React.createElement('span',{style:{fontSize:'52px',fontWeight:900,letterSpacing:'-2px',color:'#fff',lineHeight:1.05}},this.money(mensal)),
-      nomeCliente:this.state.nomeCliente, setNome:(e)=>this.setNome(e), gerarProposta:()=>this.gerarProposta('Proposta comercial'), gerarPropostaContratar:()=>this.gerarPropostaContratar(), verPdf:()=>{ this._preview=true; this.gerarProposta('Proposta comercial'); }, fecharPdf:()=>this.setState({previewHtml:null}), previewHtml:this.state.previewHtml||'', hasPreview:!!this.state.previewHtml,
-      admin, soPeriodo:this.state.soPeriodo, toggleSoPer:()=>this.setState(s=>({soPeriodo:!s.soPeriodo})), soPerBg:this.state.soPeriodo?'rgba(255,210,90,.9)':'rgba(255,255,255,.18)', soPerLeft:this.state.soPeriodo?'12px':'2px',
-      toggleAdmin:()=>this.setAdmin(), adminDotBg: admin?'rgba(255,210,90,.9)':'rgba(255,255,255,.18)', adminDotLeft: admin?'12px':'2px',
-      mesesStr: meses+' meses',
-      openSol:()=>this.setState({solOpen:true}), closeSol:()=>this.setState({solOpen:false}), toggleSol:()=>this.setState(s=>({solOpen:!s.solOpen})),
-      openQuem:()=>this.setState({quemOpen:true}), closeQuem:()=>this.setState({quemOpen:false}), toggleQuem:()=>this.setState(s=>({quemOpen:!s.quemOpen})),
-      openCont:()=>this.setState({contOpen:true}), closeCont:()=>this.setState({contOpen:false}), toggleCont:()=>this.setState(s=>({contOpen:!s.contOpen})),
-      solMenuStyle: menu(this.state.solOpen), solChevronStyle: chev(this.state.solOpen),
-      quemMenuStyle: menu(this.state.quemOpen), quemChevronStyle: chev(this.state.quemOpen),
-      contMenuStyle: menu(this.state.contOpen), contChevronStyle: chev(this.state.contOpen),
-      setLangPt:()=>{}, setLangEs:()=>{}, setLangEn:()=>{},
+      periodTabs, planCards, serviceRows, setupCards, periodCards, resumoRows, funcoes, temDesc,
+      descTotalStr:this.money(descTotal), descMesesTxt:this.money(descMes)+'/mês × '+meses+' meses', mesesStr:meses+' meses',
+      parcCell: admin?this.valCell('parc',mensal,{size:'18px',w:800,color:'#0B1220'}):h('b',null,this.money(mensal),h('i',null,'/mês')),
+      totCell: admin?this.valCell('tot',total,{size:'15px',w:800,color:'#0B1220'}):h('b',null,brl(total)),
+      avCell: admin?this.valCell('av',avista,{size:'15px',w:800,color:'#0756FF'}):h('b',null,brl(avista)),
+      setupStr: setupTotal>0?brl(setupTotal):'nenhum',
+      nomeCliente:this.state.nomeCliente, setNome:(e)=>this.setNome(e), cliErro:this.state.cliErro, nomeCls:this.state.cliErro?'er':'',
+      txtProposta:this.state.gerandoPdf?'GERANDO A PROPOSTA...':'GERAR PROPOSTA (PDF)',
+      gerarProposta:()=>{ if(!this.state.gerandoPdf) this.gerarProposta('Proposta comercial'); }, gerarPropostaContratar:()=>this.gerarPropostaContratar(),
+      verPdf:()=>{ this._preview=true; this.gerarProposta('Proposta comercial'); }, fecharPdf:()=>this.setState({previewHtml:null}), previewHtml:this.state.previewHtml||'', hasPreview:!!this.state.previewHtml,
+      toggleSoPer:()=>this.setState(s=>({soPeriodo:!s.soPeriodo})), soPerBg:this.state.soPeriodo?'#d9a514':'rgba(255,255,255,.18)', soPerLeft:this.state.soPeriodo?'12px':'2px',
+      toggleAdmin:()=>this.setAdmin(), adminDotBg: admin?'#d9a514':'rgba(255,255,255,.18)', adminDotLeft: admin?'12px':'2px',
     };
   }
 }
