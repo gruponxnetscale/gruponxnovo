@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow">
 <title>Planos e preços | NX Digital</title>
-<meta name="description" content="Planos da NX Digital a partir de R$ 349/mês: WhatsApp, Instagram e Facebook, agentes de IA, CRM e disparo em massa em todos os planos. Você escolhe só o número de usuários.">
+<meta name="description" content="Planos da NX Digital a partir de R$ 349/mês: WhatsApp, Instagram e Facebook, CRM e disparo em massa em todos os planos, com agente de IA opcional. Você escolhe só o número de usuários.">
 <link rel="canonical" href="https://gruponxdigital.com/planos">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NX Digital">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Planos e preços | NX Digital">
-<meta property="og:description" content="Planos da NX Digital a partir de R$ 349/mês: WhatsApp, Instagram e Facebook, agentes de IA, CRM e disparo em massa em todos os planos. Você escolhe só o número de usuários.">
+<meta property="og:description" content="Planos da NX Digital a partir de R$ 349/mês: WhatsApp, Instagram e Facebook, CRM e disparo em massa em todos os planos, com agente de IA opcional. Você escolhe só o número de usuários.">
 <meta property="og:url" content="https://gruponxdigital.com/planos">
 <meta property="og:image" content="https://gruponxdigital.com/assets/og-nx.png">
 <meta name="theme-color" content="#0756FF">
@@ -309,14 +309,15 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
 <script>
 (function(){
   var PLANOS=[
-    {n:'Starter',u:5,num:2,base:349,f:[['<b>Agentes de IA</b>'],['Copiloto de IA para atendentes'],['CRM e funil de vendas'],['Disparo em massa'],['Instagram e Facebook'],['Integrações personalizadas'],'Relatórios de atendimento','Treinamento e suporte humanizado','Vários atendentes no mesmo número',['WhatsApp (API comum ou oficial)']]},
-    {n:'Essential',u:10,num:4,base:449,f:[['<b>Agentes de IA</b>'],['Copiloto de IA para atendentes'],['CRM e funil de vendas'],['Disparo em massa'],['Instagram e Facebook'],['Integrações personalizadas'],'Relatórios de atendimento','Treinamento e suporte humanizado','Vários atendentes no mesmo número',['WhatsApp (API comum ou oficial)']]},
-    {n:'Pro',u:20,num:6,base:549,pop:true,f:[['<b>Agentes de IA</b>'],['Copiloto de IA para atendentes'],['CRM e funil de vendas'],['Disparo em massa'],['Instagram e Facebook'],['Integrações personalizadas'],'Relatórios de atendimento','Treinamento e suporte humanizado','Vários atendentes no mesmo número',['WhatsApp (API comum ou oficial)']]},
-    {n:'Enterprise',u:50,num:10,base:1049,f:[['<b>Agentes de IA</b>'],['Copiloto de IA para atendentes'],['CRM e funil de vendas'],['Disparo em massa'],['Instagram e Facebook'],['Integrações personalizadas'],'Relatórios de atendimento','Treinamento e suporte humanizado','Vários atendentes no mesmo número',['WhatsApp (API comum ou oficial)']]}
+    {n:'Starter',u:5,num:2,base:349,f:[['Copiloto de IA para atendentes'],['CRM e funil de vendas'],['Disparo em massa'],['Instagram e Facebook'],['Integrações personalizadas'],'Relatórios de atendimento','Treinamento e suporte humanizado','Vários atendentes no mesmo número',['WhatsApp (API comum ou oficial)'],['Agente de IA (opcional)*',2]]},
+    {n:'Essential',u:10,num:4,base:449,f:[['Copiloto de IA para atendentes'],['CRM e funil de vendas'],['Disparo em massa'],['Instagram e Facebook'],['Integrações personalizadas'],'Relatórios de atendimento','Treinamento e suporte humanizado','Vários atendentes no mesmo número',['WhatsApp (API comum ou oficial)'],['Agente de IA (opcional)*',2]]},
+    {n:'Pro',u:20,num:6,base:549,pop:true,f:[['Copiloto de IA para atendentes'],['CRM e funil de vendas'],['Disparo em massa'],['Instagram e Facebook'],['Integrações personalizadas'],'Relatórios de atendimento','Treinamento e suporte humanizado','Vários atendentes no mesmo número',['WhatsApp (API comum ou oficial)'],['Agente de IA (opcional)*',2]]},
+    {n:'Enterprise',u:50,num:10,base:1049,f:[['Copiloto de IA para atendentes'],['CRM e funil de vendas'],['Disparo em massa'],['Instagram e Facebook'],['Integrações personalizadas'],'Relatórios de atendimento','Treinamento e suporte humanizado','Vários atendentes no mesmo número',['WhatsApp (API comum ou oficial)'],['Agente de IA (opcional)*',2]]}
   ];
   var DESC={3:0,6:10,12:20};
   var XX='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
   var CK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  var MA='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
   function brl(v,dec){return v.toLocaleString('pt-BR',{minimumFractionDigits:dec?2:0,maximumFractionDigits:dec?2:0});}
   function render(m){
     var d=DESC[m];
@@ -329,7 +330,7 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
         '<div class="pr"><b>R$ '+brl(mensal)+'</b><span>/mês</span></div>'+
         '<div class="co">Plano de '+m+' meses</div>'+
         '<div class="imp">*Consulte implementação</div>'+
-        '<ul>'+lista.map(function(f){var ok=f[1]!==0;return '<li'+(ok?'':' class="no"')+'>'+(ok?CK:XX)+'<span>'+f[0]+'</span></li>';}).join('')+'</ul>'+
+        '<ul>'+lista.map(function(f){var ok=f[1]!==0;return '<li'+(ok?'':' class="no"')+'>'+(f[1]===2?MA:ok?CK:XX)+'<span>'+f[0]+'</span></li>';}).join('')+'</ul>'+
         '<a class="bt" href="/demo"><span class="l1">AGENDAR DEMO</span><span class="l2">VER FUNCIONANDO</span><i class="ar"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 17 17 7M8 7h9v9\"/></svg></i></a></div>';
     }).join('');
     [].forEach.call(document.querySelectorAll('#per button'),function(b){b.classList.toggle('on',+b.getAttribute('data-m')===m);});
