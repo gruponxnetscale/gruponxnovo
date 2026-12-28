@@ -1,4 +1,4 @@
-<!-- idiomas (PT / ES / EN): ver assets/nx-i18n.js -->
+<!-- idiomas (PT / ES / EN) e mascote correndo na ida para a /demo: ver assets/nx-i18n.js -->
 <style>
 html.nx-tr::before{content:"";position:fixed;inset:0;z-index:2147483000;background:radial-gradient(60% 50% at 50% 46%,#fff 0%,#f1f5ff 70%,#e6eeff 100%)}
 html.nx-tr::after{content:"";position:fixed;left:50%;top:46%;width:210px;height:225px;margin:-113px 0 0 -105px;z-index:2147483001;background:url(/assets/mascote-correndo.webp?v=%V%) 0 0/1400% 100% no-repeat;animation:nxcorre .583s steps(14) infinite}
@@ -17,6 +17,9 @@ html.nx-tr-fim::before,html.nx-tr-fim::after,html.nx-tr-fim #nx-tr-t{opacity:0}
 span.fl{cursor:pointer;transition:transform .15s}span.fl:hover,.nx-fls button:hover{transform:scale(1.12)}
 </style>
 <script>(function(w,d){var l='pt',R=d.documentElement;try{l=(/[?&]lang=(pt|es|en)\b/.exec(location.search)||[])[1]||localStorage.getItem('nx-lang')||'pt';localStorage.setItem('nx-lang',l)}catch(e){}
-var C=w.nxI18n={v:'%V%',lang:l};if(l!=='es'&&l!=='en')return;R.setAttribute('data-nx-lang',l);R.classList.add('nx-tr');
-C.pre=fetch('/assets/nx-i18n-'+l+'.json?v=%V%').then(function(r){if(!r.ok)throw r.status;return r.json()});C.t=setTimeout(function(){R.classList.remove('nx-tr')},7000)})(window,document)</script>
+var C=w.nxI18n={v:'%V%',lang:l},t,k=0;
+if(/^\/demo\/?$/.test(location.pathname)){try{k=+sessionStorage.getItem('nx-corre')||0;sessionStorage.removeItem('nx-corre')}catch(e){}
+if(k&&Date.now()-k<9000){C.corre=k;R.classList.add('nx-tr');t=d.createElement('div');t.id='nx-tr-t';t.textContent={es:'Abriendo la agenda…',en:'Opening the calendar…'}[l]||'Abrindo a agenda…';R.appendChild(t);C.t=setTimeout(function(){R.classList.remove('nx-tr');t.remove()},4000)}}
+if(l!=='es'&&l!=='en')return;R.setAttribute('data-nx-lang',l);R.classList.add('nx-tr');
+C.pre=fetch('/assets/nx-i18n-'+l+'.json?v=%V%').then(function(r){if(!r.ok)throw r.status;return r.json()});clearTimeout(C.t);C.t=setTimeout(function(){R.classList.remove('nx-tr');if(t)t.remove()},7000)})(window,document)</script>
 <script defer src="/assets/nx-i18n.js?v=%V%"></script>
