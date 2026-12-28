@@ -2,7 +2,7 @@
    As páginas continuam escritas em português. Quando a pessoa clica na bandeira (ou abre com ?lang=es / ?lang=en),
    este arquivo troca os textos pelos de /assets/nx-i18n-es.json e /assets/nx-i18n-en.json. Texto que não estiver lá fica em português.
    Entra em todas as páginas públicas pelo tools/build.mjs.
-   Também cuida do mascote correndo nos botões que levam para a /demo (no máximo 2 segundos, do clique até a página). */
+   Também cuida do mascote correndo nos botões que levam para a /demo (1,4 segundo, do clique até a página). */
 (function () {
   'use strict';
   var D = document, R = D.documentElement, C = window.nxI18n || {}, LANGS = { pt: 1, es: 1, en: 1 };
@@ -192,8 +192,8 @@
     return lobo.p;
   }
   /* ---------- botões que levam para a /demo ---------- */
-  // clique -> mascote na hora -> /demo abre em SAI ms -> lá ele termina a corrida e some em FIM ms (+0,35 s de saída = menos de 2 s)
-  var SAI = 800, FIM = 1550, AGENDA = { pt: 'Abrindo a agenda…', es: 'Abriendo la agenda…', en: 'Opening the calendar…' };
+  // clique -> mascote na hora -> /demo abre em SAI ms -> lá ele termina a corrida e some em FIM ms (+0,4 s de saída = 1,4 s no total)
+  var SAI = 550, FIM = 1000, AGENDA = { pt: 'Abrindo a agenda…', es: 'Abriendo la agenda…', en: 'Opening the calendar…' };
   function vaiDemo(a) { return a && a.origin === location.origin && /^\/demo\/?$/.test(a.pathname) && !/^\/demo\/?$/.test(location.pathname) && (!a.target || a.target === '_self') && !a.hasAttribute('download'); }
   function adianta() { if (adianta.ok) return; adianta.ok = 1; var k = D.createElement('link'); k.rel = 'prefetch'; k.href = '/demo'; D.head.appendChild(k); }
   D.addEventListener('click', function (e) {
