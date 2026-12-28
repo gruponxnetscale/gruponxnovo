@@ -317,7 +317,7 @@ class Component extends DCLogic {
   // preços editáveis (mensais por unidade)
   PRICES = { userExtra:39.90, numComum:9.90, numOficial:29.90, ligacao:99, extras:59.90 };
   // planos iguais aos da página pública /planos (mensal cheio, sem desconto)
-  PLANOS = [ {n:'Starter',u:5,num:2,v:349}, {n:'Essential',u:10,num:4,v:449}, {n:'Pro',u:20,num:6,v:549,pop:true}, {n:'Enterprise',u:50,num:10,v:1049} ];
+  PLANOS = [ {n:'Starter',u:5,num:3,v:349}, {n:'Essential',u:10,num:6,v:449}, {n:'Pro',u:20,num:9,v:549,pop:true}, {n:'Enterprise',u:50,num:12,v:1049} ];
   rv(k,v){ return k==='users'?Math.round(v+1e-6):Math.round(v*100+1e-6)/100; }
   plano(){ const u=this.state.qty.users; return this.PLANOS.find(p=>p.u===u)||this.PLANOS[0]; }
   setPlano(u){ this.setState(s=>{ const p={...s.pOver}; delete p.usersUnit; delete p.usersTotal; const r={...s.rOver}; delete r.users; return {qty:{...s.qty,users:u},pOver:p,rOver:r,mOver:null,valOv:null,valEdit:null}; }); }
