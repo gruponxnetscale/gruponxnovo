@@ -83,9 +83,10 @@
   .pl.pop li{color:#fff;font-weight:600;letter-spacing:-.15px}
   .pl.pop li svg{color:#fff}
   .pl.pop li b{color:#8fb3ff}
-  .pl .bt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border:0;cursor:pointer;background:var(--dk);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.5px;border-radius:100px;box-shadow:0 12px 24px -14px rgba(11,18,32,.6);transition:background .2s,box-shadow .2s}
+  .pl .bt,.st .bt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border:0;cursor:pointer;background:var(--dk);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.5px;border-radius:100px;box-shadow:0 12px 24px -14px rgba(11,18,32,.6);transition:background .2s,box-shadow .2s}
   .pl.pop .bt{background:#fff;color:var(--dk)}
-  .pl .bt:hover,.pl .bt:focus-visible,.pl.sel .bt{background:linear-gradient(90deg,#2b6dff,#0756FF);color:#fff;box-shadow:0 14px 28px -12px rgba(7,86,255,.7)}
+  .st .bt{height:44px}
+  .pl .bt:hover,.pl .bt:focus-visible,.pl.sel .bt,.st .bt:hover,.st .bt:focus-visible,.st.sel .bt{background:linear-gradient(90deg,#2b6dff,#0756FF);color:#fff;box-shadow:0 14px 28px -12px rgba(7,86,255,.7)}
 
   /* etapas */
   .etapas{padding:34px 0 80px;background:linear-gradient(#fff,#f6f9ff 340px)}
@@ -113,10 +114,8 @@
   .st{position:relative;background:#fff;border:1px solid var(--li);border-radius:18px;padding:20px 18px 18px;display:flex;flex-direction:column;cursor:pointer;transition:border-color .2s,box-shadow .2s}
   .st:hover{border-color:#b9ccff}
   .st.sel{border-color:var(--az);box-shadow:0 0 0 2px var(--az),0 26px 50px -30px rgba(7,86,255,.7)}
-  .st .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-height:44px}
+  .st .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-height:32px}
   .st h3{font-size:16px;font-weight:800;line-height:1.3}
-  .ck{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #cbd5e1;display:flex;align-items:center;justify-content:center;color:#fff}
-  .sel .ck{background:var(--az);border-color:var(--az)}
   .st .pv{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px}
   .st .pv b{font-size:22px;font-weight:800;letter-spacing:-.7px;white-space:nowrap}
   .st .co{font-size:12px;color:var(--mu);line-height:1.45;margin-top:2px}
@@ -124,7 +123,8 @@
   .st li{display:flex;gap:8px;font-size:13px;line-height:1.4;color:#334155}
   .st li svg{flex:none;margin-top:2px;color:var(--az)}
   .st .ob{font-size:12px;line-height:1.5;color:var(--mu);border-top:1px solid #eef1f6;padding-top:12px;margin-bottom:12px}
-  .st .pz{margin-top:auto;font-size:12px;font-weight:700;color:var(--az)}
+  .st .pz{margin-top:auto;font-size:12px;font-weight:700;color:var(--az);margin-bottom:14px}
+  .st .pv b.oc{color:#475569;font-weight:600}.st .pv b.oc i{font-style:normal;font-weight:400;font-size:15px;letter-spacing:3px;color:#94a3b8;vertical-align:2px}
 
   .pds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
   .pd{position:relative;background:#fff;border:1px solid var(--li);border-radius:18px;padding:20px 20px 18px;text-align:left;cursor:pointer;color:var(--tx);transition:border-color .2s,box-shadow .2s}
@@ -240,12 +240,6 @@
         {{ setupCards }}
       </div>
 
-      <div class="bx" id="periodo">
-        <h2>Período do contrato</h2>
-        <p class="sb">Quanto maior o período, menor a mensalidade.</p>
-        {{ periodCards }}
-      </div>
-
       <div class="res" id="resumo">
         <h2 class="tit">Resumo do plano</h2>
         <div class="g">
@@ -277,6 +271,12 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="bx" id="periodo">
+        <h2>Período do contrato</h2>
+        <p class="sb">Quanto maior o período, menor a mensalidade.</p>
+        {{ periodCards }}
       </div>
     </div>
   </section>
@@ -313,10 +313,10 @@ class Component extends DCLogic {
   // números inclusos e valor por número adicional na mensalidade
   SETUP_INFO = {
     site:{ inclui:'landing page pronta', extra:0, prazo:'Entrega em até 10 dias úteis', bens:['Landing page personalizada da empresa','Cores, logo e serviços da marca','Integrada ao seu WhatsApp'], obs:'Site no estilo landing page, feito sob medida para a sua empresa.' },
-    oficial:{ inclui:'', extra:29.90, prazo:'Entrega em até 5 dias úteis', bens:['Máxima estabilidade e segurança','Sem risco de bloqueio ou banimento','Conta verificada e segura pela Meta'], obs:'Possui custo da Meta: em média R$ 0,10 a R$ 0,15 por conversa iniciada pela empresa.' },
-    comum:{ inclui:'', extra:9.90, prazo:'Entrega em até 3 dias úteis', bens:['Sem custos por mensagem','Sem burocracia para ativar','Funciona como um WhatsApp normal'], obs:'Modelo mais acessível, porém sujeito a risco de bloqueio se usado de forma irregular.' },
-    ia:{ inclui:'IA treinada para o seu negócio', extra:0, prazo:'Entrega em até 15 dias úteis', bens:['Atende e responde 24h por dia','Entende áudio, imagem e responde em áudio','100% personalizada para a sua operação'], obs:'Ideal para operações que querem atender na hora, 24 horas por dia, sem deixar cliente esperando.' },
-    iaplus:{ inclui:'IA avançada com integração externa', extra:0, prazo:'Entrega em até 20 dias úteis', bens:['Tudo da IA padrão, mais completa','Puxa informações de sistemas externos (API)','CRM inteligente e automações automáticas'], obs:'Ideal para operações que precisam integrar dados de outros sistemas.' }
+    oficial:{ inclui:'', extra:29.90, prazo:'Entrega em até 5 dias úteis', bens:['Conta verificada pela Meta','Mais segurança, sem o risco de bloqueio da API comum','Chatbot com menu e setores','Transferência entre atendentes e setores','Disparo em massa com modelos aprovados'], obs:'Possui custo da Meta: em média R$ 0,10 a R$ 0,15 por conversa iniciada pela empresa.' },
+    comum:{ inclui:'', extra:9.90, prazo:'Entrega em até 3 dias úteis', bens:['Chatbot com menu e setores','Transferência entre atendentes e setores','Funciona igual ao WhatsApp normal','Sem custo por mensagem','Sem burocracia para ativar'], obs:'Por não ser a oficial, o número fica sujeito a bloqueio pela Meta.' },
+    ia:{ inclui:'IA treinada para o seu negócio', extra:0, prazo:'Entrega em até 10 dias úteis', bens:['Funciona na API oficial da Meta','Atende e responde 24h por dia','Entende áudio e imagem','Entende a necessidade e qualifica o cliente','Resolve ou passa para a pessoa certa','100% personalizada'], obs:'Ideal para quem quer atender na hora, sem deixar cliente esperando.' },
+    iaplus:{ inclui:'IA avançada com integração externa', extra:0, prazo:'Entrega em até 15 dias úteis', bens:['Tudo do Agente de IA, também na API oficial','CRM com prospecção inteligente','Disparos automáticos','Puxa informações de sistemas externos com API','Agentes por área: suporte, financeiro, comercial'], obs:'Ideal para quem quer a IA prospectando e ligada aos outros sistemas.' }
   };
   numeroExtra(){ if(this.state.setup.oficial) return this.SETUP_INFO.oficial.extra; if(this.state.setup.comum) return this.SETUP_INFO.comum.extra; return 0; }
   brl(v){ const r=Math.round(v*100)/100; const inteiro=Math.abs(r-Math.round(r))<0.005; return 'R$ ' + r.toLocaleString('pt-BR',{minimumFractionDigits:inteiro?0:2,maximumFractionDigits:inteiro?0:2}); }
@@ -348,7 +348,7 @@ class Component extends DCLogic {
     const fmt=(x)=>x.toLocaleDateString('pt-BR');
     const linhas=d.resumo.map(r=>'<tr><td style="padding:5px 8px;border-bottom:1px solid #eef1f6;color:#334155"><strong style="color:#0a1633">'+r[0]+'</strong>'+(r[2]?('<div style="font-size:9.5px;color:#8695af;margin-top:1px">'+r[2]+'</div>'):'')+'</td></tr>').join('');
     const setupKeys=[['comum','API Comum'],['oficial','API Oficial'],['ia','Agente de IA'],['iaplus','Agente de IA Avançado'],['site','Site']];
-    const SETUP_DESCR={"API Comum":"Modelo semelhante ao WhatsApp Web. Sem custo por mensagem e sem burocracia — o mais acessível. Contempla até "+this.plano().num+" números no plano "+this.plano().n+" (adicionais "+this.money(this.PRICES.numComum)+"/mês cada). Entrega em até 3 dias úteis. Por não ser oficial, existe risco de bloqueio do número em caso de uso indevido.","API Oficial":"Conta verificada pela Meta. Máxima estabilidade e sem risco de bloqueio ou banimento. Contempla até "+this.plano().num+" números no plano "+this.plano().n+" (adicionais "+this.money(this.PRICES.numOficial)+"/mês cada). Entrega em até 5 dias úteis. Custo Meta de aprox. R$ 0,10 a R$ 0,15 por conversa iniciada pela empresa.","Agente de IA":"IA que atende e responde 24h por dia, entende áudio e imagem e também responde em áudio. 100% personalizada para o seu negócio. Entrega em até 15 dias úteis. Consumo de tokens por conta do cliente (média de US$ 5 para ~1.000 conversas).","Site":"Landing page personalizada para a sua empresa: cores, logo e serviços da marca, integrada ao seu WhatsApp. Entrega em até 10 dias úteis.","Agente de IA Avançado":"Versão completa: integração externa, busca informações em sistemas do cliente, CRM inteligente e automações avançadas. Entrega em até 20 dias úteis. Consumo de tokens por conta do cliente (média de US$ 5 para ~1.000 conversas)."};
+    const SETUP_DESCR={"API Comum":"Funciona igual ao WhatsApp normal, com chatbot, setores e transferência entre atendentes. Sem custo por mensagem e sem burocracia. Contempla até "+this.plano().num+" números no plano "+this.plano().n+" (adicionais "+this.money(this.PRICES.numComum)+"/mês cada). Entrega em até 3 dias úteis. Por não ser oficial, existe risco de bloqueio do número em caso de uso indevido.","API Oficial":"Conta verificada pela Meta: mais segurança, sem o risco de bloqueio da API comum. Com chatbot, setores, transferência entre atendentes e disparo com modelos aprovados. Contempla até "+this.plano().num+" números no plano "+this.plano().n+" (adicionais "+this.money(this.PRICES.numOficial)+"/mês cada). Entrega em até 5 dias úteis. Custo Meta de aprox. R$ 0,10 a R$ 0,15 por conversa iniciada pela empresa.","Agente de IA":"IA na API oficial que atende e responde 24h por dia, entende áudio e imagem, entende a necessidade, qualifica o cliente e resolve ou passa para a pessoa certa. 100% personalizada para o seu negócio. Entrega em até 10 dias úteis. Consumo de tokens por conta do cliente (média de US$ 5 para ~1.000 conversas).","Site":"Landing page personalizada para a sua empresa: cores, logo e serviços da marca, integrada ao seu WhatsApp. Entrega em até 10 dias úteis.","Agente de IA Avançado":"Tudo do Agente de IA, mais CRM com prospecção inteligente, disparos automáticos, busca de informações em sistemas externos com API e agentes por área (suporte, financeiro, comercial). Entrega em até 15 dias úteis. Consumo de tokens por conta do cliente (média de US$ 5 para ~1.000 conversas)."};
     const setupRows=setupKeys.filter(([k])=>this.state.setup[k]).map(([k,nome])=>'<tr><td style="padding:4px 8px;border-bottom:1px solid #eef1f6;color:#334155;word-break:break-word;overflow-wrap:anywhere"><strong style="color:#0a1633">'+nome+'</strong><div style="font-size:8.5px;color:#5f6d88;line-height:1.35;margin-top:1px;white-space:normal;overflow-wrap:anywhere;word-break:break-word">'+(SETUP_DESCR[nome]||'')+'</div></td></tr>').join('');
     const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Proposta NX Digital</title><style>@page{margin:0}*{page-break-inside:avoid;break-inside:avoid}body{font-family:Inter,Arial,sans-serif;margin:0;color:#0a1633;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:760px;margin:0 auto;padding:14px 26px;font-size:9.5px;min-height:1123px;box-sizing:border-box;display:flex;flex-direction:column}</style></head><body><div class="wrap">'
       +'<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0756FF;padding-bottom:7px;margin-bottom:6px"><div style="display:flex;align-items:center;gap:10px"><img src="data:image/jpeg;base64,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" alt="NX" style="width:42px;height:42px;border-radius:10px;display:block"><div><div style="font-size:20px;font-weight:900;letter-spacing:-.8px;color:#0756FF">NX Digital</div><div style="font-size:10px;color:#51607a;margin-top:1px">WhatsApp, Instagram, CRM e IA num só lugar · <strong style="color:#0756FF">Parceiro oficial Meta</strong></div></div></div><div style="text-align:right;font-size:10px;color:#64748b">'+docTitle+'<br>Emitida em '+fmt(dt)+'<br><strong style="color:#e0324f">Válida até '+fmt(val)+'</strong></div></div>'
@@ -449,7 +449,7 @@ class Component extends DCLogic {
       ['ligacao','Ligação',this.pVal('ligacao'),0,'Ligação via WhatsApp: faz e recebe chamadas'],
     ];
     const h=React.createElement;
-    const CK=(w)=>h('svg',{width:w||15,height:w||15,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2.6,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('path',{d:'M20 6 9 17l-5-5'}));
+    const CK=(w,e)=>h('svg',{width:w||15,height:w||15,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:e||2.6,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('path',{d:'M20 6 9 17l-5-5'}));
     const olho=(grupo,k,nome)=>{ const on=!!(this.state[grupo]||{})[k]; const lb=(on?'Ocultar valor: ':'Mostrar valor: ')+nome;
       return h('button',{type:'button',className:'eye','aria-label':lb,title:on?'Ocultar valor':'Mostrar valor',onClick:(e)=>{ e.stopPropagation(); this.setState(st=>({[grupo]:{...(st[grupo]||{}),[k]:!(st[grupo]||{})[k]}})); }},
         h('svg',{width:16,height:16,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2.2,strokeLinecap:'round',strokeLinejoin:'round'},...(on?[h('path',{key:1,d:'M9.9 4.2A9.6 9.6 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6C3.9 8.4 2 12 2 12s3.5 8 10 8c1.9 0 3.6-.6 5-1.5'}),h('path',{key:2,d:'M3 3l18 18'})]:[h('path',{key:1,d:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'}),h('circle',{key:2,cx:12,cy:12,r:3})]))); };
@@ -484,13 +484,14 @@ class Component extends DCLogic {
         h('div',{className:'vl'+(tem?' at':'')},admin?adminInput(v2(tem?val:0),(e)=>this.setRow(k,e),'100px','r_'+k):h('b',null,this.money(val)),h('span',{style:admin?{display:'block',marginTop:'3px'}:null},tem||admin?'/mês':'/mês cada'))); }));
     const setupData=[['comum','API Comum'],['oficial','API Oficial'],['ia','Agente de IA'],['iaplus','Agente de IA Avançado']];
     const setupCards=h('div',{className:'sts'},...setupData.map(([k,nome])=>{ const on=!!this.state.setup[k], info=this.SETUP_INFO[k], val=this.setupVal(k), troca=()=>this.toggleSetup(k);
-      return h('div',{key:k,className:'st'+(on?' sel':''),role:'checkbox','aria-checked':on,'aria-label':'Setup '+nome,tabIndex:0,onClick:troca,onKeyDown:tecla(troca)},
-        h('div',{className:'hd'},h('h3',null,nome),h('span',{className:'ck'},on?CK(13):null)),
-        h('div',{className:'pv'},admin?adminInput(val,(e)=>this.setSOver(k,e),'100%','s_'+k):h('b',null,(this.state.showSetup||{})[k]?brl(val):'R$ ***'),admin?null:olho('showSetup',k,'setup '+nome)),
+      return h('div',{key:k,className:'st'+(on?' sel':''),onClick:troca},
+        h('div',{className:'hd'},h('h3',null,nome)),
+        h('div',{className:'pv'},admin?adminInput(val,(e)=>this.setSOver(k,e),'100%','s_'+k):(this.state.showSetup||{})[k]?h('b',null,brl(val)):h('b',{className:'oc','aria-label':'valor oculto'},'R$ ',h('i',null,'•••')),admin?null:olho('showSetup',k,'setup '+nome)),
         h('div',{className:'co'},'Pagamento único, '+((k==='comum'||k==='oficial')?('até '+this.plano().num+' números no plano '+this.plano().n):info.inclui)),
-        h('ul',null,...info.bens.map((b,i)=>h('li',{key:i},CK(14),h('span',null,b)))),
+        h('ul',null,...info.bens.map((b,i)=>h('li',{key:i},CK(14,1.7),h('span',null,b)))),
         info.obs?h('div',{className:'ob'},info.obs):null,
-        h('div',{className:'pz'},info.prazo)); }));
+        h('div',{className:'pz'},info.prazo),
+        h('button',{type:'button',className:'bt','aria-pressed':on,'aria-label':(on?'Setup escolhido: ':'Escolher setup: ')+nome,onClick:(e)=>{ e.stopPropagation(); troca(); }},on?CK(16):null,on?'ESCOLHIDO':'ESCOLHER')); }));
     // cálculo
     const mensalBase=items.reduce((a,[k,,preco,,,ov])=>a+(ov!=null?ov:q[k]*preco),0);
     const periodInfo={3:0,6:10,12:20}[this.state.period];
@@ -529,7 +530,7 @@ class Component extends DCLogic {
       h('span',{className:'hd'},h('strong',null,c.meses+' meses'),c.desc?h('em',{className:'ds'},'-'+c.desc+'%'):h('em',null,'sem desconto')),
       h('span',{className:'pv'},c.parcS,h('i',null,'/mês')),
       h('span',{className:'co'},'Total de '+c.totalS+' no período'))));
-    const prazos=[]; if(this.state.setup.comum) prazos.push([3,'até 3 dias úteis']); if(this.state.setup.oficial) prazos.push([5,'até 5 dias úteis']); if(this.state.setup.ia) prazos.push([15,'até 15 dias úteis']); if(this.state.setup.iaplus) prazos.push([20,'até 20 dias úteis']);
+    const prazos=[]; if(this.state.setup.comum) prazos.push([3,'até 3 dias úteis']); if(this.state.setup.oficial) prazos.push([5,'até 5 dias úteis']); if(this.state.setup.ia) prazos.push([10,'até 10 dias úteis']); if(this.state.setup.iaplus) prazos.push([15,'até 15 dias úteis']);
     const prazoTxt = prazos.length ? prazos.sort((a,b)=>b[0]-a[0])[0][1] : '';
     const _pagS=meses+' parcelas de '+this.money(mensal)+' via boleto ou cartão de crédito, ou à vista por '+this.money(mensal*meses*0.9)+' (-10%).';
     this._proposta={ meses, temDesc, descMesS:this.money(descMes), descTotalS:this.money(descTotal), soPeriodo:this.state.soPeriodo, acessoS:'Plano de '+meses+' meses com acesso garantido durante todo o período.', prazo:prazoTxt, nome:(this.state.nomeCliente||'').trim(), cnpj:this.state.cnpjCliente, totalS:this.money(mensal*meses), parcS:meses+'x de '+this.money(mensal), pagS:_pagS, resumo:resumoData, setupList, setupStr:brl(setupTotal), periodo:meses+' meses', mensal:brl(mensal), total:brl(total), avista:brl(avista), cenarios };
