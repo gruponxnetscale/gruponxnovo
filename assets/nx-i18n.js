@@ -1,7 +1,8 @@
 /* NX Digital — site em português, espanhol e inglês.
    As páginas continuam escritas em português. Quando a pessoa clica na bandeira (ou abre com ?lang=es / ?lang=en),
    este arquivo troca os textos pelos de /assets/nx-i18n-es.json e /assets/nx-i18n-en.json. Texto que não estiver lá fica em português.
-   Entra em todas as páginas públicas pelo tools/build.mjs. */
+   Entra em todas as páginas públicas pelo tools/build.mjs.
+   Também cuida do mascote correndo nos botões que levam para a /demo (no máximo 2 segundos, do clique até a página). */
 (function () {
   'use strict';
   var D = document, R = D.documentElement, C = window.nxI18n || {}, LANGS = { pt: 1, es: 1, en: 1 };
@@ -123,8 +124,8 @@
 
   /* ---------- mascote correndo enquanto troca ---------- */
   var FRASE = { pt: 'Voltando para o português…', es: 'Cambiando a español…', en: 'Switching to English…' };
-  function mostra(l) {
-    var t = D.getElementById('nx-tr-t') || D.createElement('div'); t.id = 'nx-tr-t'; t.setAttribute('role', 'status'); t.textContent = FRASE[l];
+  function mostra(frase) {
+    var t = D.getElementById('nx-tr-t') || D.createElement('div'); t.id = 'nx-tr-t'; t.setAttribute('role', 'status'); t.textContent = frase;
     D.body.appendChild(t); R.classList.remove('nx-tr-fim'); R.classList.add('nx-tr');
   }
   function some() {
@@ -139,7 +140,7 @@
     if (!LANGS[l] || l === L || ocupado) return;
     ocupado = true;
     var t0 = Date.now(), parado = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
-    mostra(l);
+    mostra(FRASE[l]);
     if (R.classList.contains('nx-menu')) D.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     if (R.classList.contains('mopen')) { var b = D.querySelector('.bg'); if (b) b.click(); }
     Promise.all([carrega(l), espera(350), Promise.race([lobo().then(function () { t0 = Date.now(); }), espera(2500)])]).then(function () {
@@ -190,7 +191,25 @@
     if (!lobo.p) lobo.p = new Promise(function (ok) { var i = new Image(); i.onload = i.onerror = ok; i.src = '/assets/mascote-correndo.webp' + (C.v ? '?v=' + C.v : ''); });
     return lobo.p;
   }
-  function deixaPronto() { setTimeout(function () { var n = navigator.connection; if (!(n && n.saveData)) (window.requestIdleCallback || setTimeout)(lobo); }, 2500); }
+  /* ---------- botões que levam para a /demo ---------- */
+  // clique -> mascote na hora -> /demo abre em SAI ms -> lá ele termina a corrida e some em FIM ms (+0,35 s de saída = menos de 2 s)
+  var SAI = 800, FIM = 1550, AGENDA = { pt: 'Abrindo a agenda…', es: 'Abriendo la agenda…', en: 'Opening the calendar…' };
+  function vaiDemo(a) { return a && a.origin === location.origin && /^\/demo\/?$/.test(a.pathname) && !/^\/demo\/?$/.test(location.pathname) && (!a.target || a.target === '_self') && !a.hasAttribute('download'); }
+  function adianta() { if (adianta.ok) return; adianta.ok = 1; var k = D.createElement('link'); k.rel = 'prefetch'; k.href = '/demo'; D.head.appendChild(k); }
+  D.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href]');
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !vaiDemo(a)) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    e.preventDefault(); if (ocupado) return; ocupado = true;
+    var url = a.href, t0 = Date.now();
+    lobo(); adianta(); mostra(AGENDA[L]);
+    setTimeout(function () { try { sessionStorage.setItem('nx-corre', t0); } catch (x) {} location.href = url; }, SAI);
+  });
+  ['pointerover', 'touchstart'].forEach(function (ev) { D.addEventListener(ev, function (e) { if (vaiDemo(e.target.closest && e.target.closest('a[href]'))) { lobo(); adianta(); } }, { passive: true }); });
+  // voltou pelo botão do navegador: a página guardada reaparece sem o mascote por cima
+  window.addEventListener('pageshow', function (e) { if (!e.persisted) return; ocupado = false; R.classList.remove('nx-tr', 'nx-tr-fim'); var t = D.getElementById('nx-tr-t'); if (t) t.remove(); });
+
+  function deixaPronto() { setTimeout(function () { var n = navigator.connection; if (!(n && n.saveData)) (window.requestIdleCallback || setTimeout)(lobo); }, 1200); }
   if (D.readyState === 'complete') deixaPronto(); else window.addEventListener('load', deixaPronto);
 
   function zap(u) {
@@ -209,11 +228,12 @@
   /* ---------- página aberta já em espanhol ou inglês ---------- */
   function inicio() {
     poe();
-    if (C.lang !== 'es' && C.lang !== 'en') return;
+    var resto = function () { return espera(C.corre ? FIM - (Date.now() - C.corre) : 700 - performance.now()); };   // 700: corre só o suficiente para não parecer um piscar
+    if (C.lang !== 'es' && C.lang !== 'en') { if (C.corre) resto().then(some); return; }
     ocupado = true;
     carrega(C.lang).then(function () {
       aplica(C.lang);
-      return espera(700 - performance.now());   // corre só o suficiente para não parecer um piscar
+      return resto();
     }).catch(function () { R.removeAttribute('data-nx-lang'); }).then(function () { some(); ocupado = false; });
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', inicio); else inicio();
