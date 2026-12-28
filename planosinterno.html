@@ -359,7 +359,7 @@ class Component extends DCLogic {
     const docTitle=titulo||'Proposta comercial';
     const dt=new Date(); const val=new Date(dt.getTime()+7*864e5);
     const fmt=(x)=>x.toLocaleDateString('pt-BR');
-    const S=this.state.setup, P=this.plano(), M=this.money.bind(this), CNX='#0756FF', TX='#0a1633', CZ='#5b6a83', LN='#e3e9f3';
+    const S=this.state.setup, P=this.plano(), CNX='#0756FF', TX='#0a1633', CZ='#5b6a83', LN='#e3e9f3';
     const tit=(t,dir)=>'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0 0 9px"><div style="font-size:16px;font-weight:800;color:'+TX+'">'+t+'</div>'+(dir?'<div style="font-size:11.5px;color:'+CZ+'">'+dir+'</div>':'')+'</div>';
     const bloco=(h)=>'<div style="margin-top:19px">'+h+'</div>';
     const ck='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="'+CNX+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"></path></svg>';
@@ -382,14 +382,12 @@ class Component extends DCLogic {
     const td=(on,ex)=>'padding:8px 14px;font-size:13px;border-top:1px solid '+LN+';'+(on?'background:#eef4ff;font-weight:700;color:'+TX+';':'color:#334155;')+(ex||'');
     const periodos=bloco(tit('Compare os períodos','Quanto maior o período, menor a mensalidade')+'<table style="width:100%;border-collapse:collapse;border-bottom:1px solid '+LN+'">'+(d.cenarios||[]).map((c,i,a)=>{ const on=c.atual, igual=!on&&c.parcS===(a.find(x=>x.atual)||{}).parcS; return '<tr><td style="'+td(on,'width:24%')+'">'+c.meses+' meses</td><td style="'+td(on,'width:26%')+'">'+c.parcS+'/mês</td><td style="'+td(on,'width:28%')+'">Total '+c.totalS+'</td><td style="'+td(on,'text-align:right;')+(on?'color:'+CNX:igual?'color:'+CZ:c.desc>0?'color:#047857;font-weight:700':'color:'+CZ)+'">'+(on?'Escolhido':igual?'Mesma mensalidade':c.desc>0?c.desc+'% de desconto':'Sem desconto')+'</td></tr>'; }).join('')+'</table>');
     // 4. condicoes
-    const temOf=S.oficial||S.ia||S.iaplus, nums=[];
-    if(S.comum) nums.push('API comum '+M(this.PRICES.numComum)+'/mês cada'); if(temOf) nums.push('API oficial '+M(this.PRICES.numOficial)+'/mês cada');
+    const temOf=S.oficial||S.ia||S.iaplus;
     const obs=[];
     obs.push('O período é a fidelidade mínima, com acesso garantido do início ao fim. Pode ser trocado antes de fechar; o setup não muda.');
     if(temOf) obs.push('API oficial: a Meta cobra aprox. R$ 0,10 a R$ 0,15 por conversa iniciada pela empresa.');
     if(S.ia||S.iaplus) obs.push('Agente de IA: consumo de tokens por conta do cliente (média de US$ 5 para ~1.000 conversas).');
     if(S.comum) obs.push('API comum: por não ser a oficial, existe risco de bloqueio do número em caso de uso indevido.');
-    if(nums.length) obs.push('Números adicionais: '+nums.join(' e ')+'.');
     if(!S.iaplus) obs.push(S.ia?'Integrações personalizadas são opcionais e entram no setup do Agente de IA Avançado.':'Agente de IA e integrações personalizadas são opcionais, com setup à parte. A integração entra no setup do Agente de IA Avançado.');
     obs.push('Automações específicas são avaliadas à parte.');
     const cartao=(az,r,v,suf,sub)=>'<div style="flex:'+(az?1.35:1)+';border-radius:14px;padding:17px 20px 18px;'+(az?'background:'+CNX+';color:#fff':'background:#f3f6fb;color:'+TX)+'"><div style="font-size:12.5px;font-weight:600;color:'+(az?'#dbe7ff':CZ)+'">'+r+'</div><div style="margin-top:5px;line-height:1.1;white-space:nowrap"><span style="font-size:31px;font-weight:800">'+v+'</span>'+(suf?'<span style="font-size:14px;font-weight:600">'+suf+'</span>':'')+'</div><div style="font-size:12.5px;line-height:1.4;margin-top:7px;color:'+(az?'#dbe7ff':CZ)+'">'+sub+'</div></div>';
@@ -402,7 +400,7 @@ class Component extends DCLogic {
       +'<div style="font-size:12.5px;line-height:1.5;color:'+CZ+';margin-top:11px"><strong style="color:'+TX+'">Pagamento do plano:</strong> '+d.pagS+'</div>'
       +bloco(tit('O que você contrata')+'<div style="display:flex;gap:34px;border-top:1px solid '+LN+';padding-top:12px">'+coluna('Seu plano',contrata)+coluna('Já incluso na plataforma',inclui)+'</div>')
       +setupHtml+periodos
-      +bloco(tit('Nosso time faz com você')+'<div style="font-size:13px;line-height:1.5;color:#334155">Instalamos e conectamos seus canais, configuramos tudo, treinamos sua equipe e seguimos com suporte em um grupo direto no WhatsApp.</div>')
+      +bloco(tit('Implementação, treinamento e suporte')+'<div style="font-size:13px;line-height:1.5;color:#334155">Nossa equipe cuida de toda a implementação e entrega a plataforma pronta para uso. Depois, realizamos os treinamentos com o seu time e seguimos ao seu lado com suporte via WhatsApp.</div>')
       +'<div style="margin-top:auto;padding-top:16px"><div style="border-top:1px solid '+LN+';padding-top:11px"><div style="font-size:11.5px;font-weight:700;margin-bottom:4px">Condições</div>'+obs.map(o=>'<div style="font-size:10.5px;line-height:1.5;color:'+CZ+'">• '+o+'</div>').join('')+'</div>'
       +'<div style="display:flex;justify-content:space-between;gap:20px;border-top:1px solid '+LN+';margin-top:12px;padding-top:10px;font-size:10.5px;line-height:1.5;color:'+CZ+'"><div><strong style="color:'+TX+'">GRUPO NX NETSCALE LTDA</strong> · CNPJ 59.935.008/0001-92 · Tubarão/SC<br>WhatsApp (48) 93618-1649 · comercial@gruponxdigital.com · gruponxdigital.com</div><div style="text-align:right">Parceiro oficial Meta<br>Condições finais no contrato assinado.</div></div></div>'
       +'</div><\/body></html>';
