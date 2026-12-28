@@ -388,6 +388,8 @@ class Component extends DCLogic {
     if(temOf) obs.push('API oficial: a Meta cobra aprox. R$ 0,10 a R$ 0,15 por conversa iniciada pela empresa.');
     if(S.ia||S.iaplus) obs.push('Agente de IA: consumo de tokens por conta do cliente (média de US$ 5 para ~1.000 conversas).');
     if(S.comum) obs.push('API comum: por não ser a oficial, existe risco de bloqueio do número em caso de uso indevido.');
+    const pr=(k)=>this.money(this.pVal(k));
+    obs.push('Adicionais por mês: número API comum '+pr('numComum')+' · API oficial '+pr('numOficial')+' · usuário '+pr('userExtra')+' · canal extra '+pr('extras')+' · ligação '+pr('ligacao')+'.');
     if(!S.iaplus) obs.push(S.ia?'Integrações personalizadas são opcionais e entram no setup do Agente de IA Avançado.':'Agente de IA e integrações personalizadas são opcionais, com setup à parte. A integração entra no setup do Agente de IA Avançado.');
     obs.push('Automações específicas são avaliadas à parte.');
     const cartao=(az,r,v,suf,sub)=>'<div style="flex:'+(az?1.35:1)+';border-radius:14px;padding:17px 20px 18px;'+(az?'background:'+CNX+';color:#fff':'background:#f3f6fb;color:'+TX)+'"><div style="font-size:12.5px;font-weight:600;color:'+(az?'#dbe7ff':CZ)+'">'+r+'</div><div style="margin-top:5px;line-height:1.1;white-space:nowrap"><span style="font-size:31px;font-weight:800">'+v+'</span>'+(suf?'<span style="font-size:14px;font-weight:600">'+suf+'</span>':'')+'</div><div style="font-size:12.5px;line-height:1.4;margin-top:7px;color:'+(az?'#dbe7ff':CZ)+'">'+sub+'</div></div>';
