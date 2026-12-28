@@ -172,9 +172,6 @@
   .ac .b2{background:linear-gradient(90deg,#2b6dff,#0756FF);color:#fff;box-shadow:0 16px 32px -14px rgba(7,86,255,.9)}
   .ac .b2:hover{filter:brightness(1.08)}
   .ac .nt{font-size:12px;color:#a9b6cc;line-height:1.5;text-align:center}
-  .tg2{display:flex;gap:14px;justify-content:center}
-  .tg2 button{width:26px;height:16px;border-radius:100px;border:0;cursor:pointer;position:relative}
-  .tg2 span{position:absolute;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .18s}
   button:focus-visible,.pl:focus-visible,.st:focus-visible{outline:3px solid #8fb3ff;outline-offset:3px}
 
   @media(max-width:1000px){
@@ -206,6 +203,12 @@
     .ac input{font-size:16px}
   }
   @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+  .tg2{margin-top:16px;border-top:1px solid rgba(255,255,255,.12);padding-top:6px}
+  .tg2 button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:9px 0;background:none;border:0;color:#fff;text-align:left;cursor:pointer;font-family:inherit}
+  .tg2 .tx{display:block;min-width:0}.tg2 b{display:block;font-size:13px;font-weight:700;line-height:1.3}
+  .tg2 small{display:block;font-size:11.5px;line-height:1.4;color:#a9b9da;margin-top:2px}
+  .tg2 i{position:relative;flex:none;width:34px;height:20px;border-radius:100px;transition:background .15s}
+  .tg2 u{position:absolute;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
 </style>
 <script type="application/ld+json" id="ld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://gruponxdigital.com/"},{"@type":"ListItem","position":2,"name":"Preços e planos","item":"https://gruponxdigital.com/planosinterno"}]}</script>
 </helmet>
@@ -217,7 +220,7 @@
       <img class="logo" src="/assets/nx-logo-azul.png" alt="NX Digital">
       <h1>Monte o seu plano.<span>A NX acompanha.</span></h1>
       <p class="sub2">Todos os planos vêm com todas as funções.<br> Escolha o plano, os adicionais e o setup e veja o valor na hora.</p>
-      <div class="desc">Desconto progressivo: 10% no plano de 6 meses e 15% no de 12 meses</div>
+      <div class="desc">Desconto progressivo: 10% no plano de 6 meses e 20% no de 12 meses</div>
       {{ periodTabs }}
       {{ planCards }}
     </div>
@@ -267,7 +270,10 @@
               <button type="button" class="b1" onClick="{{ gerarProposta }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 15h6M9 18h4"></path></svg>{{ txtProposta }}</button>
               <button type="button" class="b2" onClick="{{ gerarPropostaContratar }}">CONTRATAR MEU PLANO<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg></button>
               <div class="nt">Proposta válida por 7 dias. Condições finais no contrato assinado.</div>
-              <div class="tg2"><button type="button" onClick="{{ toggleAdmin }}" title="B = editar valores / dar bônus" aria-label="B" style="background:{{ adminDotBg }}"><span style="left:{{ adminDotLeft }}"></span></button><button type="button" onClick="{{ toggleSoPer }}" title="P = PDF só com o período escolhido" aria-label="P" style="background:{{ soPerBg }}"><span style="left:{{ soPerLeft }}"></span></button></div>
+              <div class="tg2">
+                <button type="button" onClick="{{ toggleAdmin }}" aria-pressed="{{ adminOn }}"><span class="tx"><b>Editar valores</b><small>Libera os preços para você mudar na mão. A diferença aparece como bônus.</small></span><i style="background:{{ adminDotBg }}"><u style="left:{{ adminDotLeft }}"></u></i></button>
+                <button type="button" onClick="{{ toggleSoPer }}" aria-pressed="{{ soPerOn }}"><span class="tx"><b>PDF só com este período</b><small>A proposta sai só com o período escolhido, sem comparar 3, 6 e 12 meses.</small></span><i style="background:{{ soPerBg }}"><u style="left:{{ soPerLeft }}"></u></i></button>
+              </div>
             </div>
           </div>
         </div>
@@ -450,7 +456,7 @@ class Component extends DCLogic {
     const tecla=(fn)=>(e)=>{ if(e.target!==e.currentTarget) return; if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fn(); } };
     const _ed=this.state.edTxt||{}; const adminInput=(val,onIn,w,id)=>h('input',{value:(id&&_ed[id]!=null)?_ed[id]:val,inputMode:'decimal',onInput:(e)=>{ const t=e.target.value; if(id) this.setState(st=>({edTxt:{...(st.edTxt||{}),[id]:t}})); onIn(e); },onBlur:id?(()=>this.setState(st=>{ const x={...(st.edTxt||{})}; delete x[id]; return {edTxt:x}; })):undefined,onClick:(e)=>e.stopPropagation(),style:{width:(w||'80px'),fontSize:'13px',padding:'6px 9px',border:'1.5px solid #C9971C',borderRadius:'8px',outline:'none',background:'#FDFAEF',color:'#0a1633',fontWeight:700}});
     const v2=(v)=>(Math.round(v*100)/100).toString().replace('.',',');
-    const DESC={3:0,6:10,12:15}, _m=this.state.period, _pd=DESC[_m]||0, _pf=1-_pd/100;
+    const DESC={3:0,6:10,12:20}, _m=this.state.period, _pd=DESC[_m]||0, _pf=1-_pd/100;
     const FUNCOES=['Agentes de IA','Copiloto de IA para atendentes','CRM e funil de vendas','Disparo em massa','Instagram e Facebook','Integrações personalizadas','Relatórios de atendimento','Treinamento e suporte humanizado','Vários atendentes no mesmo número','WhatsApp (API comum ou oficial)'];
     const funcoes=h('ul',{className:'fs'},...FUNCOES.map(f=>h('li',{key:f},CK(14),h('span',null,f))));
     // período (mesmo seletor da /planos)
@@ -487,7 +493,7 @@ class Component extends DCLogic {
         h('div',{className:'pz'},info.prazo)); }));
     // cálculo
     const mensalBase=items.reduce((a,[k,,preco,,,ov])=>a+(ov!=null?ov:q[k]*preco),0);
-    const periodInfo={3:0,6:10,12:15}[this.state.period];
+    const periodInfo={3:0,6:10,12:20}[this.state.period];
     const meses=this.state.period;
     const raw=mensalBase*(1-periodInfo/100);
     // cada item arredondado com o desconto do período; a mensalidade é a soma exata
@@ -518,7 +524,7 @@ class Component extends DCLogic {
     const setupTotal=(this.state.setup.oficial?this.setupVal('oficial'):0)+(this.state.setup.comum?this.setupVal('comum'):0)+(this.state.setup.ia?this.setupVal('ia'):0)+(this.state.setup.iaplus?this.setupVal('iaplus'):0)+((this.state.setup.oficial&&this.state.setup.site)?this.setupVal('site'):0);
     const waMsg='Olá! Montei meu plano na NX:\n'+resumoData.map(r=>'• '+r[0]).join('\n')+'\nPeríodo: '+meses+' meses\nMensalidade: '+brl(mensal)+'\nTotal do período: '+brl(total)+(setupTotal>0?('\nSetup: '+setupList.join(', ')+' = '+brl(setupTotal)):'');
     const waLink='https://wa.me/'+this.waNumber+'?text='+encodeURIComponent(waMsg);
-    const cenarios=[3,6,12].map(m=>{ const pd={3:0,6:10,12:15}[m]; const rw=mensalBase*(1-pd/100); const mc=items.filter(([k2,,,,,ov2])=>ov2!=null||q[k2]>0).reduce((a,[k2,,p2,,,ov2])=>a+this.rv(k2,(ov2!=null?ov2:q[k2]*p2)*(1-pd/100)),0); const _f=1-pd/100; const padM=Math.round(_baseU*_f)+['userExtra','numComum','numOficial','ligacao','extras'].reduce((a,k)=>a+(q[k]>0?this.rv(k,q[k]*this.PRICES[k]*_f):0),0); const mm=(m===meses)?mensal:(temDesc?(m>meses?mensal:Math.max(padM,mensal)):mc); return { meses:m, desc:pd, mensal:brl(mm), total:brl(mm*m), avista:brl(mm*m*0.9), totalS:this.money(mm*m), parcS:this.money(mm), atual:m===meses }; });
+    const cenarios=[3,6,12].map(m=>{ const pd={3:0,6:10,12:20}[m]; const rw=mensalBase*(1-pd/100); const mc=items.filter(([k2,,,,,ov2])=>ov2!=null||q[k2]>0).reduce((a,[k2,,p2,,,ov2])=>a+this.rv(k2,(ov2!=null?ov2:q[k2]*p2)*(1-pd/100)),0); const _f=1-pd/100; const padM=Math.round(_baseU*_f)+['userExtra','numComum','numOficial','ligacao','extras'].reduce((a,k)=>a+(q[k]>0?this.rv(k,q[k]*this.PRICES[k]*_f):0),0); const mm=(m===meses)?mensal:(temDesc?(m>meses?mensal:Math.max(padM,mensal)):mc); return { meses:m, desc:pd, mensal:brl(mm), total:brl(mm*m), avista:brl(mm*m*0.9), totalS:this.money(mm*m), parcS:this.money(mm), atual:m===meses }; });
     const periodCards=h('div',{className:'pds'},...cenarios.map(c=>h('button',{key:c.meses,type:'button',className:'pd'+(c.atual?' sel':''),'aria-pressed':c.atual,onClick:()=>this.setPeriod(c.meses)},
       h('span',{className:'hd'},h('strong',null,c.meses+' meses'),c.desc?h('em',{className:'ds'},'-'+c.desc+'%'):h('em',null,'sem desconto')),
       h('span',{className:'pv'},c.parcS,h('i',null,'/mês')),
@@ -539,8 +545,8 @@ class Component extends DCLogic {
       txtProposta:this.state.gerandoPdf?'GERANDO A PROPOSTA...':'GERAR PROPOSTA (PDF)',
       gerarProposta:()=>{ if(!this.state.gerandoPdf) this.gerarProposta('Proposta comercial'); }, gerarPropostaContratar:()=>this.gerarPropostaContratar(),
       verPdf:()=>{ this._preview=true; this.gerarProposta('Proposta comercial'); }, fecharPdf:()=>this.setState({previewHtml:null}), previewHtml:this.state.previewHtml||'', hasPreview:!!this.state.previewHtml,
-      toggleSoPer:()=>this.setState(s=>({soPeriodo:!s.soPeriodo})), soPerBg:this.state.soPeriodo?'#d9a514':'rgba(255,255,255,.18)', soPerLeft:this.state.soPeriodo?'12px':'2px',
-      toggleAdmin:()=>this.setAdmin(), adminDotBg: admin?'#d9a514':'rgba(255,255,255,.18)', adminDotLeft: admin?'12px':'2px',
+      toggleSoPer:()=>this.setState(s=>({soPeriodo:!s.soPeriodo})), soPerBg:this.state.soPeriodo?'#d9a514':'rgba(255,255,255,.18)', soPerLeft:this.state.soPeriodo?'16px':'2px', soPerOn:this.state.soPeriodo?'true':'false',
+      toggleAdmin:()=>this.setAdmin(), adminDotBg: admin?'#d9a514':'rgba(255,255,255,.18)', adminDotLeft: admin?'16px':'2px', adminOn: admin?'true':'false',
     };
   }
 }
