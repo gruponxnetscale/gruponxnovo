@@ -1344,6 +1344,28 @@ html body .nx-painel.nx-painel{zoom:.63}
   @media(max-width:620px){.sl-pj .sl-av.cop{display:none}.sl-pj:has(.sl-cw){padding-bottom:20px}}
   @media(min-width:921px) and (max-width:1160px){.sl-cw{grid-template-columns:minmax(0,1fr) 52%}.sl-cw .li{display:none}}
   @media(min-width:621px) and (max-width:700px){.sl-cw{grid-template-columns:minmax(0,1fr) 48%}.sl-cw .li{display:none}}
+  /* janela do copiloto: lista em html, tres colunas na mesma escala */
+  .sl-cw .ls{background:#fff;border-right:1px solid #e6ebf5;padding:0 7px;min-width:0}
+  .sl-cw .lh{display:flex;align-items:center;justify-content:space-between;height:49px;padding:0 5px}
+  .sl-cw .lh b{font-size:13px;font-weight:800;color:#0B1220}.sl-cw .lh span{font-size:10.5px;font-weight:700;color:#3355f5;background:#e8edff;border-radius:7px;padding:2px 7px}
+  .sl-cw .it{display:flex;align-items:center;gap:8px;padding:9px 7px;border-radius:10px;border-top:1px solid transparent}
+  .sl-cw .it+.it{margin-top:3px}
+  .sl-cw .it.on{background:#e8edff}
+  .sl-cw .it img{flex:none;width:28px!important;height:28px!important;border-radius:50%;object-fit:cover}
+  .sl-cw .it>div{min-width:0;flex:1}
+  .sl-cw .it b,.sl-cw .it small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sl-cw .it b{font-size:11.5px;font-weight:700;color:#0B1220;line-height:1.3}.sl-cw .it small{font-size:10.5px;color:#64748b;line-height:1.35}
+  .sl-cw .it i{flex:none;font-style:normal;font-size:9.5px;font-weight:700;color:#fff;background:#16a34a;min-width:16px;height:16px;line-height:16px;text-align:center;border-radius:8px}
+  @media(min-width:621px){
+    .sl-cw{grid-template-columns:30% minmax(0,1fr) 34%;height:350px}
+    .sl-cw .g{flex:none}
+    .sl-cw .ms>p{margin:0!important}
+  }
+  @media(min-width:921px){html body .sl-pj:has(.sl-cw) .sl-win{width:100%}}
+  @media(min-width:921px) and (max-width:1160px){.sl-cw{grid-template-columns:minmax(0,1fr) 50%}.sl-cw .ls{display:none}}
+  @media(min-width:621px) and (max-width:700px){.sl-cw{grid-template-columns:minmax(0,1fr) 48%}.sl-cw .ls{display:none}}
+  @media(max-width:620px){.sl-cw .ls{display:none}}
+  @media(min-width:621px){.sl-cw .g .b span{padding:7px 9px}.sl-cw .g .b .u{padding:7px 6px;min-width:0}.sl-cw .g .b{gap:6px}.sl-pj .sl-av.a.cop{left:0}}
 </style>
 <script type="application/ld+json" id="ld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://gruponxdigital.com/"},{"@type":"ListItem","position":2,"name":"Copiloto de IA para atendimento","item":"https://gruponxdigital.com/copiloto-de-ia"}]}</script>
 <script type="application/ld+json" id="ld-service">{"@context":"https://schema.org","@type":"Service","name":"Copiloto de IA para atendimento","description":"Copiloto de IA que sugere respostas com base no contexto da conversa e analisa o sentimento do cliente no WhatsApp.","serviceType":"Copiloto de IA para atendimento","url":"https://gruponxdigital.com/copiloto-de-ia","areaServed":{"@type":"Country","name":"Brasil"},"provider":{"@type":"Organization","name":"NX Digital","url":"https://gruponxdigital.com/"}}</script>
@@ -1482,14 +1504,13 @@ window.nxValidate=function(f){
           </div>
         </div>
         <div class="sl-pj"><div class="plat-win sl-win"><div class="plat-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="plat-url"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v10H5z"></path><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>web.nxsystems.com.br/atendimento</span></div>
-<div class="sl-cw"><img class="li" src="assets/telas/tela-lista.webp" alt="" width="408" height="863" fetchpriority="high" decoding="async">
+<div class="sl-cw"><div class="ls"><div class="lh"><b>Atendimentos</b><span>10</span></div><div class="it on"><img src="assets/agentes/c-patricia.webp" alt="" width="28" height="28"><div><b>Giovana Santos</b><small>Quanto tempo leva…</small></div></div><div class="it"><img src="assets/agentes/c-camila.webp" alt="" width="28" height="28"><div><b>Camila Rocha</b><small>Pode ser no sábado?</small></div><i>2</i></div><div class="it"><img src="assets/agentes/c-bruno.webp" alt="" width="28" height="28"><div><b>Bruno Carvalho</b><small>Recebi, obrigado!</small></div></div><div class="it"><img src="assets/agentes/c-renata.webp" alt="" width="28" height="28"><div><b>Renata Martins</b><small>Qual o valor do frete?</small></div><i>1</i></div><div class="it"><img src="assets/agentes/c-felipe.webp" alt="" width="28" height="28"><div><b>Felipe Nunes</b><small>Vou falar com meu sócio</small></div></div></div>
 <div class="ct"><div class="tp"><img src="assets/agentes/c-patricia.webp" alt="" width="30" height="30"><div><b>Giovana Santos</b><small>WhatsApp · Comercial</small></div></div>
 <div class="ms"><p class="e">Oi! Quero organizar o atendimento da minha clínica</p><p class="s"><b>Carlos - Comercial</b>Bom dia, Giovana! Claro. Quantas pessoas atendem hoje?</p><p class="e">Somos em 4. Quanto tempo leva para começar a usar?</p></div>
 <div class="dg"><span>Digite uma mensagem…</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"></path></svg></div></div>
 <div class="cp"><div class="t"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.900 4.600L18.500 9l-4.600 1.900L12 15.500l-1.900-4.600L5.500 9l4.600-1.400z"></path><path d="M19 15l.8 2.200L22 18l-2.200.8L19 21l-.8-2.200L16 18l2.200-.8z"></path></svg><b>Copiloto</b><small>Ativo</small></div>
 <div class="q"><small>Sentimento do cliente</small><b class="ok">Interessada</b></div>
-<div class="q rs"><small>Resumo da conversa</small><p>Clínica com 4 atendentes. Quer saber o prazo para começar.</p></div>
-<div class="g"><div class="h"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.900 4.600L18.500 9l-4.600 1.900L12 15.500l-1.900-4.600L5.500 9l4.600-1.400z"></path><path d="M19 15l.8 2.200L22 18l-2.200.8L19 21l-.8-2.200L16 18l2.200-.8z"></path></svg><b>Resposta sugerida</b></div><p>Com 4 pessoas é rápido, Giovana! A nossa equipe configura tudo e treina vocês. Posso te mostrar em uma demonstração amanhã às 9h?</p><div class="b"><span>Editar</span><span class="u"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Usar resposta</span></div></div></div></div></div><div class="sl-av a cop"><span class="nx-ic nx-ic-blue"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><div><b>Enviada com um clique</b><small>Depois da revisão do atendente</small></div></div></div>
+<div class="g"><div class="h"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.900 4.600L18.500 9l-4.600 1.900L12 15.500l-1.900-4.600L5.500 9l4.600-1.400z"></path><path d="M19 15l.8 2.200L22 18l-2.200.8L19 21l-.8-2.200L16 18l2.200-.8z"></path></svg><b>Resposta sugerida</b></div><p>É rápido, Giovana! A nossa equipe configura tudo e treina vocês. Posso te mostrar amanhã às 9h?</p><div class="b"><span>Editar</span><span class="u"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Usar resposta</span></div></div></div></div></div><div class="sl-av a cop"><span class="nx-ic nx-ic-blue"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><div><b>Enviada com um clique</b><small>Depois da revisão do atendente</small></div></div></div>
       </div>
     </div>
   </section>
