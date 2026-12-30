@@ -2,7 +2,7 @@
    As páginas continuam escritas em português. Quando a pessoa clica na bandeira (ou abre com ?lang=es / ?lang=en),
    este arquivo troca os textos pelos de /assets/nx-i18n-es.json e /assets/nx-i18n-en.json. Texto que não estiver lá fica em português.
    Entra em todas as páginas públicas pelo tools/build.mjs.
-   Também cuida do mascote correndo nos botões que levam para a /demo (1,4 segundo, do clique até a página). */
+   Também cuida do mascote correndo nos botões que levam para a /agenda (1,4 segundo, do clique até a página). */
 (function () {
   'use strict';
   var D = document, R = D.documentElement, C = window.nxI18n || {}, LANGS = { pt: 1, es: 1, en: 1 };
@@ -168,7 +168,7 @@
     return g;
   }
   function poe() {
-    // /planos esconde as bandeiras do topo no celular: ficam dentro do menu. /demo não tem cabeçalho: canto de cima da página
+    // /planos esconde as bandeiras do topo no celular: ficam dentro do menu. /agenda não tem cabeçalho: canto de cima da página
     var m = D.getElementById('mob'); if (m && !m.querySelector('.nx-fls')) m.appendChild(grupo('nx-fls-mob'));
     var h = D.querySelector('.hero > .wrap > a > img.logo'); h = h && h.parentNode;
     if (h && !h.parentNode.querySelector(':scope > .nx-fls')) h.insertAdjacentElement('afterend', grupo('nx-fls-topo'));
@@ -191,11 +191,11 @@
     if (!lobo.p) lobo.p = new Promise(function (ok) { var i = new Image(); i.onload = i.onerror = ok; i.src = '/assets/mascote-correndo.webp' + (C.v ? '?v=' + C.v : ''); });
     return lobo.p;
   }
-  /* ---------- botões que levam para a /demo ---------- */
-  // clique -> mascote na hora -> /demo abre em SAI ms -> lá ele termina a corrida e some em FIM ms (+0,4 s de saída = 1,4 s no total)
+  /* ---------- botões que levam para a /agenda ---------- */
+  // clique -> mascote na hora -> /agenda abre em SAI ms -> lá ele termina a corrida e some em FIM ms (+0,4 s de saída = 1,4 s no total)
   var SAI = 550, FIM = 1000, AGENDA = { pt: 'Abrindo a agenda…', es: 'Abriendo la agenda…', en: 'Opening the calendar…' };
-  function vaiDemo(a) { return a && a.origin === location.origin && /^\/demo\/?$/.test(a.pathname) && !/^\/demo\/?$/.test(location.pathname) && (!a.target || a.target === '_self') && !a.hasAttribute('download'); }
-  function adianta() { if (adianta.ok) return; adianta.ok = 1; var k = D.createElement('link'); k.rel = 'prefetch'; k.href = '/demo'; D.head.appendChild(k); }
+  function vaiDemo(a) { return a && a.origin === location.origin && /^\/agenda\/?$/.test(a.pathname) && !/^\/agenda\/?$/.test(location.pathname) && (!a.target || a.target === '_self') && !a.hasAttribute('download'); }
+  function adianta() { if (adianta.ok) return; adianta.ok = 1; var k = D.createElement('link'); k.rel = 'prefetch'; k.href = '/agenda'; D.head.appendChild(k); }
   D.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('a[href]');
     if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !vaiDemo(a)) return;
