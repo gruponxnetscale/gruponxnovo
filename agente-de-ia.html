@@ -1186,7 +1186,7 @@ html body .nx-painel.nx-painel{zoom:.63}
           <div class="ag-side">{{ agSide }}</div>
         </div>
       </div>
-      <p class="ag-note">Conversas ilustrativas, com empresas e dados fictícios.</p>
+      <p class="ag-note">Conversas ilustrativas, com dados fictícios.</p>
     </div>
   </section>
 
@@ -1580,9 +1580,9 @@ class Component extends DCLogic {
           ['usr', 'Paguei', '08:41'],
           ['bot', 'Pagamento confirmado ✅ Obrigada! Seu plano está em dia até o próximo mês. Bom treino! 💪', '08:41']],
         p: (q) => [pessoa('felipe', 'Felipe Nunes'), painel('a', 'Mensalidade', 'Pago', '', q, trilha(['Lembrete', 'Nova data', 'Pago'], 3, q), ...linhas([['Valor', 'R$ 129,90'], ['Novo vencimento', 'Dia 10'], ['Forma', 'Pix']], q)), h('div', { key: 'l' }, log(['Lembrete enviado no dia certo', 'Acordo registrado dentro da regra', 'Pagamento identificado', 'Baixa registrada'], q))] },
-      { ic: I.sup, n: 'Suporte', t: 'Agente de suporte', av: 'telecom', emp: 'DigaWeb Telecom', d: 'Resolve o que é repetitivo e abre o chamado certo quando precisa de gente.',
+      { ic: I.sup, n: 'Suporte', t: 'Agente de suporte', av: 'telecom', emp: 'Giga Mais', d: 'Resolve o que é repetitivo e abre o chamado certo quando precisa de gente.',
         li: ['Responde com a sua base de conhecimento', 'Entende áudio, foto e documento', 'Abre e acompanha chamados', 'Transfere com o resumo do caso'],
-        c: [['usr', '', '21:32', { antes: ['audio', '0:07'], trans: 'Minha internet caiu de novo agora à noite.' }],
+        c: [['usr', '', '21:32', { antes: ['audio', '0:07'], trans: 'Minha internet caiu agora à noite.' }],
           ['bot', 'Oi, Patrícia! Que chato, vamos resolver. Já localizei o seu contrato e não há manutenção na sua rua.\nPode me mandar uma foto do roteador? Quero ver as luzes.', '21:32', { sig: 'Rafa - IA' }],
           ['usr', '', '21:34', { antes: ['foto', 'roteador', 'Foto de um roteador com luz vermelha'] }],
           ['bot', 'Deu para ver bem. A luz vermelha mostra que o sinal não está chegando nele. Tira da tomada, espera 30 segundos e liga de novo, por favor.', '21:34'],
@@ -1642,7 +1642,7 @@ class Component extends DCLogic {
       { n: 'Varejo', ic: ['M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z', 'M3 6h18M16 10a4 4 0 0 1-8 0'], av: 'loja', emp: 'Loja Passo Certo', d: 'Preço, estoque e entrega na hora, até quando a loja está fechada.',
         a: [[I.com, 'Vendas', 'Consulta produto, tamanho e preço e envia o link.'], [I.ped, 'Pedidos', 'Informa status, troca e prazo de entrega.'], [I.pos, 'Pós-venda', 'Pede avaliação e convida para comprar de novo.']],
         c: [['usr', 'Aquele tênis branco tem no 40?', '22:11'], ['bot', 'Tem sim, restam 3 pares no 40! 🙂 Sai por R$ 199, em até 3x sem juros. A forma é normal, pode pedir o seu número de sempre.', '22:11', { sig: 'Lara - IA', antes: ['foto', 'tenis', 'Foto de um par de tênis branco'] }], ['usr', 'Entrega em quanto tempo no Centro?', '22:12'], ['bot', 'Para o Centro, chega em 2 dias úteis e o frete é grátis. Se não servir, a primeira troca é por nossa conta. Quer o link para finalizar?', '22:12'], ['usr', 'Manda!', '22:13'], ['bot', 'Aqui está, com o 40 já no carrinho 🛒 Assim que você concluir, eu te aviso quando sair e quando estiver chegando.', '22:13']] },
-      { n: 'Provedor de internet', ic: 'M5 12.550a11 11 0 0 1 14 0M8.500 16.030a6 6 0 0 1 7 0M2 8.820a15 15 0 0 1 20 0M12 20h.01', av: 'telecom', emp: 'DigaWeb Telecom', d: 'Venda, 2ª via e suporte sem lotar o telefone.',
+      { n: 'Provedor de internet', ic: 'M5 12.550a11 11 0 0 1 14 0M8.500 16.030a6 6 0 0 1 7 0M2 8.820a15 15 0 0 1 20 0M12 20h.01', av: 'telecom', emp: 'Giga Mais', d: 'Venda, 2ª via e suporte sem lotar o telefone.',
         a: [[I.sup, 'Suporte', 'Faz o primeiro diagnóstico e abre o chamado.'], [I.fin, 'Financeiro', 'Envia 2ª via e Pix e cobra quem atrasou.'], [I.com, 'Vendas', 'Consulta a cobertura e apresenta os planos.']],
         c: [['usr', 'Tem fibra na Vila Moema?', '20:40'], ['bot', 'Tem sim! 🙂 É para casa ou empresa? E quantas pessoas usam ao mesmo tempo?', '20:40', { sig: 'Rafa - IA' }], ['usr', 'Casa, 4 pessoas, e a gente joga online', '20:41'], ['bot', 'Para 4 pessoas com jogo online, eu indico o de 600 mega, por R$ 109,90. Vem com Wi-Fi 6 e a instalação é grátis.', '20:41'], ['usr', 'Instala quando?', '20:42'], ['bot', 'Consigo na sexta, entre 8h e 12h. Se quiser reservar, só preciso do endereço completo e de um documento.', '20:42'], ['usr', 'Pode reservar', '20:43']] },
       { n: 'Educação', ic: ['M22 10 12 5 2 10l10 5 10-5z', 'M6 12v5c0 1 2.500 3 6 3s6-2 6-3v-5'], av: 'colegio', emp: 'Colégio Horizonte', d: 'Da matrícula à secretaria, com resposta na hora para os pais.',
