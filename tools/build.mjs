@@ -428,7 +428,7 @@ async function optimizeImages(pages, sizeMap) {
 // As páginas são escritas só em português; a tradução fica em assets/nx-i18n-*.json e o
 // assets/nx-i18n.js troca os textos no navegador quando a pessoa clica na bandeira.
 // Páginas internas e o /tour ficam de fora.
-const I18N_FORA = /^\/(planosinterno|planos-suporte|tour)(\/|$)/;
+const I18N_FORA = /^\/(planosinterno|planos-suporte|tour|demo)(\/|$)/;
 const I18N_ARQS = ['assets/nx-i18n.js', 'assets/nx-i18n-es.json', 'assets/nx-i18n-en.json', 'assets/mascote-correndo.webp'];
 const i18nHead = (() => {
   const h = crypto.createHash('sha1');
