@@ -112,6 +112,24 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
   .tel span{white-space:nowrap;display:flex;align-items:center;gap:6px;padding:0 10px;background:#f8fafc;border-right:1px solid #d5ddef;font-size:13px;color:#475569}
   .tel input{border:none!important;border-radius:0;box-shadow:none!important}
   .f.err .tel{border-color:#e11d48}
+  .f[hidden],.fimf[hidden],#desafioTxt[hidden]{display:none!important}
+  .f.novo,.fimf.novo,#desafioTxt.novo{animation:entra .32s ease-out}
+  @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.f.novo,.fimf.novo,#desafioTxt.novo{animation:none}}
+  .f .dica{display:flex;align-items:flex-start;gap:6px;font-size:12.5px;line-height:1.4;color:#5b6b84}
+  .f .dica svg{flex:none;margin-top:1px;color:var(--az)}
+  .f .rot{font-size:13px;font-weight:600;color:#1e293b}
+  .f .rot b{color:#e11d48}
+  .ops{display:grid;gap:8px;margin-top:2px}
+  .f .op{position:relative;display:block;font-weight:500;cursor:pointer}
+  .f .op input{position:absolute;opacity:0;width:1px;height:1px;padding:0}
+  .op span{display:flex;align-items:center;gap:10px;border:1px solid #d5ddef;border-radius:9px;padding:11px 12px;font-size:14.5px;line-height:1.3;color:var(--tx);background:#fff;transition:border-color .12s,background .12s}
+  .op span:before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid #b9c4da;box-sizing:border-box;background:#fff}
+  .op:hover span{border-color:var(--az)}
+  .op input:checked+span{border-color:var(--az);background:#f1f6ff;font-weight:600}
+  .op input:checked+span:before{border:5px solid var(--az)}
+  .op input:focus-visible+span{box-shadow:0 0 0 3px rgba(7,86,255,.18)}
+  .f.err .op span{border-color:#e11d48}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .fine{font-size:11.5px;color:#8391a7;line-height:1.5;margin:4px 0 12px}
   .fine a{text-decoration:underline}
@@ -298,6 +316,7 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
     .tl{max-height:none}
     .tl button{padding:14px;font-size:16px}
     .f input,.f select,.f textarea{font-size:16px;padding:11px 12px}
+    .op span{font-size:15.5px;padding:13px 12px}
     .acts{flex-direction:column-reverse;align-items:stretch}
     .acts .ok2{padding:14px;font-size:15.5px}
     .c3{margin-top:26px;gap:12px}
@@ -400,17 +419,18 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
             <div><div class="w" id="fW"></div><div class="dt" id="fDt"></div><div class="tz"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>Google Meet · 30 min</div></div></div>
           <form id="form" novalidate>
             <div class="errbox" id="err"></div>
-            <div class="f"><label for="nome">Seu nome <b>*</b></label><input id="nome" name="nome" autocomplete="name"></div>
-            <div class="f"><label for="whatsapp">Número de WhatsApp <b>*</b></label><div class="tel"><span>🇧🇷 +55</span><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" placeholder="(48) 99999-9999" autocomplete="tel-national"></div></div>
-            <div class="f"><label for="email">Endereço de e-mail <b>*</b></label><input id="email" name="email" type="email" autocomplete="email"></div>
-            <div class="f"><label for="empresa">Nome da sua empresa <b>*</b></label><input id="empresa" name="empresa" autocomplete="organization"></div>
-            <div class="f"><label for="ramo">Ramo do negócio <b>*</b></label><select id="ramo" name="ramo"><option value="">Selecionar...</option><option>Academia</option><option>Comércio geral</option><option>Contabilidade</option><option>Educação</option><option>Imobiliário</option><option>Provedor de internet</option><option>Saúde</option><option>Serviços financeiros</option><option>Varejo</option><option>Outro</option></select></div>
-            <div class="f"><label for="equipe">Quantas pessoas vão atender pela NX? <b>*</b></label><select id="equipe" name="equipe"><option value="">Selecionar...</option><option>1 a 5 usuários</option><option>6 a 15 usuários</option><option>16 a 30 usuários</option><option>31 a 50 usuários</option><option>Mais de 50 usuários</option></select></div>
-            <div class="f"><label for="canal">Como vocês atendem hoje? <b>*</b></label><select id="canal" name="canal"><option value="">Selecionar...</option><option>WhatsApp no celular</option><option>WhatsApp Web em vários computadores</option><option>Já uso outra plataforma de atendimento</option><option>Ainda não atendo pelo WhatsApp</option></select></div>
-            <div class="f"><label for="desafio">Qual o maior desafio no atendimento hoje? <b>*</b></label><textarea id="desafio" name="desafio" placeholder="Ex.: perdemos cliente fora do horário, ninguém sabe quem atendeu..."></textarea></div>
+            <div class="f" data-p="nome"><label for="nome">Seu nome <b>*</b></label><input id="nome" name="nome" autocomplete="name" enterkeyhint="next"></div>
+            <div class="f" data-p="whatsapp" hidden><label for="whatsapp">Número de WhatsApp <b>*</b></label><div class="tel"><span>🇧🇷 +55</span><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" placeholder="(48) 99999-9999" autocomplete="tel-national" enterkeyhint="next"></div></div>
+            <div class="f" data-p="email" hidden><label for="email">Endereço de e-mail <b>*</b></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next" aria-describedby="dEmail"><small class="dica" id="dEmail"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>Vamos enviar o link da reunião e todas as informações para este e-mail.</span></small></div>
+            <div class="f" data-p="empresa" hidden><label for="empresa">Nome da sua empresa <b>*</b></label><input id="empresa" name="empresa" autocomplete="organization" enterkeyhint="next"></div>
+            <div class="f" data-p="equipe" hidden><label for="equipe">Quantas pessoas vão atender pela NX? <b>*</b></label><select id="equipe" name="equipe"><option value="">Selecionar...</option><option value="1 a 5 usuários">1 a 5 usuários</option><option value="6 a 15 usuários">6 a 15 usuários</option><option value="16 a 30 usuários">16 a 30 usuários</option><option value="31 a 50 usuários">31 a 50 usuários</option><option value="Mais de 50 usuários">Mais de 50 usuários</option></select></div>
+            <div class="f" data-p="canal" hidden><label for="canal">Como vocês atendem hoje? <b>*</b></label><select id="canal" name="canal"><option value="">Selecionar...</option><option value="WhatsApp no celular">WhatsApp no celular</option><option value="WhatsApp Web em vários computadores">WhatsApp Web em vários computadores</option><option value="Já uso outra plataforma de atendimento">Já uso outra plataforma de atendimento</option><option value="Ainda não atendo pelo WhatsApp">Ainda não atendo pelo WhatsApp</option></select></div>
+            <div class="f" data-p="desafio" hidden><span class="rot" id="rDesafio">Qual o maior desafio no atendimento hoje? <b>*</b></span>
+              <div class="ops" role="radiogroup" aria-labelledby="rDesafio"><label class="op"><input type="radio" name="desafioOp" value="Demora para responder os clientes"><span>Demora para responder os clientes</span></label><label class="op"><input type="radio" name="desafioOp" value="Perdemos clientes fora do horário"><span>Perdemos clientes fora do horário</span></label><label class="op"><input type="radio" name="desafioOp" value="Vários atendentes em um número só"><span>Vários atendentes em um número só</span></label><label class="op"><input type="radio" name="desafioOp" value="Falta de controle das conversas e vendas"><span>Falta de controle das conversas e vendas</span></label><label class="op"><input type="radio" name="desafioOp" value="Outros"><span>Outros</span></label></div>
+              <textarea id="desafioTxt" name="desafioTxt" aria-label="Conte qual é o desafio" placeholder="Conte em poucas palavras qual é..." hidden></textarea></div>
             <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
-            <p class="fine">O convite com o link do Google Meet chega no seu e-mail. Ao confirmar, você concorda com a nossa <a href="https://gruponxdigital.com/politica-de-privacidade" target="_blank" rel="noopener">política de privacidade</a>.</p>
-            <div class="acts"><button type="button" class="lk" data-volta="hora">Voltar</button><button type="submit" class="ok2" id="enviar">Confirmar</button></div>
+            <div class="fimf" id="fimf" hidden><p class="fine">O convite com o link do Google Meet chega no seu e-mail. Ao confirmar, você concorda com a nossa <a href="https://gruponxdigital.com/politica-de-privacidade" target="_blank" rel="noopener">política de privacidade</a>.</p>
+            <div class="acts"><button type="button" class="lk" data-volta="hora">Voltar</button><button type="submit" class="ok2" id="enviar">Confirmar</button></div></div>
           </form>
         </div>
         <div class="view done" id="vOk" style="display:none">
@@ -643,7 +663,7 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
     slotSel=s;
     $('fW').textContent=s.diaSemana;
     $('fDt').textContent=dataLonga(s.data)+' · '+s.hora;
-    $('err').style.display='none'; mostra('vForm');
+    $('err').style.display='none'; avanca(true); mostra('vForm');
     setTimeout(function(){ try{ $('nome').focus({preventScroll:true}); }catch(e){} },30);
   }
   [].forEach.call(document.querySelectorAll('[data-volta="hora"]'),function(b){ b.onclick=function(){ horarios(diaSel); }; });
@@ -662,17 +682,57 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
   function refOrig(){ var r=''; try{ r=sessionStorage.getItem('nx-ref')||''; }catch(e){} return r||document.referrer; }
   function foneEnvio(v){ var d=v.replace(/\D/g,''); return /^\+/.test(v)&&d.slice(0,2)!=='55'&&d.length<=11?'00'+d:v; }
 
+  // uma pergunta por vez: a próxima só aparece quando a anterior está preenchida
+  var PASSOS=['nome','whatsapp','email','empresa','equipe','canal','desafio'], espera=null;
+  function bloco(n){ return document.querySelector('#form [data-p="'+n+'"]'); }
+  function valor(n){
+    if(n!=='desafio') return ($(n).value||'').trim();
+    var r=document.querySelector('#form [name="desafioOp"]:checked'); if(!r) return '';
+    if(r.value!=='Outros') return r.value;
+    var t=$('desafioTxt').value.trim(); return t.length>2?'Outros: '+t:'';
+  }
+  function valido(n){ var v=valor(n); return n==='whatsapp'?v.replace(/\D/g,'').length>=10:n==='email'?/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v):v.length>=2; }
+  function surge(el,quieto){
+    el.hidden=false; if(quieto) return;
+    el.classList.add('novo');
+    var vv=window.visualViewport, fundo=vv?vv.offsetTop+vv.height:window.innerHeight, falta=el.getBoundingClientRect().bottom+18-fundo;
+    if(falta>0) window.scrollBy({top:falta,behavior:'smooth'});
+  }
+  function avanca(quieto){
+    clearTimeout(espera);
+    for(var i=1;i<PASSOS.length;i++){ var b=bloco(PASSOS[i]); if(!b.hidden) continue; if(!valido(PASSOS[i-1])) return null; surge(b,quieto); if(!valido(PASSOS[i])) return PASSOS[i]; }
+    if($('fimf').hidden&&PASSOS.every(valido)) surge($('fimf'),quieto);
+    return null;
+  }
+  $('form').addEventListener('input',function(e){
+    var b=e.target.closest('.f'); if(!b) return;
+    b.classList.remove('err'); clearTimeout(espera);
+    if(valido(b.getAttribute('data-p'))) espera=setTimeout(avanca,700);
+  });
+  $('form').addEventListener('change',function(e){
+    var b=e.target.closest('.f'); if(!b) return;
+    if(e.target.name==='desafioOp'){
+      var t=$('desafioTxt'), outros=e.target.value==='Outros';
+      if(outros&&t.hidden){ surge(t); t.focus({preventScroll:true}); } else if(!outros) t.hidden=true;
+    }
+    var n=b.getAttribute('data-p'); if(n!=='desafio') b.classList.toggle('err',!!valor(n)&&!valido(n));
+    avanca();
+  });
+
   $('form').addEventListener('submit',function(e){
     e.preventDefault();
-    var f=e.target, ok=true;
-    ['nome','whatsapp','email','empresa','ramo','equipe','canal','desafio'].forEach(function(n){
-      var el=f[n], v=(el.value||'').trim(), bad=!v||(n==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))||(n==='whatsapp'&&v.replace(/\D/g,'').length<10)||(el.tagName!=='SELECT'&&v.length<2);
-      el.closest('.f').classList.toggle('err',bad); if(bad) ok=false;
-    });
-    var er=$('err');
-    if(!ok){ er.textContent='Preencha todos os campos obrigatórios (*).'; er.style.display='block'; return; }
+    if($('enviar').disabled) return;
+    var f=e.target, er=$('err');
+    if($('fimf').hidden){ // tecla "próximo" do teclado: leva para a próxima pergunta em aberto
+      avanca();
+      var falta=PASSOS.filter(function(n){ return !bloco(n).hidden&&!valido(n); })[0], bl=falta&&bloco(falta);
+      if(bl){ if(bl.contains(document.activeElement)) bl.classList.add('err'); else { var c=bl.querySelector('input,select'); if(c) c.focus({preventScroll:true}); } }
+      return;
+    }
+    var ruim=PASSOS.filter(function(n){ var bad=!valido(n); bloco(n).classList.toggle('err',bad); return bad; });
+    if(ruim.length){ er.textContent='Preencha todos os campos obrigatórios (*).'; er.style.display='block'; return; }
     var bt=$('enviar'); bt.disabled=true; bt.textContent='Confirmando...'; er.style.display='none';
-    var dados={slot_id:slotSel.id,nome:f.nome.value,empresa:f.empresa.value,email:f.email.value,whatsapp:foneEnvio(f.whatsapp.value),ramo:f.ramo.value,equipe:f.equipe.value,canal:f.canal.value,desafio:f.desafio.value,website:f.website.value,origem:((document.documentElement.getAttribute('data-nx-lang')?'site em '+document.documentElement.getAttribute('data-nx-lang')+' ':'')+(refOrig()?'ref: '+refOrig()+' ':'')+(location.search||'')).slice(0,110)};
+    var dados={slot_id:slotSel.id,nome:f.nome.value,empresa:f.empresa.value,email:f.email.value.trim(),whatsapp:foneEnvio(f.whatsapp.value),equipe:f.equipe.value,canal:f.canal.value,desafio:valor('desafio'),website:f.website.value,origem:((document.documentElement.getAttribute('data-nx-lang')?'site em '+document.documentElement.getAttribute('data-nx-lang')+' ':'')+(refOrig()?'ref: '+refOrig()+' ':'')+(location.search||'')).slice(0,110)};
     fetch(API+'/nx-demo-agendar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)})
       .then(function(r){return r.json();})
       .then(function(j){
