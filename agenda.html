@@ -118,6 +118,7 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
   @media(prefers-reduced-motion:reduce){.f.novo,.fimf.novo,#desafioTxt.novo{animation:none}}
   .f .dica{display:flex;align-items:flex-start;gap:6px;font-size:12.5px;line-height:1.4;color:#5b6b84}
   .f .dica svg{flex:none;margin-top:1px;color:var(--az)}
+  .f .dica a{text-decoration:underline}
   .f .rot{font-size:13px;font-weight:600;color:#1e293b}
   .f .rot b{color:#e11d48}
   .ops{display:grid;gap:8px;margin-top:2px}
@@ -420,7 +421,7 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
           <form id="form" novalidate>
             <div class="errbox" id="err"></div>
             <div class="f" data-p="nome"><label for="nome">Seu nome <b>*</b></label><input id="nome" name="nome" autocomplete="name" enterkeyhint="next"></div>
-            <div class="f" data-p="whatsapp" hidden><label for="whatsapp">Número de WhatsApp <b>*</b></label><div class="tel"><span>🇧🇷 +55</span><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" placeholder="(48) 99999-9999" autocomplete="tel-national" enterkeyhint="next"></div></div>
+            <div class="f" data-p="whatsapp" hidden><label for="whatsapp">Número de WhatsApp <b>*</b></label><div class="tel"><span>🇧🇷 +55</span><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" placeholder="(48) 99999-9999" autocomplete="tel-national" enterkeyhint="next"></div><small class="dica" id="dZap"><span>Ao continuar, salvamos seus dados para contato, conforme a nossa <a href="https://gruponxdigital.com/politica-de-privacidade" target="_blank" rel="noopener">política de privacidade</a>.</span></small></div>
             <div class="f" data-p="email" hidden><label for="email">Endereço de e-mail <b>*</b></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next" aria-describedby="dEmail"><small class="dica" id="dEmail"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>Vamos enviar o link da reunião e todas as informações para este e-mail.</span></small></div>
             <div class="f" data-p="empresa" hidden><label for="empresa">Nome da sua empresa <b>*</b></label><input id="empresa" name="empresa" autocomplete="organization" enterkeyhint="next"></div>
             <div class="f" data-p="equipe" hidden><label for="equipe">Quantas pessoas vão atender pela NX? <b>*</b></label><select id="equipe" name="equipe"><option value="">Selecionar...</option><option value="1 a 5 usuários">1 a 5 usuários</option><option value="6 a 15 usuários">6 a 15 usuários</option><option value="16 a 30 usuários">16 a 30 usuários</option><option value="31 a 50 usuários">31 a 50 usuários</option><option value="Mais de 50 usuários">Mais de 50 usuários</option></select></div>
@@ -704,8 +705,27 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
     if($('fimf').hidden&&PASSOS.every(valido)) surge($('fimf'),quieto);
     return null;
   }
+  // guarda o que já foi preenchido (só depois de nome + WhatsApp), para o time retomar quem não confirmou
+  var sessao=Date.now().toString(36)+Math.random().toString(36).slice(2,12); // um registro por visita
+  var gTempo=null, gUltimo='', gIndo=false, gFim=false;
+  function origemLead(){ return ((document.documentElement.getAttribute('data-nx-lang')?'site em '+document.documentElement.getAttribute('data-nx-lang')+' ':'')+(refOrig()?'ref: '+refOrig()+' ':'')+(location.search||'')).slice(0,110); }
+  function guarda(){
+    clearTimeout(gTempo);
+    if(gFim||!slotSel||!valido('nome')||!valido('whatsapp')) return;
+    var d={sessao:sessao,slot_id:slotSel.id,website:$('form').website.value,origem:origemLead()};
+    PASSOS.forEach(function(n){ d[n]=valido(n)?(n==='whatsapp'?foneEnvio(valor(n)):valor(n)):''; });
+    var t=JSON.stringify(d); if(t===gUltimo) return;
+    if(gIndo){ gTempo=setTimeout(guarda,600); return; }
+    gIndo=true; gUltimo=t;
+    var solta=function(){ gIndo=false; };
+    try{ fetch(API+'/nx-demo-parcial',{method:'POST',headers:{'Content-Type':'application/json'},body:t,keepalive:true}).then(solta,solta); }catch(e){ solta(); }
+  }
+  function guardaJa(ms){ clearTimeout(gTempo); gTempo=setTimeout(guarda,ms); }
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') guarda(); });
+
   $('form').addEventListener('input',function(e){
     var b=e.target.closest('.f'); if(!b) return;
+    guardaJa(1000);
     b.classList.remove('err'); clearTimeout(espera);
     if(valido(b.getAttribute('data-p'))) espera=setTimeout(avanca,700);
   });
@@ -715,6 +735,7 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
       var t=$('desafioTxt'), outros=e.target.value==='Outros';
       if(outros&&t.hidden){ surge(t); t.focus({preventScroll:true}); } else if(!outros) t.hidden=true;
     }
+    guardaJa(150);
     var n=b.getAttribute('data-p'); if(n!=='desafio') b.classList.toggle('err',!!valor(n)&&!valido(n));
     avanca();
   });
@@ -731,13 +752,15 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
     }
     var ruim=PASSOS.filter(function(n){ var bad=!valido(n); bloco(n).classList.toggle('err',bad); return bad; });
     if(ruim.length){ er.textContent='Preencha todos os campos obrigatórios (*).'; er.style.display='block'; return; }
+    clearTimeout(gTempo); gFim=true;
     var bt=$('enviar'); bt.disabled=true; bt.textContent='Confirmando...'; er.style.display='none';
-    var dados={slot_id:slotSel.id,nome:f.nome.value,empresa:f.empresa.value,email:f.email.value.trim(),whatsapp:foneEnvio(f.whatsapp.value),equipe:f.equipe.value,canal:f.canal.value,desafio:valor('desafio'),website:f.website.value,origem:((document.documentElement.getAttribute('data-nx-lang')?'site em '+document.documentElement.getAttribute('data-nx-lang')+' ':'')+(refOrig()?'ref: '+refOrig()+' ':'')+(location.search||'')).slice(0,110)};
+    var dados={slot_id:slotSel.id,nome:f.nome.value,empresa:f.empresa.value,email:f.email.value.trim(),whatsapp:foneEnvio(f.whatsapp.value),equipe:f.equipe.value,canal:f.canal.value,desafio:valor('desafio'),website:f.website.value,origem:origemLead(),sessao:sessao};
     fetch(API+'/nx-demo-agendar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)})
       .then(function(r){return r.json();})
       .then(function(j){
-        bt.disabled=false; bt.textContent='Confirmar';
+        bt.disabled=false; bt.textContent='Confirmar'; gFim=false;
         if(j&&j.ok){
+          gFim=true;
           $('okW').textContent=j.diaSemana+', '+j.diaLabel+' às '+j.hora;
           $('okMail').textContent=dados.email;
           if(j.meet){ $('okMeet').href=j.meet; $('okMeetP').style.display='block'; }
@@ -750,7 +773,7 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
         er.innerHTML=(j&&j.erro==='DADOS_INVALIDOS')?'Preencha todos os campos obrigatórios (*).':'Não conseguimos confirmar agora. Clique em Confirmar de novo em alguns segundos.';
         er.style.display='block';
       })
-      .catch(function(){ bt.disabled=false; bt.textContent='Confirmar'; er.innerHTML='Falha de conexão. Confira sua internet e clique em Confirmar de novo.'; er.style.display='block'; });
+      .catch(function(){ bt.disabled=false; bt.textContent='Confirmar'; gFim=false; er.innerHTML='Falha de conexão. Confira sua internet e clique em Confirmar de novo.'; er.style.display='block'; });
   });
 
   carregar();
