@@ -244,9 +244,9 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
     <p class="sub2">Todos os planos vêm com a plataforma completa.<br> Você só escolhe quantas pessoas da sua equipe vão usar a plataforma.</p>
     <div class="desc" style="text-wrap:balance">Desconto progressivo: 10% no plano de 6 meses e 20% no de 12 meses</div>
     <div class="per" id="per">
-      <button type="button" data-m="3" class="on">3 meses</button>
+      <button type="button" data-m="3">3 meses</button>
       <button type="button" data-m="6">6 meses</button>
-      <button type="button" data-m="12">12 meses</button>
+      <button type="button" class="on" data-m="12">12 meses</button>
     </div>
     <div class="plans" id="cards"></div>
     <p class="adi"><span class="ln"><span>Número adicional API comum: R$ 9,90/mês</span> <i>·</i> <span>Número adicional API oficial: R$ 29,90/mês</span> <i>·</i> <span>Usuário adicional: R$ 39,90/mês</span></span><span class="ln"><span>Canais extras: R$ 59,90/mês</span> <i>·</i> <span>Ligação: R$ 99/mês</span></span></p>
@@ -336,7 +336,7 @@ if(a)gtag('event','conversion',{send_to:'AW-18554704161/Kt_YCJ3PyLEdEKGiyY9F'});
     [].forEach.call(document.querySelectorAll('#per button'),function(b){b.classList.toggle('on',+b.getAttribute('data-m')===m);});
   }
   [].forEach.call(document.querySelectorAll('#per button'),function(b){b.addEventListener('click',function(){render(+b.getAttribute('data-m'));});});
-  render(3);
+  render(12);
 })();
 </script>
 <script>
