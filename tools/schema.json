@@ -35,7 +35,7 @@
       "telephone": "+55 48 93618-1649",
       "email": "comercial@gruponxdigital.com",
       "taxID": "59.935.008/0001-92",
-      "priceRange": "A partir de R$ 349/mês",
+      "priceRange": "A partir de R$ 279/mês (plano de 12 meses)",
       "currenciesAccepted": "BRL",
       "address": {
         "@type": "PostalAddress",
@@ -258,9 +258,9 @@
       ],
       "offers": {
         "@type": "Offer",
-        "price": "349.00",
+        "price": "279.00",
         "priceCurrency": "BRL",
-        "description": "A partir de R$ 349/mês para até 5 usuários. O valor final varia conforme o plano.",
+        "description": "A partir de R$ 279/mês (plano de 12 meses) para até 5 usuários. O valor final varia conforme o plano.",
         "url": "https://gruponxdigital.com/fale-com-o-especialista",
         "availability": "https://schema.org/InStock",
         "seller": {
