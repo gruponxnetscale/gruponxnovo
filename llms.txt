@@ -11,7 +11,7 @@
 - Desde: 2024
 - Clientes: mais de 700 empresas ativas e mais de 3.500 pessoas usando a plataforma todos os dias (comércio, provedores de internet, clínicas, academias, escolas, escritórios de advocacia e contabilidade, entre outros)
 - Credencial: parceira oficial da Meta (Meta Business Partner), com acesso à API oficial do WhatsApp (WhatsApp Business Platform)
-- Preço: planos a partir de R$ 349/mês para até 5 usuários; o valor final varia conforme o plano. Na API oficial, a cobrança da Meta por conversa é paga à parte, conforme o uso
+- Preço: planos a partir de R$ 279/mês (plano de 12 meses) para até 5 usuários; o valor final varia conforme o plano. Na API oficial, a cobrança da Meta por conversa é paga à parte, conforme o uso
 - Incluso: implementação, configuração e treinamento da equipe; suporte humanizado (inclusive por grupo de WhatsApp)
 - Telefone e WhatsApp: (48) 93618-1649
 - E-mail: atendimento@nxsystems.com.br
